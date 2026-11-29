@@ -1,19 +1,17 @@
 {
-  "name": "UCP AI Router",
-  "short_name": "UCP Router",
-  "description": "Intelligent AI model routing with deterministic selection, data governance, and performance monitoring.",
+  "name": "Deterministic Dashboard",
+  "short_name": "DD Dashboard",
+  "description": "Deterministic, inspectable AI model routing with a free tier and Omega Access subscription, plus real-time performance monitoring, query history, and cost analytics.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
   "background_color": "#ffffff",
-  "theme_color": "#31509c",
+  "theme_color": "#1077d3",
   "orientation": "any",
   "icons": [
-    {
-      "src": "/icon.svg",
-      "sizes": "any",
-      "type": "image/svg+xml",
-      "purpose": "any"
-    }
+    { "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
   ]
 }
