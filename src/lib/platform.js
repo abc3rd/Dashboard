@@ -45,7 +45,7 @@ export function isAndroidTWA() {
       return true;
     }
 
-    // 4. Android WebView wrapper (e.g. the Base44-generated Play shell). WebView user
+    // 4. Android WebView wrapper (e.g. the platform-generated Play shell). WebView user
     //    agents carry "; wv" (or legacy "Version/4.0") — markers that never appear in
     //    a real browser. Play's Broken Functionality policy treats purchase buttons
     //    that render but can't complete as violations, so wrapper sessions must take

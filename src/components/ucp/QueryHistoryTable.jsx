@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
-import { base44 } from '@/api/base44Client';
+import { db } from '@/api/sovereignClient';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { Button } from '@/components/ui/button';
@@ -145,7 +145,7 @@ export default function QueryHistoryTable({ limit = 10, optimisticQuery = null }
 
   const { data: queries = [], isLoading } = useQuery({
     queryKey: ['recentQueries', limit, sortOrder],
-    queryFn: () => base44.entities.QueryLog.list(sortField, FETCH_LIMIT),
+    queryFn: () => db.entities.QueryLog.list(sortField, FETCH_LIMIT),
   });
 
   // Distinct tags across the user's loaded logs, for the tag filter.
@@ -210,7 +210,7 @@ export default function QueryHistoryTable({ limit = 10, optimisticQuery = null }
     setConfirmOpen(false);
     setDeleting(true);
     try {
-      await base44.entities.QueryLog.deleteMany({ id: { $in: ids } });
+      await db.entities.QueryLog.deleteMany({ id: { $in: ids } });
       toast.success(`Deleted ${ids.length} ${ids.length === 1 ? 'log' : 'logs'}.`);
       clearSelection();
       queryClient.invalidateQueries({ queryKey: ['recentQueries'] });
@@ -230,7 +230,7 @@ export default function QueryHistoryTable({ limit = 10, optimisticQuery = null }
   // this CSV only ever contains this account's records. No shared/team bucket.
   const handleExport = async () => {
     try {
-      const { items = [] } = await base44.entities.QueryLog.list('-created_date', 500);
+      const { items = [] } = await db.entities.QueryLog.list('-created_date', 500);
       const escape = (v) => `"${String(v ?? '').replace(/"/g, '""')}"`;
       const rows = [
         ['Created', 'Model', 'Confidence', 'Latency (ms)', 'Tags', 'Prompt', 'Answer']

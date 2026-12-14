@@ -1,9 +1,4 @@
-import { base44 } from './base44Client';
-
-
-export const Query = base44.entities.Query;
-
-
-
-// auth sdk:
-export const User = base44.auth;
+import { db } from './sovereignClient';
+export const QueryLog = db.entities.QueryLog;
+export const RouterPacket = db.entities.RouterPacket;
+export const Subscription = db.entities.Subscription;

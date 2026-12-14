@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { useQuery } from '@tanstack/react-query';
-import { base44 } from '@/api/base44Client';
+import { db } from '@/api/sovereignClient';
 import { 
   Activity, TrendingUp, DollarSign, AlertTriangle, 
   Clock, Zap, Brain, RefreshCw, Calendar,
@@ -35,7 +35,7 @@ export default function PerformanceMonitoring() {
   // Fetch all query logs
   const { data: queryLogs = [], isLoading, refetch } = useQuery({
     queryKey: ['performanceLogs', timeRange],
-    queryFn: () => base44.entities.QueryLog.list('-created_date', 500),
+    queryFn: () => db.entities.QueryLog.list('-created_date', 500),
     refetchInterval: autoRefresh ? 10000 : false,
   });
 
@@ -43,7 +43,7 @@ export default function PerformanceMonitoring() {
   // configured), fallback analysis is skipped rather than shown with no signal.
   const { data: routerPacket = null } = useQuery({
     queryKey: ['activeRouterPacket'],
-    queryFn: () => base44.entities.RouterPacket.list('-created_date', 1).then((p) => p[0] || null),
+    queryFn: () => db.entities.RouterPacket.list('-created_date', 1).then((p) => p[0] || null),
     refetchInterval: autoRefresh ? 30000 : false,
   });
 

@@ -5,7 +5,7 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Card, CardContent } from '@/components/ui/card';
-import { base44 } from '@/api/base44Client';
+import { db } from '@/api/sovereignClient';
 import { useAuth } from '@/lib/AuthContext';
 import { toast } from 'sonner';
 
@@ -19,7 +19,7 @@ export default function DeleteAccountDialog() {
     if (confirmText !== 'DELETE') return;
     setIsDeleting(true);
     try {
-      const response = await base44.functions.invoke('deleteAccount', {});
+      const response = await db.functions.invoke('deleteAccount', {});
       if (!response.data?.success) {
         throw new Error(response.data?.error || 'Deletion failed');
       }
