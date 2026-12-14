@@ -7,3 +7,5 @@
 - create-checkout (Wix payments) and deleteAccount: loud phase-two errors, nothing charged/sent.
 - Storage bucket detdash-vault (private, authenticated policies).
 - Env in Vercel: VITE_SUPABASE_URL, VITE_SUPABASE_ANON_KEY. Optional GEMINI_API_KEY for ask.
+- LIVE 2026-12-13: https://deterministic-dashboard-cloud-connects.vercel.app and https://deterministic-dashboard.omegaui.com (custom domain attached in Vercel, resolves, 200 verified). Vercel project deterministic-dashboard prj_vwaN1NUme0O4XS3QIuF8JnAH2wX8 git-linked abc3rd/Dashboard main; deployment dpl_LDejuWmWQYJzSsTYV2RgEij52pJU @ merge c7ef2b7 (PR #2). Routes verified 200: / /login /Home /PerformanceMonitoring /RouterPacket /UcpApiDocs /About /Contact /Pricing /ThankYou /PrivacyPolicy /Terms /WhitePaper. Live main bundle: 0 base44 refs, Supabase host present, magenta marker + badge. /api/invoke-llm returns honest 503 until GEMINI_API_KEY set.
+- Leftover: empty Vercel project deterministic-dashboard-inline (prj_tRayvNV0clqppsMz4t4LSzpx0vSn) created before git-link; delete in dashboard. GEMINI_API_KEY/ANTHROPIC_API_KEY needed for ask. Free-tier quota not server-enforced. Checkout/deleteAccount phase two.
