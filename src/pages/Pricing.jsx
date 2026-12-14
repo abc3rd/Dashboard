@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { base44 } from '@/api/base44Client';
+import { db } from '@/api/sovereignClient';
 import { useSubscription, useDailyQueryCount, FREE_DAILY_LIMIT } from '@/hooks/useSubscription';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -70,7 +70,7 @@ export default function Pricing() {
     }
     setLoadingPlan(planId);
     try {
-      const res = await base44.functions.invoke('create-checkout', { plan: planId });
+      const res = await db.functions.invoke('create-checkout', { plan: planId });
       const data = res.data || res;
       if (data.error) {
         if (requiresSignIn(data.error)) {
@@ -188,7 +188,7 @@ export default function Pricing() {
             Choose your Omega Access plan
           </h2>
           <p className="text-center text-sm text-muted-foreground mb-6">
-            Cancel anytime. Secure checkout via Base44 Payments.
+            Cancel anytime. Secure checkout via Omega Access checkout.
           </p>
           <div className="grid md:grid-cols-3 gap-4">
             {PRO_PLANS.map((p) => (

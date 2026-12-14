@@ -16,7 +16,7 @@ export default function ExternalLinkModal({ open, url, purpose, onConfirm, onCan
         </DialogHeader>
         <p className="text-sm text-foreground">
           {purpose === 'checkout'
-            ? 'Purpose: Complete your Omega Access purchase through Base44 Payments, outside Google Play.'
+            ? 'Purpose: Complete your Omega Access purchase through Omega Access checkout, outside Google Play.'
             : contact ? 'Purpose: Open your email, phone or messaging app. If you copied a support message, paste it there.'
             : 'Purpose: View the destination website outside AI Router.'}
         </p>

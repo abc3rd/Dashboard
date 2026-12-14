@@ -1,7 +1,7 @@
 import { useQuery } from '@tanstack/react-query';
-import { base44 } from '@/api/base44Client';
+import { db } from '@/api/sovereignClient';
 
-// Must match FREE_DAILY_LIMIT in base44/functions/ucpRouter/entry.ts
+// Must match FREE_DAILY_LIMIT in the sovereign ucpRouter
 export const FREE_DAILY_LIMIT = 10;
 
 /**
@@ -13,7 +13,7 @@ export function useSubscription() {
     queryKey: ['mySubscription'],
     queryFn: async () => {
       try {
-        return await base44.entities.Subscription.list('-created_date', 20);
+        return await db.entities.Subscription.list('-created_date', 20);
       } catch (e) {
         return [];
       }
@@ -39,7 +39,7 @@ export function useDailyQueryCount() {
       const startOfDay = new Date();
       startOfDay.setHours(0, 0, 0, 0);
       try {
-        const logs = await base44.entities.QueryLog.filter(
+        const logs = await db.entities.QueryLog.filter(
           { created_date: { $gte: startOfDay.toISOString() } },
           '-created_date',
           200

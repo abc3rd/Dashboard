@@ -1,5 +1,5 @@
 // UCP Router Service - Client SDK for calling backend
-import { base44 } from '@/api/base44Client';
+import { db } from '@/api/sovereignClient';
 
 /**
  * UCP Router Service Client
@@ -11,7 +11,7 @@ export const UcpRouterService = {
    * @returns {Promise<{success: boolean, packet: object}>}
    */
   async getRouterPacket() {
-    const response = await base44.functions.invoke('ucpRouter', { action: 'getPacket' });
+    const response = await db.functions.invoke('ucpRouter', { action: 'getPacket' });
     return response.data;
   },
 
@@ -21,7 +21,7 @@ export const UcpRouterService = {
    * @returns {Promise<{success: boolean, packet?: object, error?: string}>}
    */
   async updateRouterPacket(packet) {
-    const response = await base44.functions.invoke('ucpRouter', { 
+    const response = await db.functions.invoke('ucpRouter', { 
       action: 'updatePacket', 
       packet 
     });
@@ -35,14 +35,14 @@ export const UcpRouterService = {
    */
   async ask(prompt, sessionId) {
     try {
-      const response = await base44.functions.invoke('ucpRouter', {
+      const response = await db.functions.invoke('ucpRouter', {
         action: 'ask',
         prompt,
         session_id: sessionId || undefined
       });
       return response.data;
     } catch (error) {
-      // base44.functions.invoke throws on non-2xx. Normalize the backend's
+      // db.functions.invoke throws on non-2xx. Normalize the backend's
       // message + error code so callers can branch on error.code (e.g. the
       // "Upgrade to Omega Access" button checks code === 'free_limit_reached').
       const data = error?.data || {};
@@ -57,7 +57,7 @@ export const UcpRouterService = {
    * @returns {Promise<object>}
    */
   async getInfo() {
-    const response = await base44.functions.invoke('ucpRouter', { action: 'info' });
+    const response = await db.functions.invoke('ucpRouter', { action: 'info' });
     return response.data;
   }
 };
