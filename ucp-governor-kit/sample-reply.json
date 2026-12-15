@@ -1,0 +1,28 @@
+{
+  "protocol": "ucp-governor/1",
+  "type": "result",
+  "request_id": "9fd2f8cb-aa4c-4c29-b193-1d0f28942b1a",
+  "status": "ok",
+  "message": "Your sample report is ready.",
+  "data": {
+    "summary": "Three orders received.",
+    "orders": 3
+  },
+  "assets": [
+    {
+      "name": "orders.txt",
+      "media_type": "text/plain",
+      "encoding": "utf-8",
+      "content": "Three orders received.\n",
+      "sha256": "42ac3adcf0c9179930105f055254b2f44b14b2bd540b25e937b0cf824d574f4f"
+    }
+  ],
+  "usage": {
+    "source": "user_supplied",
+    "model": "example-model",
+    "model_calls": 1,
+    "input_tokens": 1000,
+    "cached_input_tokens": 800,
+    "output_tokens": 100
+  }
+}

@@ -1,0 +1,12 @@
+{
+ "version":"0.1.0","owner":"abc3rd (Brad Curry) — push to abc3rd GitHub, clone-before-edit base tag before changes",
+ "codes":{
+  "WATCH.SWEEP":{"desc":"Customer everything sweep","route":"script-first","wake_llm_only_on":"change","packet_max_tokens":300},
+  "WATCH.HELPDESK":{"desc":"Helpdesk tickets","route":"script-first","wake_llm_only_on":"change","packet_max_tokens":300},
+  "WATCH.DEMO":{"desc":"Demo feedback/screenshots","route":"script-first","wake_llm_only_on":"change","packet_max_tokens":300},
+  "TOKEN.15M":{"desc":"15m token report","route":"script-only","wake_llm_only_on":"never","packet_max_tokens":200},
+  "LANES.15M":{"desc":"Master lanes rotation","route":"script-first","wake_llm_only_on":"material-change","packet_max_tokens":300},
+  "BRIDGE.PROMPT":{"desc":"Antigravity/Claude bridge prompt","route":"folder-slice","wake_llm_only_on":"new-file","packet_max_tokens":800},
+  "NOOP":{"desc":"Nothing changed. Do not wake LLM.","route":"none","wake_llm_only_on":"never","packet_max_tokens":0}
+ }
+}
