@@ -1,0 +1,24 @@
+Synthetic sample: ['--input', 'sample-reply.json', '--save', '--deliver']
+Your sample report is ready.
+summary: Three orders received.
+orders: 3
+Files: orders.txt
+Saved file: /tmp/tmpfsw0f4su/assets/fc49d1d91c2745a6b764f8d6c67b8e7250c9cd9759a501f15258fad70b481eae/orders.txt
+
+Synthetic sample: ['--replay']
+{
+  "baseline_tokens": 1100,
+  "current_tokens": 0,
+  "tokens_avoided": 1100,
+  "baseline_source": "user_supplied",
+  "current_source": "local",
+  "model_calls": 0,
+  "comparison": "saved_result_replay",
+  "energy_saved": "unknown",
+  "note": "Counts in imported JSON are supplied claims; this app does not authenticate provider usage. Replay comparison assumes a repeat would otherwise use the recorded baseline."
+}
+Returned saved result. Your sample report is ready.
+orders: 3
+summary: Three orders received.
+Files: orders.txt
+
