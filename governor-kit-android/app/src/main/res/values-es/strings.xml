@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Kit Gobernador UCP</string>
+    <string name="publisher_entity">Omega UI, LLC</string>
+    <string name="release_tagline">Entregado libremente hoy · Gratis para empezar · Aquí para ayudar</string>
+
+    <string name="tab_gate">Compuerta</string>
+    <string name="tab_ledger">Registro</string>
+    <string name="tab_report">Informe</string>
+    <string name="tab_play">Play</string>
+
+    <string name="gauge_title">Medidor de Sinergia TyRQ</string>
+    <string name="gauge_subtitle">Prueba verificada de trabajo útil (compuertas locales y apretones sin tokens)</string>
+    <string name="gauge_zero_token_ratio">Tasa Cero Tokens</string>
+    <string name="gauge_noops_label">NOOPs (0 tok)</string>
+    <string name="gauge_wakes_label">Despertares (UCP1)</string>
+    <string name="gauge_local_label">Apretones Locales</string>
+
+    <string name="gate_section_title">Compuerta Antes de Despertar</string>
+    <string name="gate_code_label">Código de Comando UCP</string>
+    <string name="gate_payload_label">Estado de Entrada</string>
+    <string name="gate_run_button">Ejecutar Verificación</string>
+    <string name="gate_demo_button">Ejecutar Demo Sin Conexión (0 Llamadas)</string>
+    <string name="gate_noop_banner">NOOP — 0 TOKENS · 0 LLAMADAS AL MODELO</string>
+    <string name="gate_wake_banner">WAKE — SOLO PAQUETE COMPACTO UCP1</string>
+    <string name="gate_noop_log_title">Registro NOOP Verificado (governor-noop-log.jsonl)</string>
+    <string name="gate_noop_log_empty">Ejecuta la misma entrada dos veces para registrar un NOOP de 0 tokens.</string>
+
+    <string name="ledger_title">Registro de Tokens por Entidad</string>
+    <string name="ledger_subtitle">Una base declarada por entrada. Las entidades no contables se nombran y nunca se mezclan en totales exactos.</string>
+    <string name="ledger_counted_header">Totales Contados (Base Exacta)</string>
+    <string name="ledger_estimated_header">Totales Estimados (Heurística chars/4)</string>
+    <string name="ledger_uncountable_header">Entidades No Contables (Excluidas)</string>
+    <string name="ledger_add_title">Registrar Medición de Entidad</string>
+    <string name="ledger_entity_label">Nombre de Entidad / Herramienta</string>
+    <string name="ledger_where_label">Dónde Se Contó</string>
+    <string name="ledger_reason_label">Motivo No Contable (requerido si es no contable)</string>
+    <string name="ledger_add_button">Guardar Entrada</string>
+    <string name="ledger_cost_title">Cálculo Exacto de Costo</string>
+    <string name="ledger_cost_unknown">Costo: DESCONOCIDO (ingrese tarifas por millón del proveedor; nunca fabricado)</string>
+
+    <string name="report_title">Informe de Tokens del Gobernador</string>
+    <string name="report_subtitle">Nombra comandos iniciados, conteos proyectados vs reales y por qué los tokens disminuyeron o no.</string>
+    <string name="report_copy_button">Copiar Informe</string>
+    <string name="report_save_button">Guardar Archivo</string>
+    <string name="report_copied">Informe copiado al portapapeles</string>
+    <string name="report_saved_prefix">Guardado en:</string>
+
+    <string name="play_title">Preparación Play y Enlaces Profundos</string>
+    <string name="play_subtitle">Verificación determinista sin conexión · API objetivo 36 · Cero claves API incluidas</string>
+    <string name="play_deeplink_active">Ruta de enlace profundo activa:</string>
+    <string name="play_deeplink_none">Inicie mediante ucpgovernor://gate o https://governor.omegaui.com/gate para verificar enlaces profundos.</string>
+    <string name="play_support_footer">Omega UI, LLC · https://governor.omegaui.com · Entregado libremente hoy</string>
+</resources>

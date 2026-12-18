@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">UCP Governor Kit</string>
+    <string name="publisher_entity">Omega UI, LLC</string>
+    <string name="release_tagline">Given freely today · Free to start · Here to help</string>
+
+    <string name="tab_gate">Gate</string>
+    <string name="tab_ledger">Ledger</string>
+    <string name="tab_report">Report</string>
+    <string name="tab_play">Play</string>
+
+    <string name="gauge_title">TyRQ Synergy Gauge</string>
+    <string name="gauge_subtitle">Verified proof of useful work (0-token local gates &amp; handshakes)</string>
+    <string name="gauge_zero_token_ratio">Zero-Token Ratio</string>
+    <string name="gauge_noops_label">NOOPs (0 tok)</string>
+    <string name="gauge_wakes_label">Wakes (UCP1)</string>
+    <string name="gauge_local_label">Local Handshakes</string>
+
+    <string name="gate_section_title">Gate-Before-Wake</string>
+    <string name="gate_code_label">UCP Command Code</string>
+    <string name="gate_payload_label">Input State Payload</string>
+    <string name="gate_run_button">Run Gate Check</string>
+    <string name="gate_demo_button">Run Offline Handshake Demo (0 Calls)</string>
+    <string name="gate_noop_banner">NOOP — 0 TOKENS · 0 MODEL CALLS</string>
+    <string name="gate_wake_banner">WAKE — COMPACT UCP1 PACKET ONLY</string>
+    <string name="gate_noop_log_title">Verified NOOP Log (governor-noop-log.jsonl)</string>
+    <string name="gate_noop_log_empty">Run the same input twice to record a 0-token NOOP entry.</string>
+
+    <string name="ledger_title">Per-Entity Token Ledger</string>
+    <string name="ledger_subtitle">One stated basis per entry. Uncountable entities stay named and never fold into exact totals.</string>
+    <string name="ledger_counted_header">Counted Totals (Exact Basis)</string>
+    <string name="ledger_estimated_header">Estimated Totals (chars/4 Heuristic)</string>
+    <string name="ledger_uncountable_header">Uncountable Entities (Excluded)</string>
+    <string name="ledger_add_title">Log Entity Measurement</string>
+    <string name="ledger_entity_label">Entity / Tool Name</string>
+    <string name="ledger_where_label">Where Counted</string>
+    <string name="ledger_reason_label">Uncountable Reason (required if uncountable)</string>
+    <string name="ledger_add_button">Add Ledger Entry</string>
+    <string name="ledger_cost_title">Exact Token Cost Check</string>
+    <string name="ledger_cost_unknown">Cost: UNKNOWN (supply provider per-million rates; never fabricated)</string>
+
+    <string name="report_title">Governor Token Report</string>
+    <string name="report_subtitle">Names Governor Kit commands initiated, projected vs actual counts, and why tokens did or did not shrink.</string>
+    <string name="report_copy_button">Copy Report</string>
+    <string name="report_save_button">Save Report File</string>
+    <string name="report_copied">Report copied to clipboard</string>
+    <string name="report_saved_prefix">Saved to:</string>
+
+    <string name="play_title">Play Readiness &amp; Deep Links</string>
+    <string name="play_subtitle">Offline-first deterministic verification · Target API 36 · Zero bundled API keys</string>
+    <string name="play_deeplink_active">Deep link route active:</string>
+    <string name="play_deeplink_none">Launch via ucpgovernor://gate or https://governor.omegaui.com/gate to verify deep links.</string>
+    <string name="play_support_footer">Omega UI, LLC · https://governor.omegaui.com · Given freely today</string>
+</resources>
