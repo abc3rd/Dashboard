@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { Link } from 'react-router-dom';
 import { Cookie } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 
@@ -41,7 +42,10 @@ export default function CookieConsentBanner() {
     } else {
       setVisible(true);
     }
-    const handler = () => setVisible(true);
+    const handler = () => {
+      setVisible(true);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    };
     window.addEventListener('dd-open-cookie-settings', handler);
     return () => window.removeEventListener('dd-open-cookie-settings', handler);
   }, []);
@@ -54,36 +58,26 @@ export default function CookieConsentBanner() {
 
   if (!visible) return null;
 
+  // Sits at the top of the page instead of floating over it, so it never hides
+  // the question box or the bottom tabs on a phone.
   return (
     <div
-      className="fixed bottom-0 left-0 right-0 z-[9999] p-3 sm:p-4"
-      role="dialog"
-      aria-live="polite"
-      aria-label="Cookie consent"
+      className="border-b border-border bg-card"
+      style={{ paddingTop: 'env(safe-area-inset-top)' }}
+      role="region"
+      aria-label="Cookie choices"
     >
-      <div className="mx-auto max-w-3xl rounded-xl border border-border bg-card shadow-2xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center gap-4">
-        <div className="flex items-start gap-3 flex-1">
-          <div className="hidden sm:flex w-10 h-10 rounded-lg bg-brand/10 items-center justify-center shrink-0">
-            <Cookie className="w-5 h-5 text-brand" />
-          </div>
-          <p className="text-sm text-muted-foreground">
-            We use local storage to keep you signed in and operate the Service. With your
-            consent, we also use analytics storage to improve reliability. See our{' '}
-            <a href="/PrivacyPolicy" className="text-brand hover:underline">Privacy Policy</a>.
-          </p>
-        </div>
+      <div className="mx-auto max-w-5xl px-4 py-2 flex items-center gap-3">
+        <Cookie className="hidden sm:block w-5 h-5 text-brand shrink-0" aria-hidden="true" />
+        <p className="flex-1 text-xs sm:text-sm text-muted-foreground">
+          We store what keeps you signed in. OK to also measure how the app is used?{' '}
+          <Link to="/PrivacyPolicy" className="text-brand hover:underline">Privacy Policy</Link>
+        </p>
         <div className="flex items-center gap-2 shrink-0">
-          <Button
-            variant="outline"
-            className="min-h-[44px] flex-1 sm:flex-none"
-            onClick={() => decide('denied')}
-          >
+          <Button variant="outline" size="sm" className="min-h-[40px]" onClick={() => decide('denied')}>
             Decline
           </Button>
-          <Button
-            className="min-h-[44px] flex-1 sm:flex-none bg-brand hover:bg-brand-dark"
-            onClick={() => decide('granted')}
-          >
+          <Button size="sm" className="min-h-[40px] bg-brand hover:bg-brand-dark" onClick={() => decide('granted')}>
             Accept
           </Button>
         </div>
