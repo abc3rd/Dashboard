@@ -1,6 +1,6 @@
 import React, { createContext, useState, useContext, useEffect } from 'react';
 import { base44 } from '@/api/base44Client';
-import { appParams } from '@/lib/app-params';
+import { appParams, forgetSignIn } from '@/lib/app-params';
 import { createAxiosClient } from '@base44/sdk/dist/utils/axios-client';
 
 const AuthContext = createContext();
@@ -100,12 +100,11 @@ export const AuthProvider = ({ children }) => {
       setIsLoadingAuth(false);
       setIsAuthenticated(false);
       
-      // If user auth fails, it might be an expired token
+      // An expired sign-in shouldn't lock anyone out of the free questions: forget
+      // it and start again as a visitor, who can sign in when they want to.
       if (error.status === 401 || error.status === 403) {
-        setAuthError({
-          type: 'auth_required',
-          message: 'Authentication required'
-        });
+        forgetSignIn();
+        window.location.reload();
       }
     }
   };
@@ -130,7 +129,8 @@ export const AuthProvider = ({ children }) => {
 
   return (
     <AuthContext.Provider value={{ 
-      user, 
+      user,
+      isAdmin: user?.role === 'admin',
       isAuthenticated, 
       isLoadingAuth,
       isLoadingPublicSettings,

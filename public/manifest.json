@@ -1,7 +1,7 @@
 {
   "name": "AI Router",
   "short_name": "AI Router",
-  "description": "Ask any question. AI Router sends it to the AI model that fits best and brings back the answer.",
+  "description": "Ask any question and get an answer. Short questions get a quick answer, longer ones a fuller one.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",

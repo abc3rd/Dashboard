@@ -3,53 +3,51 @@ import ReactMarkdown from 'react-markdown';
 
 const whitepaperContent = `# AI Router: White Paper
 
-**Version:** 1.1
+**Version:** 1.2
 **Prepared by:** Omega UI, LLC
 
 ---
 
 ## Summary
 
-AI Router lets a person ask a question once and have it answered by the AI model that suits it. The choice is made by the **Universal Command Protocol (UCP)**, which applies clear, fixed rules instead of guesswork.
+AI Router lets a person ask a question once and get an answer that is the right size for it. The choice is made by the **Universal Command Protocol (UCP)**, patent pending, which applies clear, fixed rules instead of guesswork.
 
 ---
 
 ## The problem
 
-People and businesses who use AI run into three things again and again:
-
-1. **Too many models.** Some are quick and light, others are slow and thorough. Most people don't know which one to pick.
-2. **Paying for more than a question needs.** Sending every small question to the most powerful model wastes time and money.
-3. **No clear reason for the choice.** Many services pick a model without showing how, so the result is hard to check.
+1. **Too many choices.** Most AI tools ask people to pick settings before they can ask anything.
+2. **Answers that are the wrong size.** A simple question gets a page of text, or a big one gets a single line.
+3. **No clear reason for the choice.** Many services decide how to answer without showing it.
 
 ---
 
 ## What AI Router does
 
 - **Reads the question once.** The request is understood one time, then acted on.
-- **Chooses by rule.** The same kind of question is handled the same way every time.
-- **Answers from one place.** One question box, whichever model gives the answer.
-- **Shows its work.** Each answer names the model type that gave it and how long it took.
+- **Chooses by rule.** The same question is handled the same way every time.
+- **Answers from one place.** One question box and one button.
+- **Shows its work.** Each answer says whether it is a quick or a full answer and how long it took.
 
 ---
 
 ## Who it is for
 
-- People who want a straight answer without learning about AI models.
-- Small businesses that want AI help without paying for the most expensive model every time.
+- People who want a straight answer without learning about AI.
+- Small businesses that want help with everyday questions.
 - Teams that need the same question handled the same way each time.
 
 ---
 
 ## Free use and accounts
 
-Anyone can ask 10 questions a day without an account. Signing in adds a private history of your questions and a view of how quickly they were answered.
+Anyone can ask 10 questions a day without an account. Signing in saves your questions and answers so you can find them again.
 
 ---
 
 ## Privacy
 
-Your question history is visible to you when you sign in. Administrators can see records only as needed to run, secure and support the service. The Privacy Policy has the details.
+Your saved questions are visible to you when you sign in. Administrators can see records only as needed to run, secure and support the service. The Privacy Policy has the details.
 
 ---
 

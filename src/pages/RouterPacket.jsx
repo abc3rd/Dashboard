@@ -11,22 +11,18 @@ import JsonViewer from '@/components/ucp/JsonViewer';
 import RuleEditor from '@/components/ucp/RuleEditor';
 import UcpStatusBadge from '@/components/ucp/UcpStatusBadge';
 import RoutingBreakdown from '@/components/ucp/RoutingBreakdown';
-import DeleteAccountDialog from '@/components/ucp/DeleteAccountDialog';
 import { UcpRouterService, DEFAULT_ROUTER_PACKET } from '@/components/ucp/UcpService';
-import SignInRequired from '@/components/SignInRequired';
-import { useAuth } from '@/lib/AuthContext';
+import AdminOnly from '@/components/AdminOnly';
 
-export default function RouterPacketPage() {
+function RouterPacketEditor() {
   const [editedPacket, setEditedPacket] = useState(null);
   const [activeTab, setActiveTab] = useState('view');
   const queryClient = useQueryClient();
-  const { isAuthenticated } = useAuth();
 
   // Fetch current packet from backend service
   const { data: packetResponse, isLoading } = useQuery({
     queryKey: ['routerPacket'],
     queryFn: () => UcpRouterService.getRouterPacket(),
-    enabled: isAuthenticated,
   });
 
   const currentPacket = packetResponse?.packet || null;
@@ -102,16 +98,6 @@ export default function RouterPacketPage() {
   };
 
   const hasChanges = JSON.stringify(editedPacket) !== JSON.stringify(currentPacket || DEFAULT_ROUTER_PACKET);
-
-  // Routing rules are internal: only signed-in users see this page.
-  if (!isAuthenticated) {
-    return (
-      <SignInRequired
-        title="Sign in to view the Router Packet"
-        description="Routing rules and model settings are available to signed-in users only."
-      />
-    );
-  }
 
   if (isLoading) {
     return (
@@ -289,12 +275,11 @@ export default function RouterPacketPage() {
             </div>
           </TabsContent>
         </Tabs>
-
-        {/* Danger Zone - Delete Account (authenticated users only) */}
-        {isAuthenticated && (
-          <DeleteAccountDialog />
-        )}
       </div>
     </div>
   );
+}
+
+export default function RouterPacket() {
+  return <AdminOnly><RouterPacketEditor /></AdminOnly>;
 }

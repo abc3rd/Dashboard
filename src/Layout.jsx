@@ -4,7 +4,6 @@ import { createPageUrl } from './utils';
 import { Sparkles, Settings, MessageSquare, Book, Activity, ChevronLeft, Crown, Info, LogIn } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { Toaster } from '@/components/ui/sonner';
-import AboutUcpDrawer from '@/components/ucp/AboutUcpDrawer';
 import { openCookieSettings } from '@/components/CookieConsentBanner';
 import SupportButton from '@/components/SupportButton';
 import { useAuth } from '@/lib/AuthContext';
@@ -15,7 +14,7 @@ const PAGE_TITLES = {
   Home: 'Ask',
   About: 'About',
   Contact: 'Contact',
-  PerformanceMonitoring: 'Monitoring',
+  PerformanceMonitoring: 'Activity',
   RouterPacket: 'Router Packet',
   UcpApiDocs: 'API Docs',
   Pricing: 'Pricing',
@@ -31,7 +30,7 @@ const ROOT_PAGES = ['Home', 'PerformanceMonitoring', 'RouterPacket', 'Pricing', 
 export default function Layout({ children, currentPageName }) {
   const location = useLocation();
   const navigate = useNavigate();
-  const { isAuthenticated, navigateToLogin } = useAuth();
+  const { isAuthenticated, isAdmin, navigateToLogin } = useAuth();
   const [androidApp] = useState(() => isAndroidTWA());
   const [direction, setDirection] = useState(1);
   // Every bottom tab keeps its own navigation stack, so switching tabs restores
@@ -100,11 +99,11 @@ export default function Layout({ children, currentPageName }) {
   // The Android app never shows plans or prices.
   const navItems = [
     { name: 'Home', icon: MessageSquare, label: 'Ask', ariaLabel: 'Ask a question', show: true },
-    { name: 'PerformanceMonitoring', icon: Activity, label: 'Monitoring', ariaLabel: 'Monitoring dashboard', show: isAuthenticated },
-    { name: 'RouterPacket', icon: Settings, label: 'Packet', ariaLabel: 'Router packet settings', show: isAuthenticated },
+    { name: 'PerformanceMonitoring', icon: Activity, label: 'Activity', ariaLabel: 'Your activity', show: isAuthenticated },
+    { name: 'RouterPacket', icon: Settings, label: 'Packet', ariaLabel: 'Router packet settings', show: isAdmin },
     { name: 'Pricing', icon: Crown, label: 'Pricing', ariaLabel: 'Pricing and plans', show: !androidApp },
-    { name: 'UcpApiDocs', icon: Book, label: 'Docs', ariaLabel: 'API documentation', show: isAuthenticated },
-    { name: 'About', icon: Info, label: 'About', ariaLabel: 'About AI Router', show: !isAuthenticated }
+    { name: 'UcpApiDocs', icon: Book, label: 'Docs', ariaLabel: 'API documentation', show: isAdmin },
+    { name: 'About', icon: Info, label: isAuthenticated ? 'Account' : 'About', ariaLabel: isAuthenticated ? 'Your account and about AI Router' : 'About AI Router', show: true }
   ].filter((item) => item.show);
 
   return (
@@ -146,9 +145,6 @@ export default function Layout({ children, currentPageName }) {
                   <span className="hidden sm:block">{item.label}</span>
                 </Link>
               ))}
-              <div className="hidden md:block ml-2">
-                <AboutUcpDrawer />
-              </div>
               {!isAuthenticated && (
                 <button
                   onClick={navigateToLogin}
@@ -212,7 +208,7 @@ export default function Layout({ children, currentPageName }) {
 
       {/* Main Content with slide animations */}
       <main className="md:pb-0" style={{ paddingBottom: 'calc(4rem + env(safe-area-inset-bottom))' }}>
-        <AnimatePresence mode="wait">
+        <AnimatePresence mode="wait" initial={false}>
           <motion.div
             key={location.pathname}
             initial={{ opacity: 0, x: direction > 0 ? 60 : -60 }}

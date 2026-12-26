@@ -13,6 +13,7 @@ import UserNotRegisteredError from '@/components/UserNotRegisteredError';
 import PageLoadingSpinner from '@/components/PageLoadingSpinner';
 import { ExternalLinkProvider } from '@/components/ucp/ExternalLinkProvider';
 import CookieConsentBanner from '@/components/CookieConsentBanner';
+import { appParams } from '@/lib/app-params';
 
 // Route-level code splitting — these pages load their own chunk on first visit.
 const Pricing = lazy(() => import('./pages/Pricing'));
@@ -40,8 +41,9 @@ const RoutedPage = ({ pageName, children }) => (
 const AuthenticatedApp = () => {
   const { isLoadingAuth, isLoadingPublicSettings, authError, isAuthenticated, navigateToLogin } = useAuth();
 
-  // Show loading spinner while checking app public settings or auth
-  if (isLoadingPublicSettings || isLoadingAuth) {
+  // Only someone who signed in before waits for the check. A visitor sees the
+  // question box right away.
+  if (appParams.token && (isLoadingPublicSettings || isLoadingAuth)) {
     return (
       <div className="fixed inset-0 flex items-center justify-center">
         <div className="w-8 h-8 border-4 border-slate-200 border-t-slate-800 rounded-full animate-spin"></div>

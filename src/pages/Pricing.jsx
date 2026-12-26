@@ -32,18 +32,15 @@ const PRO_PLANS = [
 ];
 
 const FREE_FEATURES = [
-  'Deterministic UCP routing for every query',
-  'Fast & Smart model selection',
-  `Up to ${FREE_DAILY_LIMIT} queries per day`,
-  'Full query history & performance monitoring',
+  `${FREE_DAILY_LIMIT} questions a day`,
+  'Quick answers and full answers',
+  'Your questions and answers saved when you sign in',
 ];
 
 const PRO_FEATURES = [
-  'Unlimited queries — no daily cap',
-  'No throughput throttling on routing',
-  'Unlimited query history with tagging & CSV export',
-  'Full performance monitoring & fallback analysis',
-  'Cancel anytime — keep all your data',
+  'No daily limit on questions',
+  'Everything in the free plan',
+  'Cancel anytime and keep your saved questions',
 ];
 
 export default function Pricing() {
@@ -125,8 +122,7 @@ export default function Pricing() {
             Omega Access
           </h1>
           <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-            Start free with the Sovereign tier. Upgrade to Omega Access for
-            unlimited queries and professional control.
+            Free gives you {FREE_DAILY_LIMIT} questions a day. Omega Access takes the daily limit off.
           </p>
           <div className="mt-4 flex items-center justify-center gap-2 text-sm">
             {isPro ? (
@@ -135,7 +131,7 @@ export default function Pricing() {
               </span>
             ) : (
               <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-muted text-muted-foreground">
-                <Sparkles className="w-4 h-4" /> Sovereign (Free) • {remaining}/{FREE_DAILY_LIMIT} queries left today
+                <Sparkles className="w-4 h-4" /> Free • {remaining} of {FREE_DAILY_LIMIT} questions left today
               </span>
             )}
           </div>
@@ -147,9 +143,9 @@ export default function Pricing() {
             <CardHeader>
               <div className="flex items-center gap-2 mb-1">
                 <Shield className="w-5 h-5 text-brand" />
-                <CardTitle className="text-xl">Sovereign</CardTitle>
+                <CardTitle className="text-xl">Free</CardTitle>
               </div>
-              <CardDescription>The free, trust-first base tier.</CardDescription>
+              <CardDescription>For everyday questions.</CardDescription>
               <div className="mt-3">
                 <span className="text-3xl font-bold text-foreground">$0</span>
                 <span className="text-muted-foreground ml-1">forever</span>
@@ -180,7 +176,7 @@ export default function Pricing() {
                   PRO
                 </span>
               </div>
-              <CardDescription>For power users, devs & social media managers.</CardDescription>
+              <CardDescription>For people who ask a lot.</CardDescription>
               <ul className="space-y-2.5 mt-3">
                 {PRO_FEATURES.map((f) => (
                   <li key={f} className="flex items-start gap-2 text-sm text-foreground">
@@ -201,7 +197,7 @@ export default function Pricing() {
           <p className="text-center text-sm text-muted-foreground mb-6">
             Cancel anytime. Secure checkout via Base44 Payments.
           </p>
-          <div className="grid md:grid-cols-3 gap-4">
+          <div className="grid md:grid-cols-2 gap-4">
             {PRO_PLANS.map((p) => (
               <Card
                 key={p.id}
@@ -239,7 +235,7 @@ export default function Pricing() {
                     ) : isPro ? (
                       'Active'
                     ) : (
-                      `Upgrade — ${p.label}`
+                      `Choose ${p.label}`
                     )}
                   </Button>
                   <CheckoutComplianceNote plan={p.id} />

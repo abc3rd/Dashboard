@@ -34,10 +34,14 @@ const getAppParamValue = (paramName, { defaultValue = undefined, removeFromUrl =
 	return null;
 }
 
+export const forgetSignIn = () => {
+	storage.removeItem('base44_access_token');
+	storage.removeItem('token');
+}
+
 const getAppParams = () => {
 	if (getAppParamValue("clear_access_token") === 'true') {
-		storage.removeItem('base44_access_token');
-		storage.removeItem('token');
+		forgetSignIn();
 	}
 	// Clear any attacker-set server URL persisted from a previous visit.
 	storage.removeItem('base44_server_url');
