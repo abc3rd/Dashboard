@@ -12,6 +12,7 @@ import { AuthProvider, useAuth } from '@/lib/AuthContext';
 import UserNotRegisteredError from '@/components/UserNotRegisteredError';
 import PageLoadingSpinner from '@/components/PageLoadingSpinner';
 import { ExternalLinkProvider } from '@/components/ucp/ExternalLinkProvider';
+import ErrorBoundary from '@/components/ErrorBoundary';
 import CookieConsentBanner from '@/components/CookieConsentBanner';
 import { appParams } from '@/lib/app-params';
 
@@ -110,8 +111,10 @@ function App() {
         <Router>
           <ExternalLinkProvider>
             <NavigationTracker />
-            <CookieConsentBanner />
-            <AuthenticatedApp />
+            <ErrorBoundary>
+              <CookieConsentBanner />
+              <AuthenticatedApp />
+            </ErrorBoundary>
           </ExternalLinkProvider>
         </Router>
         <Toaster />
