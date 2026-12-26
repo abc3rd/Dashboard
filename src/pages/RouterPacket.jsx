@@ -26,6 +26,7 @@ export default function RouterPacketPage() {
   const { data: packetResponse, isLoading } = useQuery({
     queryKey: ['routerPacket'],
     queryFn: () => UcpRouterService.getRouterPacket(),
+    enabled: isAuthenticated,
   });
 
   const currentPacket = packetResponse?.packet || null;
@@ -102,14 +103,6 @@ export default function RouterPacketPage() {
 
   const hasChanges = JSON.stringify(editedPacket) !== JSON.stringify(currentPacket || DEFAULT_ROUTER_PACKET);
 
-  if (isLoading) {
-    return (
-      <div className="min-h-screen bg-gradient-to-br bg-gradient-to-b from-background to-muted/30 flex items-center justify-center">
-        <div className="animate-pulse text-muted-foreground">Loading...</div>
-      </div>
-    );
-  }
-
   // Routing rules are internal: only signed-in users see this page.
   if (!isAuthenticated) {
     return (
@@ -117,6 +110,14 @@ export default function RouterPacketPage() {
         title="Sign in to view the Router Packet"
         description="Routing rules and model settings are available to signed-in users only."
       />
+    );
+  }
+
+  if (isLoading) {
+    return (
+      <div className="min-h-screen bg-gradient-to-br bg-gradient-to-b from-background to-muted/30 flex items-center justify-center">
+        <div className="animate-pulse text-muted-foreground">Loading...</div>
+      </div>
     );
   }
 
