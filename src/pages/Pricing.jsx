@@ -131,7 +131,7 @@ export default function Pricing() {
               </span>
             ) : (
               <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-muted text-muted-foreground">
-                <Sparkles className="w-4 h-4" /> Free • {remaining} of {FREE_DAILY_LIMIT} questions left today
+                <Sparkles className="w-4 h-4" /> Free • {isAuthenticated ? `${remaining} of ${FREE_DAILY_LIMIT} questions left today` : `${FREE_DAILY_LIMIT} questions a day, no sign-in needed`}
               </span>
             )}
           </div>
