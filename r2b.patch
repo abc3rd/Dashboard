@@ -1,0 +1,176 @@
+diff --git a/src/App.jsx b/src/App.jsx
+index 0183940..76bb99e 100644
+--- a/src/App.jsx
++++ b/src/App.jsx
+@@ -12,6 +12,7 @@ import { AuthProvider, useAuth } from '@/lib/AuthContext';
+ import UserNotRegisteredError from '@/components/UserNotRegisteredError';
+ import PageLoadingSpinner from '@/components/PageLoadingSpinner';
+ import { ExternalLinkProvider } from '@/components/ucp/ExternalLinkProvider';
++import ErrorBoundary from '@/components/ErrorBoundary';
+ import CookieConsentBanner from '@/components/CookieConsentBanner';
+ import { appParams } from '@/lib/app-params';
+ 
+@@ -110,8 +111,10 @@ function App() {
+         <Router>
+           <ExternalLinkProvider>
+             <NavigationTracker />
+-            <CookieConsentBanner />
+-            <AuthenticatedApp />
++            <ErrorBoundary>
++              <CookieConsentBanner />
++              <AuthenticatedApp />
++            </ErrorBoundary>
+           </ExternalLinkProvider>
+         </Router>
+         <Toaster />
+diff --git a/src/components/ErrorBoundary.jsx b/src/components/ErrorBoundary.jsx
+new file mode 100644
+index 0000000..b503e3a
+--- /dev/null
++++ b/src/components/ErrorBoundary.jsx
+@@ -0,0 +1,28 @@
++import { Component } from 'react';
++import { Button } from '@/components/ui/button';
++import SupportButton from '@/components/SupportButton';
++
++// Without this, one failed part of a page leaves the whole app blank.
++export default class ErrorBoundary extends Component {
++  state = { failed: false };
++
++  static getDerivedStateFromError() {
++    return { failed: true };
++  }
++
++  componentDidCatch(error) {
++    console.error('Page failed:', error);
++  }
++
++  render() {
++    if (!this.state.failed) return this.props.children;
++    return (
++      <div className="min-h-screen flex flex-col items-center justify-center gap-4 px-6 text-center">
++        <h1 className="text-xl font-semibold text-foreground">This page didn't load</h1>
++        <p className="text-muted-foreground">Open AI Router again and it should work.</p>
++        <Button onClick={() => window.location.assign('/')} className="min-h-[48px] px-6">Open AI Router again</Button>
++        <SupportButton />
++      </div>
++    );
++  }
++}
+diff --git a/src/lib/staleVersion.js b/src/lib/staleVersion.js
+new file mode 100644
+index 0000000..35c936a
+--- /dev/null
++++ b/src/lib/staleVersion.js
+@@ -0,0 +1,19 @@
++// When a new version goes live while the app is open, the open copy still asks
++// for the old version's files, which are gone. Load the new version instead of
++// showing a blank page, at most once a minute so a real outage can't loop.
++const KEY = 'ai_router_reloaded_at';
++const MINUTE = 60 * 1000;
++
++export function reloadWhenVersionIsStale() {
++  window.addEventListener('vite:preloadError', (event) => {
++    try {
++      const last = Number(sessionStorage.getItem(KEY) || 0);
++      if (Date.now() - last < MINUTE) return;
++      sessionStorage.setItem(KEY, String(Date.now()));
++    } catch {
++      return; // No storage to count with: let the error page show.
++    }
++    event.preventDefault();
++    window.location.reload();
++  });
++}
+diff --git a/src/main.jsx b/src/main.jsx
+index 1c4c618..02be03c 100644
+--- a/src/main.jsx
++++ b/src/main.jsx
+@@ -2,6 +2,9 @@ import React from 'react'
+ import ReactDOM from 'react-dom/client'
+ import App from '@/App.jsx'
+ import '@/index.css'
++import { reloadWhenVersionIsStale } from '@/lib/staleVersion'
++
++reloadWhenVersionIsStale();
+ 
+ // Auto-sync dark mode with system preference
+ function syncDarkMode() {
+diff --git a/src/pages/About.jsx b/src/pages/About.jsx
+index e0d6833..b9dd6d4 100644
+--- a/src/pages/About.jsx
++++ b/src/pages/About.jsx
+@@ -16,15 +16,15 @@ export default function About() {
+         </p>
+         <p>
+           The choice follows fixed rules, so the same question is handled the same way every time. That is the idea
+-          behind the <strong className="text-foreground">Universal Command Protocol (UCP)</strong>, patent pending,
+-          from Omega UI: interpret once, execute infinitely.
++          behind the <strong className="text-foreground">Universal Command Protocol (UCP)</strong> from Omega UI:
++          interpret once, execute infinitely.
+         </p>
+         <p>
+           You can ask {FREE_DAILY_LIMIT} questions a day for free without an account. If you sign in, your questions
+           and answers are saved so you can find them again.
+         </p>
+         <p>
+-          Answers come from AI and can be wrong, so check anything important, like health, money or legal questions.
++          Answers come from AI and can be wrong. Check anything important, like health, money or legal questions.
+         </p>
+         <p>
+           AI Router is made and supported by{' '}
+diff --git a/src/pages/Contact.jsx b/src/pages/Contact.jsx
+index 3bd5b42..293551d 100644
+--- a/src/pages/Contact.jsx
++++ b/src/pages/Contact.jsx
+@@ -13,7 +13,7 @@ export default function Contact() {
+       <p className="mt-6 text-base text-muted-foreground">
+         You can also write to{' '}
+         <a href={`mailto:${CONTACT_EMAIL}`} className="font-medium text-brand hover:underline break-all">{CONTACT_EMAIL}</a>.
+-        We usually answer within 1 to 2 business days.
++        We usually answer within two business days.
+       </p>
+     </div>
+   );
+diff --git a/src/pages/Home.jsx b/src/pages/Home.jsx
+index dbffc3a..f57ab4d 100644
+--- a/src/pages/Home.jsx
++++ b/src/pages/Home.jsx
+@@ -46,6 +46,11 @@ export default function Home() {
+   const isPro = tier === 'pro';
+   const remaining = Math.max(0, FREE_DAILY_LIMIT - todayCount);
+ 
++  // Fetch the answer card ahead of time, so an answer never waits on it.
++  useEffect(() => {
++    loadAnswerCard().catch(() => {});
++  }, []);
++
+   const setPrompt = (value) => {
+     kept.prompt = value;
+     setPromptState(value);
+@@ -78,7 +83,6 @@ export default function Home() {
+   const ask = (text) => {
+     const question = text.trim();
+     if (!question || askMutation.isPending) return;
+-    loadAnswerCard(); // Warm the answer card while the answer is on its way.
+     setPrompt(text);
+     setResult(null);
+     askMutation.mutate(question);
+diff --git a/src/pages/WhitePaper.jsx b/src/pages/WhitePaper.jsx
+index df8651b..2328d02 100644
+--- a/src/pages/WhitePaper.jsx
++++ b/src/pages/WhitePaper.jsx
+@@ -1,4 +1,3 @@
+-import React from 'react';
+ import ReactMarkdown from 'react-markdown';
+ 
+ const whitepaperContent = `# AI Router: White Paper
+@@ -10,7 +9,7 @@ const whitepaperContent = `# AI Router: White Paper
+ 
+ ## Summary
+ 
+-AI Router lets a person ask a question once and get an answer that is the right size for it. The choice is made by the **Universal Command Protocol (UCP)**, patent pending, which applies clear, fixed rules instead of guesswork.
++AI Router lets a person ask a question once and get an answer that is the right size for it. The choice is made by the **Universal Command Protocol (UCP)**, which applies clear, fixed rules instead of guesswork.
+ 
+ ---
+ 
