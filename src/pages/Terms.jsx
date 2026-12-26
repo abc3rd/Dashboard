@@ -7,7 +7,7 @@ export default function Terms() {
     <LegalPage
       title="Terms and Conditions"
       effectiveDate="November 4, 2026"
-      intro={`These Terms and Conditions ("Terms") govern your use of the Deterministic Dashboard application (the "Service"), provided by Omega UI, LLC. By creating an account or using the Service, you agree to these Terms. If you do not agree, do not use the Service.`}
+      intro={`These Terms and Conditions ("Terms") govern your use of the AI Router application (the "Service"), provided by Omega UI, LLC. By creating an account or using the Service, you agree to these Terms. If you do not agree, do not use the Service.`}
       contactEmail={CONTACT_EMAIL}
       sections={[
         {
@@ -21,7 +21,7 @@ export default function Terms() {
           id: 'the-service',
           heading: 'The Service',
           paragraphs: [
-            'Deterministic Dashboard routes your prompts to AI models using the Universal Command Protocol (UCP) and deterministic, rules-based selection. The Service evaluates each prompt against configured routing rules to select the most appropriate model, tracks performance metrics such as latency and confidence, and logs your query history for your private review.',
+            'AI Router routes your prompts to AI models using the Universal Command Protocol (UCP) and deterministic, rules-based selection. The Service evaluates each prompt against configured routing rules to select the most appropriate model, records how long each answer took, and keeps your question history for you when you are signed in.',
             'The Service includes a free tier with a daily query limit and a paid subscription (Omega Access) with higher limits and additional features as described below.',
           ],
         },
@@ -42,7 +42,7 @@ export default function Terms() {
           id: 'usage-limits',
           heading: 'Free Tier and Usage Limits',
           paragraphs: [
-            'The free tier allows a limited number of queries per day at no cost. Daily limits are measured per account (or per anonymous session identifier when you are not signed in) and reset on a rolling basis.',
+            'The free tier allows a limited number of queries per day at no cost. Daily limits are measured per account (or per IP address when you are not signed in) and reset once a day at midnight UTC.',
             [
               'When you reach the free-tier limit, you must wait for the limit to reset or subscribe to Omega Access for unlimited routing.',
               'We may adjust free-tier limits, available models, and features at any time. Routing rules and model availability are set by administrators and may change without notice.',

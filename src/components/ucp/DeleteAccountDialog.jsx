@@ -23,7 +23,9 @@ export default function DeleteAccountDialog() {
       if (!response.data?.success) {
         throw new Error(response.data?.error || 'Deletion failed');
       }
-      toast.success('Account deletion completed. You will be logged out.');
+      toast.success(response.data.userDeleted
+        ? 'Your account and questions are deleted.'
+        : 'Your questions are deleted. Press Support to have the account itself removed.');
       setTimeout(() => {
         logout(true);
       }, 1500);
@@ -50,9 +52,9 @@ export default function DeleteAccountDialog() {
               <AlertTriangle className="w-5 h-5 text-destructive" />
             </div>
             <div className="flex-1">
-              <h3 className="font-semibold text-foreground mb-1">Danger Zone</h3>
+              <h3 className="font-semibold text-foreground mb-1">Delete your account</h3>
               <p className="text-sm text-muted-foreground mb-3">
-                Permanently delete your account and all associated query data. This action cannot be undone.
+                This deletes your account and every question you saved. It can't be undone.
               </p>
               <Button
                 variant="destructive"
@@ -75,7 +77,7 @@ export default function DeleteAccountDialog() {
               Delete Account
             </DialogTitle>
             <DialogDescription>
-              This will permanently delete your account and all your query logs. This action is irreversible.
+              This will permanently delete your account and all your saved questions.
               Type <strong className="text-foreground">DELETE</strong> to confirm.
             </DialogDescription>
           </DialogHeader>

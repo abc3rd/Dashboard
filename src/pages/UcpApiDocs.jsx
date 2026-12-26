@@ -9,6 +9,7 @@ import { toast } from 'sonner';
 import JsonViewer from '@/components/ucp/JsonViewer';
 import UcpStatusBadge from '@/components/ucp/UcpStatusBadge';
 import { UcpRouterService } from '@/components/ucp/UcpService';
+import AdminOnly from '@/components/AdminOnly';
 
 function CodeBlock({ code, language = 'javascript' }) {
   const [copied, setCopied] = useState(false);
@@ -41,7 +42,7 @@ function CodeBlock({ code, language = 'javascript' }) {
   );
 }
 
-export default function UcpApiDocs() {
+function ApiDocs() {
   const { data: serviceInfo } = useQuery({
     queryKey: ['ucpRouterInfo'],
     queryFn: () => UcpRouterService.getInfo(),
@@ -328,4 +329,8 @@ interface AskResponse {
       </div>
     </div>
   );
+}
+
+export default function UcpApiDocs() {
+  return <AdminOnly><ApiDocs /></AdminOnly>;
 }
