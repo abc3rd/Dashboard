@@ -9,7 +9,7 @@ const whitepaperContent = `# AI Router: White Paper
 
 ## Summary
 
-AI Router lets a person ask a question once and get an answer that is the right size for it. The choice is made by the **Universal Command Protocol (UCP)**, patent pending, which applies clear, fixed rules instead of guesswork.
+AI Router lets a person ask a question once and get an answer that is the right size for it. The choice is made by the **Universal Command Protocol (UCP)**, which applies clear, fixed rules instead of guesswork.
 
 ---
 

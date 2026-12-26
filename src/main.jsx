@@ -2,6 +2,9 @@ import React from 'react'
 import ReactDOM from 'react-dom/client'
 import App from '@/App.jsx'
 import '@/index.css'
+import { reloadWhenVersionIsStale } from '@/lib/staleVersion'
+
+reloadWhenVersionIsStale();
 
 // Auto-sync dark mode with system preference
 function syncDarkMode() {

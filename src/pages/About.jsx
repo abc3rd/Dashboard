@@ -16,15 +16,15 @@ export default function About() {
         </p>
         <p>
           The choice follows fixed rules, so the same question is handled the same way every time. That is the idea
-          behind the <strong className="text-foreground">Universal Command Protocol (UCP)</strong>, patent pending,
-          from Omega UI: interpret once, execute infinitely.
+          behind the <strong className="text-foreground">Universal Command Protocol (UCP)</strong> from Omega UI:
+          interpret once, execute infinitely.
         </p>
         <p>
           You can ask {FREE_DAILY_LIMIT} questions a day for free without an account. If you sign in, your questions
           and answers are saved so you can find them again.
         </p>
         <p>
-          Answers come from AI and can be wrong, so check anything important, like health, money or legal questions.
+          Answers come from AI and can be wrong. Check anything important, like health, money or legal questions.
         </p>
         <p>
           AI Router is made and supported by{' '}

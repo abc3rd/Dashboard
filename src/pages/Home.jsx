@@ -46,6 +46,11 @@ export default function Home() {
   const isPro = tier === 'pro';
   const remaining = Math.max(0, FREE_DAILY_LIMIT - todayCount);
 
+  // Fetch the answer card ahead of time, so an answer never waits on it.
+  useEffect(() => {
+    loadAnswerCard().catch(() => {});
+  }, []);
+
   const setPrompt = (value) => {
     kept.prompt = value;
     setPromptState(value);
@@ -78,7 +83,6 @@ export default function Home() {
   const ask = (text) => {
     const question = text.trim();
     if (!question || askMutation.isPending) return;
-    loadAnswerCard(); // Warm the answer card while the answer is on its way.
     setPrompt(text);
     setResult(null);
     askMutation.mutate(question);
