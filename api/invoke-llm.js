@@ -14,7 +14,7 @@ export default async function handler(req, res) {
   const anthropicKey = process.env.ANTHROPIC_API_KEY;
   try {
     if (geminiKey) {
-      const model = process.env.GEMINI_MODEL || 'gemini-2.0-flash';
+      const model = process.env.GEMINI_MODEL || 'gemini-3.8-flash';
       const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', 'x-goog-api-key': geminiKey },
@@ -40,7 +40,7 @@ export default async function handler(req, res) {
       return res.status(200).json({ output: text, provider: 'anthropic', model });
     }
     return res.status(503).json({
-      error: 'AI not configured yet: add GEMINI_API_KEY (or ANTHROPIC_API_KEY) to this Vercel project env vars and redeploy.',
+      error: 'Questions are paused for a moment. Please try again later.',
     });
   } catch (e) {
     return res.status(502).json({ error: 'AI service unreachable. Please try again later.' });

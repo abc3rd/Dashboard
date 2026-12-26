@@ -96,7 +96,7 @@ const auth={
 async function invokeLLM(prompt){ const r=await fetch('/api/invoke-llm',{method:'POST',
     headers:{'Content-Type':'application/json'},body:JSON.stringify({prompt})});
   const data=await r.json().catch(()=>({}));
-  if(!r.ok)throw new Error(data.error||'AI service unavailable. Add GEMINI_API_KEY to the Vercel project and redeploy.');
+  if(!r.ok)throw new Error(data.error||'AI service unavailable');
   return data.output; }
 
 const DEFAULT_PACKET={ucp_version:'1.0',command_type:'ai_router',

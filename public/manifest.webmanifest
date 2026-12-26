@@ -1,14 +1,14 @@
 {
   "name": "AI Router",
-  "short_name": "DD Dashboard",
-  "description": "Deterministic AI model routing, monitoring, audit trails, and cost analytics.",
+  "short_name": "AI Router",
+  "description": "Ask any question. AI Router sends it to the AI model that fits best and brings back the answer.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
   "orientation": "portrait-primary",
   "background_color": "#1d1d1d",
   "theme_color": "#1d1d1d",
-  "lang": "es-US",
+  "lang": "en-US",
   "icons": [
     {
       "src": "/icons/icon-192.png",

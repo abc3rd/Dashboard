@@ -16,8 +16,17 @@ import PullToRefresh from '@/components/ucp/PullToRefresh';
 import PageLoadingSpinner from '@/components/PageLoadingSpinner';
 import { UcpRouterService } from '@/components/ucp/UcpService';
 import { useSubscription, useDailyQueryCount, FREE_DAILY_LIMIT } from '@/hooks/useSubscription';
-import { isAndroidTWA } from '@/lib/platform';
 import { useSessionId } from '@/hooks/useSessionId';
+import { useAuth } from '@/lib/AuthContext';
+import { isAndroidTWA } from '@/lib/platform';
+
+// Shown instead of raw server text, so people never see an internal error.
+function friendlyError(error) {
+  if (error?.code === 'free_limit_reached') {
+    return `You've used today's ${FREE_DAILY_LIMIT} free questions. You can ask more tomorrow.`;
+  }
+  return "That question didn't go through. Please check your connection and try again.";
+}
 
 export default function Home() {
   const [prompt, setPrompt] = useState('');
@@ -25,10 +34,10 @@ export default function Home() {
   const [optimisticQuery, setOptimisticQuery] = useState(null);
   const queryClient = useQueryClient();
   const { tier } = useSubscription();
-  // Android (Google Play) build: no paid-plan links.
-  const androidTWA = isAndroidTWA();
   const todayCount = useDailyQueryCount();
   const sessionId = useSessionId();
+  const { isAuthenticated, navigateToLogin } = useAuth();
+  const [androidApp] = useState(() => isAndroidTWA());
   const isPro = tier === 'pro';
   const remaining = Math.max(0, FREE_DAILY_LIMIT - todayCount);
 
@@ -66,26 +75,22 @@ export default function Home() {
 
   return (
     <div className="min-h-screen bg-gradient-to-b from-background to-muted/30">
-      <div className="max-w-5xl mx-auto px-4 py-12">
+      <div className="max-w-5xl mx-auto px-4 py-5 md:py-12">
         {/* Header */}
-        <div className="text-center mb-12">
-          <div className="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-gradient-to-br from-brand to-brand-dark mb-6">
+        <div className="text-center mb-5 md:mb-12">
+          <div className="hidden md:inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-gradient-to-br from-brand to-brand-dark mb-6">
             <Sparkles className="w-8 h-8 text-white" />
           </div>
-          <h1 className="text-4xl font-bold text-foreground mb-3">
+          <h1 className="text-3xl md:text-4xl font-bold text-foreground mb-2 md:mb-3">
             AI Router
           </h1>
-          <p className="text-sm text-muted-foreground mb-3">
-            by Omega UI —{' '}
-            <a href="https://omegaui.com" target="_blank" rel="noopener noreferrer" className="text-brand underline">omegaui.com</a>
-          </p>
-          <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-            Ask any question and watch the Universal Command Protocol (UCP) 
-            route it to the optimal AI model using deterministic rules. 
+          <p className="text-base md:text-lg text-muted-foreground max-w-2xl mx-auto">
+            Ask any question. AI Router sends it to the AI model that fits best
+            and brings back the answer.
             <span className="font-medium text-foreground"> Interpret once. Execute infinitely.</span>
           </p>
-          <div className="mt-4 flex items-center justify-center gap-3">
-            <UcpStatusBadge showDetails />
+          <div className="mt-2 md:mt-4 flex items-center justify-center gap-3">
+            <UcpStatusBadge />
           </div>
         </div>
 
@@ -95,16 +100,20 @@ export default function Home() {
             <div className="flex items-center gap-2 text-sm">
               <Sparkles className="w-4 h-4 text-brand" />
               <span className="text-muted-foreground">
-                Free tier • <span className="font-medium text-foreground">{remaining}</span>/{FREE_DAILY_LIMIT} queries left today
+                {isAuthenticated ? (
+                  <>Free • <span className="font-medium text-foreground">{remaining}</span> of {FREE_DAILY_LIMIT} questions left today</>
+                ) : (
+                  <>Free • {FREE_DAILY_LIMIT} questions a day, no sign-in needed</>
+                )}
               </span>
             </div>
-            {!androidTWA && (
-            <Link
-              to="/Pricing"
-              className="inline-flex items-center gap-1.5 text-sm font-medium text-brand hover:underline"
-            >
-              <Crown className="w-4 h-4" /> Upgrade
-            </Link>
+            {!androidApp && (
+              <Link
+                to="/Pricing"
+                className="inline-flex items-center gap-1.5 text-sm font-medium text-brand hover:underline"
+              >
+                <Crown className="w-4 h-4" /> Upgrade
+              </Link>
             )}
           </div>
         )}
@@ -114,28 +123,28 @@ export default function Home() {
               <Crown className="w-4 h-4 text-brand" />
               <span className="font-medium text-brand">Omega Access — unlimited routing</span>
             </div>
-            {!androidTWA && (
-            <Link to="/Pricing" className="text-sm text-brand/80 hover:underline">
-              Manage
-            </Link>
+            {!androidApp && (
+              <Link to="/Pricing" className="text-sm text-brand/80 hover:underline">
+                Manage
+              </Link>
             )}
           </div>
         )}
 
         {/* Main Input Card */}
         <Card className="border-0 shadow-xl bg-card/80 backdrop-blur-sm mb-8">
-          <CardHeader className="pb-4">
+          <CardHeader className="p-4 pb-2 md:p-6 md:pb-4">
             <CardTitle className="text-lg font-semibold text-card-foreground">
               Ask a Question
             </CardTitle>
           </CardHeader>
-          <CardContent>
+          <CardContent className="p-4 pt-0 md:p-6 md:pt-0">
             <PromptInput
               value={prompt}
               onChange={setPrompt}
               onSubmit={handleSubmit}
               isLoading={askMutation.isPending}
-              placeholder="What would you like to know? Try a short question for the fast model, or a longer one for the smart model..."
+              placeholder="What would you like to know?"
             />
           </CardContent>
         </Card>
@@ -154,9 +163,9 @@ export default function Home() {
           <Card className="border-red-200 bg-red-50 mb-8">
             <CardContent className="p-4">
               <p className="text-red-700 mb-2">
-                {askMutation.error?.message || 'Unknown error'}
+                {friendlyError(askMutation.error)}
               </p>
-              {askMutation.error?.code === 'free_limit_reached' && !androidTWA && (
+              {askMutation.error?.code === 'free_limit_reached' && !androidApp && (
                 <Link
                   to="/Pricing"
                   className="inline-flex items-center gap-1.5 mt-2 px-4 py-2 rounded-lg bg-brand text-white text-sm font-medium hover:bg-brand-dark transition-colors"
@@ -168,7 +177,14 @@ export default function Home() {
           </Card>
         )}
 
-        {/* Metrics + History with Pull-to-Refresh */}
+        {/* Metrics + History belong to an account, so visitors get a sign-in line instead of empty charts */}
+        {!isAuthenticated && (
+          <p className="text-center text-sm text-muted-foreground">
+            <button onClick={navigateToLogin} className="min-h-[44px] font-medium text-brand hover:underline">Sign in</button>
+            {' '}to keep a history of your questions.
+          </p>
+        )}
+        {isAuthenticated && (
         <PullToRefresh
           onRefresh={async () => {
             await queryClient.invalidateQueries({ queryKey: ['allQueryLogs'] });
@@ -182,6 +198,7 @@ export default function Home() {
           {/* Query History Table */}
           <QueryHistoryTable limit={10} optimisticQuery={optimisticQuery} />
         </PullToRefresh>
+        )}
       </div>
     </div>
   );
