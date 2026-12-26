@@ -13,7 +13,7 @@ export default function Contact() {
       <p className="mt-6 text-base text-muted-foreground">
         You can also write to{' '}
         <a href={`mailto:${CONTACT_EMAIL}`} className="font-medium text-brand hover:underline break-all">{CONTACT_EMAIL}</a>.
-        We usually answer within 1 to 2 business days.
+        We usually answer within two business days.
       </p>
     </div>
   );

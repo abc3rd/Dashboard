@@ -24,7 +24,7 @@ export default function About() {
           and answers are saved so you can find them again.
         </p>
         <p>
-          Answers come from AI and can be wrong, so check anything important, like health, money or legal questions.
+          Answers come from AI and can be wrong. Check anything important, like health, money or legal questions.
         </p>
         <p>
           AI Router is made and supported by{' '}
