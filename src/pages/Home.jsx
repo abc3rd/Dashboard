@@ -148,11 +148,10 @@ export default function Home() {
               </Button>
               {!isAuthenticated && (
                 <p className="text-center text-sm text-muted-foreground">
-                  Want to find your answers again later?{' '}
-                  <button onClick={navigateToLogin} className="min-h-[44px] font-medium text-brand hover:underline">
+                  <button onClick={navigateToLogin} className="py-3 font-medium text-brand hover:underline">
                     Sign in
                   </button>{' '}
-                  and the ones you ask next are saved.
+                  and your next answers are saved, so you can find them again.
                 </p>
               )}
             </div>

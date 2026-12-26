@@ -207,8 +207,9 @@ export default function Layout({ children, currentPageName }) {
       </header>
 
       {/* Main Content with slide animations */}
-      <main className="md:pb-0" style={{ paddingBottom: 'calc(4rem + env(safe-area-inset-bottom))' }}>
-        <AnimatePresence mode="wait" initial={false}>
+      <main>
+        {/* Every page opens at its top, except a link to one part of a page. */}
+        <AnimatePresence mode="wait" initial={false} onExitComplete={() => { if (!location.hash) window.scrollTo(0, 0); }}>
           <motion.div
             key={location.pathname}
             initial={{ opacity: 0, x: direction > 0 ? 60 : -60 }}
@@ -250,7 +251,7 @@ export default function Layout({ children, currentPageName }) {
 
       {/* Footer */}
       {/* Bottom padding clears the fixed mobile tab bar (56px) plus the device safe area */}
-      <footer className="py-8 mt-12 border-t border-border bg-background pb-[calc(4rem_+_env(safe-area-inset-bottom))] md:pb-8">
+      <footer className="py-8 mt-8 border-t border-border bg-background pb-[calc(4rem_+_env(safe-area-inset-bottom))] md:pb-8">
         <div className="max-w-5xl mx-auto px-4 text-center space-y-4">
           <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-sm">
             <Link to={createPageUrl('About')} className="text-muted-foreground hover:text-brand transition-colors">
