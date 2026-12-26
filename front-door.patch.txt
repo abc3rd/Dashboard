@@ -1,0 +1,1507 @@
+diff --git a/index.html b/index.html
+index 5d322e6..7ea37aa 100644
+--- a/index.html
++++ b/index.html
+@@ -5,17 +5,17 @@
+     <meta name="referrer" content="no-referrer" />
+     <link rel="icon" type="image/svg+xml" href="/icon.svg" />
+     <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
++    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+     <meta name="theme-color" content="#1077d3" />
+     <meta name="apple-mobile-web-app-capable" content="yes" />
+     <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+-    <meta name="apple-mobile-web-app-title" content="DD Dashboard" />
++    <meta name="apple-mobile-web-app-title" content="AI Router" />
+     <link rel="manifest" href="/manifest.json" />
+-    <meta name="description" content="Deterministic Dashboard routes your prompts to the optimal AI model using the Universal Command Protocol (UCP), with real-time performance monitoring, query history, tagging, and cost analytics." />
+-    <meta property="og:title" content="Deterministic Dashboard — AI Model Routing & Monitoring" />
+-    <meta property="og:description" content="Deterministic, inspectable AI model routing with a free tier and Omega Access subscription. Real-time monitoring, query history, and cost analytics." />
++    <meta name="description" content="Ask any question. AI Router sends it to the AI model that fits best and brings back the answer. Free to try, made by Omega UI." />
++    <meta property="og:title" content="AI Router by Omega UI" />
++    <meta property="og:description" content="Ask any question. AI Router sends it to the AI model that fits best and brings back the answer." />
+     <meta property="og:type" content="website" />
+-    <title>Deterministic Dashboard — AI Model Routing & Monitoring</title>
++    <title>AI Router by Omega UI</title>
+   </head>
+   <body>
+     <div id="root"></div>
+diff --git a/public/icons/apple-touch-icon.png b/public/icons/apple-touch-icon.png
+new file mode 100644
+index 0000000000000000000000000000000000000000..e6ae1d2a7684131b311b1be26b1867eb0dee2f8b
+GIT binary patch
+literal 2381
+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
+
+literal 0
+HcmV?d00001
+
+diff --git a/public/icons/icon-192.png b/public/icons/icon-192.png
+new file mode 100644
+index 0000000000000000000000000000000000000000..b37bc98cde27654978613b2645a0f02c6c4d23fc
+GIT binary patch
+literal 2584
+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
+b(9~s2KzkqYalE}?;{y&hr>yHN&nEu~YHFa*
+
+literal 0
+HcmV?d00001
+
+diff --git a/public/icons/icon-512.png b/public/icons/icon-512.png
+new file mode 100644
+index 0000000000000000000000000000000000000000..0bec4d989803da51868a03b330e5e9ae8a865cae
+GIT binary patch
+literal 7013
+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
+
+literal 0
+HcmV?d00001
+
+diff --git a/public/icons/icon-maskable-512.png b/public/icons/icon-maskable-512.png
+new file mode 100644
+index 0000000000000000000000000000000000000000..745b7412080ca9d631cfa220849cd754c2dd4045
+GIT binary patch
+literal 6402
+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
+Avj6}9
+
+literal 0
+HcmV?d00001
+
+diff --git a/public/manifest.json b/public/manifest.json
+index 0acc8d9..6835fa1 100644
+--- a/public/manifest.json
++++ b/public/manifest.json
+@@ -1,7 +1,7 @@
+ {
+-  "name": "Deterministic Dashboard",
+-  "short_name": "DD Dashboard",
+-  "description": "Deterministic, inspectable AI model routing with a free tier and Omega Access subscription, plus real-time performance monitoring, query history, and cost analytics.",
++  "name": "AI Router",
++  "short_name": "AI Router",
++  "description": "Ask any question. AI Router sends it to the AI model that fits best and brings back the answer.",
+   "start_url": "/",
+   "scope": "/",
+   "display": "standalone",
+@@ -12,6 +12,6 @@
+     { "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
+     { "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+     { "src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+-    { "src": "/icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
++    { "src": "/icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+   ]
+ }
+diff --git a/src/Layout.jsx b/src/Layout.jsx
+index bb2875f..b9e091e 100644
+--- a/src/Layout.jsx
++++ b/src/Layout.jsx
+@@ -1,15 +1,20 @@
+ import React, { useRef, useState, useEffect } from 'react';
+ import { Link, useLocation, useNavigate } from 'react-router-dom';
+ import { createPageUrl } from './utils';
+-import { Sparkles, Settings, MessageSquare, Book, Activity, ChevronLeft, Crown } from 'lucide-react';
++import { Sparkles, Settings, MessageSquare, Book, Activity, ChevronLeft, Crown, Info, LogIn } from 'lucide-react';
+ import { cn } from '@/lib/utils';
+ import { Toaster } from '@/components/ui/sonner';
+ import AboutUcpDrawer from '@/components/ucp/AboutUcpDrawer';
+ import { openCookieSettings } from '@/components/CookieConsentBanner';
++import SupportButton from '@/components/SupportButton';
++import { useAuth } from '@/lib/AuthContext';
++import { isAndroidTWA } from '@/lib/platform';
+ import { motion, AnimatePresence } from 'framer-motion';
+ 
+ const PAGE_TITLES = {
+   Home: 'Ask',
++  About: 'About',
++  Contact: 'Contact',
+   PerformanceMonitoring: 'Monitoring',
+   RouterPacket: 'Router Packet',
+   UcpApiDocs: 'API Docs',
+@@ -21,11 +26,13 @@ const PAGE_TITLES = {
+ };
+ 
+ // Root bottom-tab screens that show the brand logo instead of a back button.
+-const ROOT_PAGES = ['Home', 'PerformanceMonitoring', 'RouterPacket', 'Pricing', 'UcpApiDocs'];
++const ROOT_PAGES = ['Home', 'PerformanceMonitoring', 'RouterPacket', 'Pricing', 'UcpApiDocs', 'About'];
+ 
+ export default function Layout({ children, currentPageName }) {
+   const location = useLocation();
+   const navigate = useNavigate();
++  const { isAuthenticated, navigateToLogin } = useAuth();
++  const [androidApp] = useState(() => isAndroidTWA());
+   const [direction, setDirection] = useState(1);
+   // Every bottom tab keeps its own navigation stack, so switching tabs restores
+   // where the user left off while transitions can still tell forward from backward.
+@@ -89,13 +96,16 @@ export default function Layout({ children, currentPageName }) {
+     setDirection(from !== -1 && to < from ? -1 : 1);
+     if (target !== current) navigate(target);
+   };
++  // Visitors only see tabs they can use; account tabs appear after sign-in.
++  // The Android app never shows plans or prices.
+   const navItems = [
+-    { name: 'Home', icon: MessageSquare, label: 'Ask', ariaLabel: 'Ask a question' },
+-    { name: 'PerformanceMonitoring', icon: Activity, label: 'Monitoring', ariaLabel: 'Monitoring dashboard' },
+-    { name: 'RouterPacket', icon: Settings, label: 'Packet', ariaLabel: 'Router packet settings' },
+-    { name: 'Pricing', icon: Crown, label: 'Pricing', ariaLabel: 'Pricing and plans' },
+-    { name: 'UcpApiDocs', icon: Book, label: 'Docs', ariaLabel: 'API documentation' }
+-  ];
++    { name: 'Home', icon: MessageSquare, label: 'Ask', ariaLabel: 'Ask a question', show: true },
++    { name: 'PerformanceMonitoring', icon: Activity, label: 'Monitoring', ariaLabel: 'Monitoring dashboard', show: isAuthenticated },
++    { name: 'RouterPacket', icon: Settings, label: 'Packet', ariaLabel: 'Router packet settings', show: isAuthenticated },
++    { name: 'Pricing', icon: Crown, label: 'Pricing', ariaLabel: 'Pricing and plans', show: !androidApp },
++    { name: 'UcpApiDocs', icon: Book, label: 'Docs', ariaLabel: 'API documentation', show: isAuthenticated },
++    { name: 'About', icon: Info, label: 'About', ariaLabel: 'About AI Router', show: !isAuthenticated }
++  ].filter((item) => item.show);
+ 
+   return (
+     <div className="min-h-screen bg-background">
+@@ -113,8 +123,11 @@ export default function Layout({ children, currentPageName }) {
+               <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-brand to-brand-dark flex items-center justify-center">
+                 <Sparkles className="w-4 h-4 text-white" />
+               </div>
+-              <span className="font-semibold text-lg hidden sm:block">Deterministic Dashboard</span>
++              <span className="font-semibold text-lg">AI Router</span>
+             </Link>
++            <a href="https://omegaui.com" className="mr-auto ml-2 text-sm text-muted-foreground hover:text-brand transition-colors">
++              by Omega UI
++            </a>
+ 
+             <div className="flex items-center gap-1">
+               {navItems.map((item) => (
+@@ -136,6 +149,16 @@ export default function Layout({ children, currentPageName }) {
+               <div className="hidden md:block ml-2">
+                 <AboutUcpDrawer />
+               </div>
++              {!isAuthenticated && (
++                <button
++                  onClick={navigateToLogin}
++                  className="flex items-center gap-2 px-3 py-2 rounded-lg text-sm font-medium min-h-[44px] text-muted-foreground hover:text-foreground hover:bg-muted transition-all"
++                >
++                  <LogIn className="w-4 h-4" />
++                  Sign in
++                </button>
++              )}
++              <SupportButton className="ml-2" />
+             </div>
+           </div>
+         </div>
+@@ -148,12 +171,17 @@ export default function Layout({ children, currentPageName }) {
+       >
+         <div className="flex items-center h-12 px-4 gap-3">
+           {ROOT_PAGES.includes(currentPageName) ? (
+-            <Link to={createPageUrl('Home')} className="flex items-center gap-2">
+-              <div className="w-7 h-7 rounded-lg bg-gradient-to-br from-brand to-brand-dark flex items-center justify-center">
+-                <Sparkles className="w-3.5 h-3.5 text-white" />
+-              </div>
+-              <span className="font-semibold text-sm text-foreground">Deterministic Dashboard</span>
+-            </Link>
++            <>
++              <Link to={createPageUrl('Home')} className="flex items-center gap-2 min-h-[44px]">
++                <div className="w-7 h-7 rounded-lg bg-gradient-to-br from-brand to-brand-dark flex items-center justify-center">
++                  <Sparkles className="w-3.5 h-3.5 text-white" />
++                </div>
++                <span className="font-semibold text-sm text-foreground">AI Router</span>
++              </Link>
++              <a href="https://omegaui.com" className="-ml-1 inline-flex items-center min-h-[44px] text-xs text-muted-foreground">
++                by Omega UI
++              </a>
++            </>
+           ) : (
+             <>
+               <button
+@@ -168,6 +196,17 @@ export default function Layout({ children, currentPageName }) {
+               </span>
+             </>
+           )}
++          <div className="ml-auto flex items-center gap-1">
++            {!isAuthenticated && (
++              <button
++                onClick={navigateToLogin}
++                className="px-2 min-h-[44px] text-xs font-medium text-brand"
++              >
++                Sign in
++              </button>
++            )}
++            <SupportButton compact />
++          </div>
+         </div>
+       </header>
+ 
+@@ -217,7 +256,7 @@ export default function Layout({ children, currentPageName }) {
+       {/* Bottom padding clears the fixed mobile tab bar (56px) plus the device safe area */}
+       <footer className="py-8 mt-12 border-t border-border bg-background pb-[calc(4rem_+_env(safe-area-inset-bottom))] md:pb-8">
+         <div className="max-w-5xl mx-auto px-4 text-center space-y-4">
+-          <div className="flex items-center justify-center gap-4 text-sm">
++          <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-sm">
+             <Link to={createPageUrl('About')} className="text-muted-foreground hover:text-brand transition-colors">
+               About
+             </Link>
+@@ -243,7 +282,11 @@ export default function Layout({ children, currentPageName }) {
+             </button>
+           </div>
+           <div className="flex items-center justify-center gap-2 text-sm text-muted-foreground">
+-            <span>Powered by Deterministic Dashboard — Omega UI, LLC</span>
++            <span>
++              AI Router by{' '}
++              <a href="https://omegaui.com" className="text-brand hover:underline">Omega UI, LLC</a>
++              {' '}• omegaui.com
++            </span>
+           </div>
+         </div>
+       </footer>
+diff --git a/src/components/CookieConsentBanner.jsx b/src/components/CookieConsentBanner.jsx
+index 2dba99f..a3ba587 100644
+--- a/src/components/CookieConsentBanner.jsx
++++ b/src/components/CookieConsentBanner.jsx
+@@ -1,4 +1,5 @@
+ import { useEffect, useState } from 'react';
++import { Link } from 'react-router-dom';
+ import { Cookie } from 'lucide-react';
+ import { Button } from '@/components/ui/button';
+ 
+@@ -41,7 +42,10 @@ export default function CookieConsentBanner() {
+     } else {
+       setVisible(true);
+     }
+-    const handler = () => setVisible(true);
++    const handler = () => {
++      setVisible(true);
++      window.scrollTo({ top: 0, behavior: 'smooth' });
++    };
+     window.addEventListener('dd-open-cookie-settings', handler);
+     return () => window.removeEventListener('dd-open-cookie-settings', handler);
+   }, []);
+@@ -54,40 +58,30 @@ export default function CookieConsentBanner() {
+ 
+   if (!visible) return null;
+ 
++  // Sits at the top of the page instead of floating over it, so it never hides
++  // the question box or the bottom tabs on a phone.
+   return (
+     <div
+-      className="fixed bottom-0 left-0 right-0 z-[9999] p-3 sm:p-4"
+-      role="dialog"
+-      aria-live="polite"
+-      aria-label="Cookie consent"
++      className="border-b border-border bg-card"
++      style={{ paddingTop: 'env(safe-area-inset-top)' }}
++      role="region"
++      aria-label="Cookie choices"
+     >
+-      <div className="mx-auto max-w-3xl rounded-xl border border-border bg-card shadow-2xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center gap-4">
+-        <div className="flex items-start gap-3 flex-1">
+-          <div className="hidden sm:flex w-10 h-10 rounded-lg bg-brand/10 items-center justify-center shrink-0">
+-            <Cookie className="w-5 h-5 text-brand" />
+-          </div>
+-          <p className="text-sm text-muted-foreground">
+-            We use local storage to keep you signed in and operate the Service. With your
+-            consent, we also use analytics storage to improve reliability. See our{' '}
+-            <a href="/PrivacyPolicy" className="text-brand hover:underline">Privacy Policy</a>.
+-          </p>
+-        </div>
++      <div className="mx-auto max-w-5xl px-4 py-2 flex items-center gap-3">
++        <Cookie className="hidden sm:block w-5 h-5 text-brand shrink-0" aria-hidden="true" />
++        <p className="flex-1 text-xs sm:text-sm text-muted-foreground">
++          We store what keeps you signed in. OK to also measure how the app is used?{' '}
++          <Link to="/PrivacyPolicy" className="text-brand hover:underline">Privacy Policy</Link>
++        </p>
+         <div className="flex items-center gap-2 shrink-0">
+-          <Button
+-            variant="outline"
+-            className="min-h-[44px] flex-1 sm:flex-none"
+-            onClick={() => decide('denied')}
+-          >
++          <Button variant="outline" size="sm" className="min-h-[40px]" onClick={() => decide('denied')}>
+             Decline
+           </Button>
+-          <Button
+-            className="min-h-[44px] flex-1 sm:flex-none bg-brand hover:bg-brand-dark"
+-            onClick={() => decide('granted')}
+-          >
++          <Button size="sm" className="min-h-[40px] bg-brand hover:bg-brand-dark" onClick={() => decide('granted')}>
+             Accept
+           </Button>
+         </div>
+       </div>
+     </div>
+   );
+-}
+\ No newline at end of file
++}
+diff --git a/src/components/SignInRequired.jsx b/src/components/SignInRequired.jsx
+new file mode 100644
+index 0000000..24ea4b8
+--- /dev/null
++++ b/src/components/SignInRequired.jsx
+@@ -0,0 +1,20 @@
++import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
++import { Button } from '@/components/ui/button';
++import { useAuth } from '@/lib/AuthContext';
++
++export default function SignInRequired({ title, description }) {
++  const { navigateToLogin } = useAuth();
++  return (
++    <div className="min-h-[60vh] flex items-center justify-center px-4">
++      <Card className="max-w-md w-full text-center">
++        <CardHeader>
++          <CardTitle>{title}</CardTitle>
++          <CardDescription>{description}</CardDescription>
++        </CardHeader>
++        <CardContent>
++          <Button onClick={() => navigateToLogin()}>Sign in</Button>
++        </CardContent>
++      </Card>
++    </div>
++  );
++}
+diff --git a/src/components/SupportButton.jsx b/src/components/SupportButton.jsx
+new file mode 100644
+index 0000000..a94d0ba
+--- /dev/null
++++ b/src/components/SupportButton.jsx
+@@ -0,0 +1,23 @@
++import { LifeBuoy } from 'lucide-react';
++import { cn } from '@/lib/utils';
++
++const SUPPORT_URL = 'https://omegaui.com/support';
++
++// Omega UI support button: always magenta, on every screen. Opens the Omega
++// support desk, where a message becomes a ticket.
++export default function SupportButton({ compact = false, className }) {
++  return (
++    <a
++      href={SUPPORT_URL}
++      aria-label="Get support from Omega UI"
++      className={cn(
++        'inline-flex items-center justify-center gap-1.5 rounded-full bg-[#ea00ea] font-semibold text-white hover:bg-[#c800c8] transition-colors',
++        compact ? 'px-3 h-9 text-xs' : 'px-4 min-h-[40px] text-sm',
++        className
++      )}
++    >
++      <LifeBuoy className="w-4 h-4" aria-hidden="true" />
++      Support
++    </a>
++  );
++}
+diff --git a/src/components/ucp/AndroidUpgradeNotice.jsx b/src/components/ucp/AndroidUpgradeNotice.jsx
+index 94519a6..161556a 100644
+--- a/src/components/ucp/AndroidUpgradeNotice.jsx
++++ b/src/components/ucp/AndroidUpgradeNotice.jsx
+@@ -10,13 +10,13 @@ export default function AndroidUpgradeNotice() {
+       <CardContent className="p-6 space-y-4">
+         <div className="flex items-center gap-2">
+           <Shield className="w-5 h-5 text-brand" aria-hidden="true" />
+-          <h2 className="text-lg font-semibold text-foreground">Omega Access on Android</h2>
++          <h2 className="text-lg font-semibold text-foreground">Nothing to buy here</h2>
+         </div>
+         <p className="text-sm text-muted-foreground leading-relaxed">
+-          External purchases are not available in this Android build. If Omega Access
+-          is already active on your account, sign in with the same account to use it here.
++          AI Router is free to use in this app, with a set number of questions each day.
++          If your account already has Omega Access, sign in with it and it works here too.
+         </p>
+-        <Link to="/Contact" className="inline-flex min-h-11 items-center text-sm text-brand underline">Customer support</Link>
++        <Link to="/" className="inline-flex min-h-11 items-center text-sm text-brand underline">Back to Ask</Link>
+       </CardContent>
+     </Card>
+   );
+diff --git a/src/components/ucp/AnswerCard.jsx b/src/components/ucp/AnswerCard.jsx
+index b0459c2..03a369a 100644
+--- a/src/components/ucp/AnswerCard.jsx
++++ b/src/components/ucp/AnswerCard.jsx
+@@ -6,9 +6,11 @@ import ReactMarkdown from 'react-markdown';
+ import ModelBadge from './ModelBadge';
+ import ConfidenceMeter from './ConfidenceMeter';
+ import JsonViewer from './JsonViewer';
++import { useAuth } from '@/lib/AuthContext';
+ 
+ export default function AnswerCard({ result }) {
+   const [showDetails, setShowDetails] = useState(false);
++  const { isAuthenticated } = useAuth();
+ 
+   return (
+     <Card className="border-0 shadow-lg bg-card/80 backdrop-blur-sm">
+@@ -48,7 +50,8 @@ export default function AnswerCard({ result }) {
+           <ConfidenceMeter value={result.confidence} />
+         </div>
+ 
+-        {/* Show details toggle */}
++        {/* Routing details are for signed-in users only, same as the Router Packet page */}
++        {isAuthenticated && (
+         <div className="pt-2 border-t border-border">
+           <Button
+             variant="ghost"
+@@ -71,6 +74,7 @@ export default function AnswerCard({ result }) {
+             </div>
+           )}
+         </div>
++        )}
+       </CardContent>
+     </Card>
+   );
+diff --git a/src/components/ucp/ExternalLinkProvider.jsx b/src/components/ucp/ExternalLinkProvider.jsx
+index bb34171..12de6a4 100644
+--- a/src/components/ucp/ExternalLinkProvider.jsx
++++ b/src/components/ucp/ExternalLinkProvider.jsx
+@@ -21,7 +21,7 @@ export function ExternalLinkProvider({ children }) {
+     try {
+       const url = getExternalDestination(value, purpose);
+       if (purpose === 'checkout' && isAndroidTWA()) {
+-        toast.error('External purchases are not available in this Android build.');
++        toast.error('Purchases are not available in this app.');
+         return false;
+       }
+       openerRef.current = document.activeElement;
+diff --git a/src/components/ucp/PromptInput.jsx b/src/components/ucp/PromptInput.jsx
+index e7c9847..ea0c688 100644
+--- a/src/components/ucp/PromptInput.jsx
++++ b/src/components/ucp/PromptInput.jsx
+@@ -26,9 +26,9 @@ export default function PromptInput({ value, onChange, onSubmit, isLoading, plac
+           onKeyDown={handleKeyDown}
+           placeholder={placeholder || "Type your question here..."}
+           className={cn(
+-            "min-h-[140px] resize-none pr-4 text-base leading-relaxed",
++            "min-h-[96px] md:min-h-[140px] resize-none pr-4 text-base leading-relaxed",
+             "border-slate-200 focus:border-slate-300 focus:ring-slate-200",
+-            "placeholder:text-slate-400"
++            "placeholder:text-slate-500"
+           )}
+           disabled={isLoading}
+         />
+@@ -59,20 +59,14 @@ export default function PromptInput({ value, onChange, onSubmit, isLoading, plac
+             )}>
+               {charCount < threshold ? "Fast Model" : "Smart Model"}
+             </span>
+-            <span className={cn(
+-              "text-sm",
+-              charCount < threshold ? "text-amber-600" : "text-brand"
+-            )}>
+-              ({charCount} characters)
+-            </span>
+           </div>
+           <p className={cn(
+             "text-xs",
+             charCount < threshold ? "text-amber-600" : "text-brand"
+           )}>
+-            {charCount < threshold 
+-              ? `Prompts under ${threshold} chars route to Fast Model`
+-              : `Prompts ≥${threshold} chars route to Smart Model`
++            {charCount < threshold
++              ? 'A quick, short answer'
++              : 'A fuller answer for a bigger question'
+             }
+           </p>
+         </div>
+@@ -81,7 +75,7 @@ export default function PromptInput({ value, onChange, onSubmit, isLoading, plac
+       <div className="flex items-center justify-between">
+         <div className="flex items-center gap-1.5 text-xs text-slate-500">
+           <Shield className="w-3 h-3 text-brand" />
+-          <span>Routing logic derived from UCP Packet</span>
++          <span>Routed by the Universal Command Protocol</span>
+         </div>
+ 
+         <Button
+@@ -103,8 +97,8 @@ export default function PromptInput({ value, onChange, onSubmit, isLoading, plac
+         </Button>
+       </div>
+ 
+-      <p className="text-xs text-slate-400">
+-        Press ⌘+Enter to submit
++      <p className="hidden md:block text-xs text-slate-500">
++        Press Ctrl+Enter (⌘+Enter on a Mac) to send
+       </p>
+     </div>
+   );
+diff --git a/src/pages/About.jsx b/src/pages/About.jsx
+index 47c26a8..1c7cb93 100644
+--- a/src/pages/About.jsx
++++ b/src/pages/About.jsx
+@@ -1,13 +1,14 @@
+ import React from 'react';
+ import { Zap, Brain, Target, Users, Building2 } from 'lucide-react';
+ import { Card, CardContent } from '@/components/ui/card';
++import { FREE_DAILY_LIMIT } from '@/hooks/useSubscription';
+ 
+ export default function About() {
+   const features = [
+-    { icon: Zap, title: 'Intelligent Routing', desc: 'Routes prompts to the optimal AI model based on configurable, deterministic selection rules.' },
+-    { icon: Brain, title: 'Multi-Model Support', desc: 'Supports multiple AI models with distinct cost and quality profiles, choosing the right one per query.' },
+-    { icon: Target, title: 'Cost Optimization', desc: 'Reduces API costs by using fast, economical models for simple queries and reserving premium models for complex ones.' },
+-    { icon: Users, title: 'Built for Developers', desc: 'Designed for teams and businesses that need fine-grained control over AI model distribution.' }
++    { icon: Zap, title: 'Picks the model for you', desc: 'Each question goes to the AI model that suits it, so you just ask.' },
++    { icon: Brain, title: 'Quick or thorough', desc: 'A fast model for short questions and a smart one for bigger questions.' },
++    { icon: Target, title: 'Consistent', desc: 'Clear, fixed rules decide where a question goes, not guesswork.' },
++    { icon: Users, title: 'Your history stays yours', desc: 'Signed in, you can look back at the questions you asked and the answers you got.' }
+   ];
+ 
+   return (
+@@ -18,34 +19,29 @@ export default function About() {
+           <div className="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-gradient-to-br from-brand to-brand-dark mb-6">
+             <Building2 className="w-7 h-7 text-white" />
+           </div>
+-          <h1 className="text-4xl font-bold text-foreground mb-4">About Deterministic Dashboard</h1>
++          <h1 className="text-4xl font-bold text-foreground mb-4">About AI Router</h1>
+         </div>
+ 
+-        {/* Main content - 150+ words */}
++        {/* Main content */}
+         <div className="prose prose-lg max-w-none space-y-6 mb-10">
+           <p className="text-lg text-muted-foreground leading-relaxed">
+-            <strong className="text-foreground">Deterministic Dashboard</strong> is an AI routing platform built by
+-            Omega UI, LLC. It uses the <strong className="text-foreground">Universal Command Protocol (UCP)</strong> to
+-            intelligently route user prompts to the most suitable AI model based on configurable, deterministic
+-            selection rules. Rather than relying on a single model for every query, Deterministic Dashboard evaluates prompt
+-            characteristics—such as length, keywords, and complexity—to choose between fast, cost-efficient models
+-            and higher-quality, more capable ones. This approach significantly reduces API costs while maintaining
+-            response quality.
++            <strong className="text-foreground">AI Router</strong> is built by Omega UI, LLC. You ask a question in
++            plain words, and AI Router uses the <strong className="text-foreground">Universal Command Protocol (UCP)</strong> to
++            send it to the AI model that fits it best. A quick question gets a quick, short answer. A bigger question
++            gets a fuller one. You don't have to know which model to pick, and the same kind of question is always
++            handled the same way.
+           </p>
+ 
+           <p className="text-lg text-muted-foreground leading-relaxed">
+-            The platform is designed for <strong className="text-foreground">developers, businesses, and organizations</strong> that
+-            rely on AI-powered question answering and want fine-grained control over how their queries are distributed
+-            across multiple models. Administrators can configure routing rules, set fallback models, and monitor
+-            performance through a real-time dashboard that tracks query volume, latency, model utilization, and
+-            projected cost savings. The UCP Router Packet is a portable, standardized configuration file that
+-            defines all routing behavior—making it easy to version, share, and deploy across environments.
++            You can ask {FREE_DAILY_LIMIT} questions a day for free without an account. If you
++            <strong className="text-foreground"> sign in</strong>, AI Router also keeps a history of your questions and
++            shows you how fast your answers came back and which model gave them.
+           </p>
+ 
+           <p className="text-lg text-muted-foreground leading-relaxed">
+-            Deterministic Dashboard is developed and maintained by <strong className="text-foreground">Omega UI, LLC</strong>.
+-            The project aims to make AI model routing transparent, portable, and deterministic—interpreting each
+-            prompt once and executing it infinitely across the optimal model.
++            AI Router is made and supported by{' '}
++            <a href="https://omegaui.com" className="font-semibold text-brand hover:underline">Omega UI, LLC</a>.
++            If something doesn't work, press the magenta Support button at the top of any screen.
+           </p>
+         </div>
+ 
+diff --git a/src/pages/Contact.jsx b/src/pages/Contact.jsx
+index 27c6610..6598f51 100644
+--- a/src/pages/Contact.jsx
++++ b/src/pages/Contact.jsx
+@@ -6,6 +6,7 @@ import { Input } from '@/components/ui/input';
+ import { Textarea } from '@/components/ui/textarea';
+ import { Label } from '@/components/ui/label';
+ import { toast } from 'sonner';
++import SupportButton from '@/components/SupportButton';
+ import { useExternalLink } from '@/components/ucp/ExternalLinkProvider';
+ 
+ const CONTACT_EMAIL = 'contact@omegaui.com';
+@@ -46,9 +47,10 @@ export default function Contact() {
+           </div>
+           <h1 className="text-4xl font-bold text-foreground mb-4">Contact Us</h1>
+           <p className="text-lg text-muted-foreground max-w-2xl">
+-            Have questions about Deterministic Dashboard, the Universal Command Protocol, or interested in a partnership?
+-            We'd love to hear from you. Reach out using the form below or email us directly.
++            Need help with AI Router or have a question about it? Open a support ticket, use the form below,
++            or email us directly.
+           </p>
++          <SupportButton className="mt-4" />
+         </div>
+ 
+         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+@@ -69,7 +71,7 @@ export default function Contact() {
+                       {CONTACT_EMAIL}
+                     </a>
+                     <p className="text-xs text-muted-foreground mt-1">
+-                      For general inquiries, support, and partnership opportunities
++                      For questions and support
+                     </p>
+                   </div>
+                 </div>
+diff --git a/src/pages/Home.jsx b/src/pages/Home.jsx
+index f8ab019..4a86800 100644
+--- a/src/pages/Home.jsx
++++ b/src/pages/Home.jsx
+@@ -17,6 +17,16 @@ import PageLoadingSpinner from '@/components/PageLoadingSpinner';
+ import { UcpRouterService } from '@/components/ucp/UcpService';
+ import { useSubscription, useDailyQueryCount, FREE_DAILY_LIMIT } from '@/hooks/useSubscription';
+ import { useSessionId } from '@/hooks/useSessionId';
++import { useAuth } from '@/lib/AuthContext';
++import { isAndroidTWA } from '@/lib/platform';
++
++// Shown instead of raw server text, so people never see an internal error.
++function friendlyError(error) {
++  if (error?.code === 'free_limit_reached') {
++    return `You've used today's ${FREE_DAILY_LIMIT} free questions. You can ask more tomorrow.`;
++  }
++  return "That question didn't go through. Please check your connection and try again.";
++}
+ 
+ export default function Home() {
+   const [prompt, setPrompt] = useState('');
+@@ -26,6 +36,8 @@ export default function Home() {
+   const { tier } = useSubscription();
+   const todayCount = useDailyQueryCount();
+   const sessionId = useSessionId();
++  const { isAuthenticated, navigateToLogin } = useAuth();
++  const [androidApp] = useState(() => isAndroidTWA());
+   const isPro = tier === 'pro';
+   const remaining = Math.max(0, FREE_DAILY_LIMIT - todayCount);
+ 
+@@ -63,22 +75,22 @@ export default function Home() {
+ 
+   return (
+     <div className="min-h-screen bg-gradient-to-b from-background to-muted/30">
+-      <div className="max-w-5xl mx-auto px-4 py-12">
++      <div className="max-w-5xl mx-auto px-4 py-5 md:py-12">
+         {/* Header */}
+-        <div className="text-center mb-12">
+-          <div className="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-gradient-to-br from-brand to-brand-dark mb-6">
++        <div className="text-center mb-5 md:mb-12">
++          <div className="hidden md:inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-gradient-to-br from-brand to-brand-dark mb-6">
+             <Sparkles className="w-8 h-8 text-white" />
+           </div>
+-          <h1 className="text-4xl font-bold text-foreground mb-3">
+-            Deterministic Dashboard
++          <h1 className="text-3xl md:text-4xl font-bold text-foreground mb-2 md:mb-3">
++            AI Router
+           </h1>
+-          <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
+-            Ask any question and watch the Universal Command Protocol (UCP) 
+-            route it to the optimal AI model using deterministic rules. 
++          <p className="text-base md:text-lg text-muted-foreground max-w-2xl mx-auto">
++            Ask any question. AI Router sends it to the AI model that fits best
++            and brings back the answer.
+             <span className="font-medium text-foreground"> Interpret once. Execute infinitely.</span>
+           </p>
+-          <div className="mt-4 flex items-center justify-center gap-3">
+-            <UcpStatusBadge showDetails />
++          <div className="mt-2 md:mt-4 flex items-center justify-center gap-3">
++            <UcpStatusBadge />
+           </div>
+         </div>
+ 
+@@ -88,15 +100,21 @@ export default function Home() {
+             <div className="flex items-center gap-2 text-sm">
+               <Sparkles className="w-4 h-4 text-brand" />
+               <span className="text-muted-foreground">
+-                Free tier • <span className="font-medium text-foreground">{remaining}</span>/{FREE_DAILY_LIMIT} queries left today
++                {isAuthenticated ? (
++                  <>Free • <span className="font-medium text-foreground">{remaining}</span> of {FREE_DAILY_LIMIT} questions left today</>
++                ) : (
++                  <>Free • {FREE_DAILY_LIMIT} questions a day, no sign-in needed</>
++                )}
+               </span>
+             </div>
+-            <Link
+-              to="/Pricing"
+-              className="inline-flex items-center gap-1.5 text-sm font-medium text-brand hover:underline"
+-            >
+-              <Crown className="w-4 h-4" /> Upgrade
+-            </Link>
++            {!androidApp && (
++              <Link
++                to="/Pricing"
++                className="inline-flex items-center gap-1.5 text-sm font-medium text-brand hover:underline"
++              >
++                <Crown className="w-4 h-4" /> Upgrade
++              </Link>
++            )}
+           </div>
+         )}
+         {isPro && (
+@@ -105,26 +123,28 @@ export default function Home() {
+               <Crown className="w-4 h-4 text-brand" />
+               <span className="font-medium text-brand">Omega Access — unlimited routing</span>
+             </div>
+-            <Link to="/Pricing" className="text-sm text-brand/80 hover:underline">
+-              Manage
+-            </Link>
++            {!androidApp && (
++              <Link to="/Pricing" className="text-sm text-brand/80 hover:underline">
++                Manage
++              </Link>
++            )}
+           </div>
+         )}
+ 
+         {/* Main Input Card */}
+         <Card className="border-0 shadow-xl bg-card/80 backdrop-blur-sm mb-8">
+-          <CardHeader className="pb-4">
++          <CardHeader className="p-4 pb-2 md:p-6 md:pb-4">
+             <CardTitle className="text-lg font-semibold text-card-foreground">
+               Ask a Question
+             </CardTitle>
+           </CardHeader>
+-          <CardContent>
++          <CardContent className="p-4 pt-0 md:p-6 md:pt-0">
+             <PromptInput
+               value={prompt}
+               onChange={setPrompt}
+               onSubmit={handleSubmit}
+               isLoading={askMutation.isPending}
+-              placeholder="What would you like to know? Try a short question for the fast model, or a longer one for the smart model..."
++              placeholder="What would you like to know?"
+             />
+           </CardContent>
+         </Card>
+@@ -143,9 +163,9 @@ export default function Home() {
+           <Card className="border-red-200 bg-red-50 mb-8">
+             <CardContent className="p-4">
+               <p className="text-red-700 mb-2">
+-                {askMutation.error?.message || 'Unknown error'}
++                {friendlyError(askMutation.error)}
+               </p>
+-              {askMutation.error?.code === 'free_limit_reached' && (
++              {askMutation.error?.code === 'free_limit_reached' && !androidApp && (
+                 <Link
+                   to="/Pricing"
+                   className="inline-flex items-center gap-1.5 mt-2 px-4 py-2 rounded-lg bg-brand text-white text-sm font-medium hover:bg-brand-dark transition-colors"
+@@ -157,7 +177,14 @@ export default function Home() {
+           </Card>
+         )}
+ 
+-        {/* Metrics + History with Pull-to-Refresh */}
++        {/* Metrics + History belong to an account, so visitors get a sign-in line instead of empty charts */}
++        {!isAuthenticated && (
++          <p className="text-center text-sm text-muted-foreground">
++            <button onClick={navigateToLogin} className="min-h-[44px] font-medium text-brand hover:underline">Sign in</button>
++            {' '}to keep a history of your questions.
++          </p>
++        )}
++        {isAuthenticated && (
+         <PullToRefresh
+           onRefresh={async () => {
+             await queryClient.invalidateQueries({ queryKey: ['allQueryLogs'] });
+@@ -171,6 +198,7 @@ export default function Home() {
+           {/* Query History Table */}
+           <QueryHistoryTable limit={10} optimisticQuery={optimisticQuery} />
+         </PullToRefresh>
++        )}
+       </div>
+     </div>
+   );
+diff --git a/src/pages/PerformanceMonitoring.jsx b/src/pages/PerformanceMonitoring.jsx
+index 9c86e34..6da8d23 100644
+--- a/src/pages/PerformanceMonitoring.jsx
++++ b/src/pages/PerformanceMonitoring.jsx
+@@ -14,6 +14,8 @@ import ResponsiveSelect from '@/components/ucp/ResponsiveSelect';
+ import PullToRefresh from '@/components/ucp/PullToRefresh';
+ import { isFallbackQuery, getFallbackModel } from '@/lib/fallbackDetection';
+ import ModelUsageSummary from '@/components/ucp/ModelUsageSummary';
++import SignInRequired from '@/components/SignInRequired';
++import { useAuth } from '@/lib/AuthContext';
+ import { cn } from '@/lib/utils';
+ import { 
+   LineChart, Line, AreaChart, Area, BarChart, Bar,
+@@ -27,7 +29,7 @@ const MODEL_COSTS = {
+   smart_model: 0.003
+ };
+ 
+-export default function PerformanceMonitoring() {
++function MonitoringDashboard() {
+   const [timeRange, setTimeRange] = useState('24h');
+   const [autoRefresh, setAutoRefresh] = useState(true);
+   const [alerts, setAlerts] = useState([]);
+@@ -540,7 +542,7 @@ export default function PerformanceMonitoring() {
+               <Card className="border-0 shadow-lg">
+                 <CardHeader>
+                   <CardTitle>Cost Breakdown</CardTitle>
+-                  <CardDescription>Detailed cost analysis</CardDescription>
++                  <CardDescription>Estimates based on sample prices, not a bill</CardDescription>
+                 </CardHeader>
+                 <CardContent className="space-y-4">
+                   <div className="p-4 rounded-xl bg-muted border border-border">
+@@ -552,7 +554,6 @@ export default function PerformanceMonitoring() {
+                       <span className="text-sm text-muted-foreground">{metrics?.fastQueries || 0} queries</span>
+                     </div>
+                     <p className="text-xl font-bold text-foreground mt-2">${metrics?.fastCost?.toFixed(4) || '0.0000'}</p>
+-                    <p className="text-xs text-muted-foreground">@ ${MODEL_COSTS.fast_model}/query</p>
+                   </div>
+ 
+                   <div className="p-4 rounded-xl bg-brand/5 dark:bg-brand/10 border border-brand/20 dark:border-brand/20">
+@@ -564,7 +565,6 @@ export default function PerformanceMonitoring() {
+                       <span className="text-sm text-brand/80 dark:text-brand/60">{metrics?.smartQueries || 0} queries</span>
+                     </div>
+                     <p className="text-xl font-bold text-brand mt-2">${metrics?.smartCost?.toFixed(4) || '0.0000'}</p>
+-                    <p className="text-xs text-brand/80 dark:text-brand/60">@ ${MODEL_COSTS.smart_model}/query</p>
+                   </div>
+ 
+                   <div className="p-4 rounded-xl bg-gradient-to-br from-brand/15 to-brand/10 dark:from-brand/30 dark:to-brand/20 border border-brand/30 dark:border-brand/30">
+@@ -611,4 +611,12 @@ export default function PerformanceMonitoring() {
+       </PullToRefresh>
+     </div>
+   );
+-}
+\ No newline at end of file
++}
++
++export default function PerformanceMonitoring() {
++  const { isAuthenticated } = useAuth();
++  if (!isAuthenticated) {
++    return <SignInRequired title="Sign in to see your monitoring" description="Your own questions, speeds and model use show here once you sign in." />;
++  }
++  return <MonitoringDashboard />;
++}
+diff --git a/src/pages/Pricing.jsx b/src/pages/Pricing.jsx
+index fdebcd5..03d8103 100644
+--- a/src/pages/Pricing.jsx
++++ b/src/pages/Pricing.jsx
+@@ -99,6 +99,20 @@ export default function Pricing() {
+ 
+   const remaining = Math.max(0, FREE_DAILY_LIMIT - todayCount);
+ 
++  // The Android app shows no plans, prices or purchase options at all.
++  if (androidTWA) {
++    return (
++      <div className="min-h-screen bg-gradient-to-b from-background to-muted/30 px-4 py-12">
++        <AndroidUpgradeNotice />
++        {isAuthenticated && (
++          <div className="max-w-xl mx-auto">
++            <DeleteAccountDialog />
++          </div>
++        )}
++      </div>
++    );
++  }
++
+   return (
+     <div className="min-h-screen bg-gradient-to-b from-background to-muted/30">
+       <div className="max-w-5xl mx-auto px-4 py-12">
+@@ -179,10 +193,7 @@ export default function Pricing() {
+           </Card>
+         </div>
+ 
+-        {/* Purchase options — hidden inside the Android TWA (Play policy: no non-Play-Billing digital purchase in-app) */}
+-        {androidTWA ? (
+-          <AndroidUpgradeNotice />
+-        ) : (
++        {/* Purchase options */}
+         <div className="mb-6">
+           <h2 className="text-center text-lg font-semibold text-foreground mb-1">
+             Choose your Omega Access plan
+@@ -237,7 +248,6 @@ export default function Pricing() {
+             ))}
+           </div>
+         </div>
+-        )}
+ 
+         {/* Trust line */}
+         <div className="flex items-center justify-center gap-2 text-sm text-muted-foreground">
+diff --git a/src/pages/PrivacyPolicy.jsx b/src/pages/PrivacyPolicy.jsx
+index e58ff6b..d17f64b 100644
+--- a/src/pages/PrivacyPolicy.jsx
++++ b/src/pages/PrivacyPolicy.jsx
+@@ -8,7 +8,7 @@ export default function PrivacyPolicy() {
+     <LegalPage
+       title="Privacy Policy"
+       effectiveDate="November 4, 2026"
+-      intro={`This Privacy Policy explains how Omega UI, LLC ("we", "us") collects, uses, and protects your information when you use the Deterministic Dashboard application (the "Service"). We are committed to transparency and to giving you control over your data.`}
++      intro={`This Privacy Policy explains how Omega UI, LLC ("we", "us") collects, uses, and protects your information when you use the AI Router application (the "Service"). We are committed to transparency and to giving you control over your data.`}
+       contactEmail={CONTACT_EMAIL}
+       sections={[
+         {
+diff --git a/src/pages/RouterPacket.jsx b/src/pages/RouterPacket.jsx
+index 53c88bd..fb32653 100644
+--- a/src/pages/RouterPacket.jsx
++++ b/src/pages/RouterPacket.jsx
+@@ -13,13 +13,14 @@ import UcpStatusBadge from '@/components/ucp/UcpStatusBadge';
+ import RoutingBreakdown from '@/components/ucp/RoutingBreakdown';
+ import DeleteAccountDialog from '@/components/ucp/DeleteAccountDialog';
+ import { UcpRouterService, DEFAULT_ROUTER_PACKET } from '@/components/ucp/UcpService';
++import SignInRequired from '@/components/SignInRequired';
+ import { useAuth } from '@/lib/AuthContext';
+ 
+ export default function RouterPacketPage() {
+   const [editedPacket, setEditedPacket] = useState(null);
+   const [activeTab, setActiveTab] = useState('view');
+   const queryClient = useQueryClient();
+-  const { isAuthenticated, navigateToLogin } = useAuth();
++  const { isAuthenticated } = useAuth();
+ 
+   // Fetch current packet from backend service
+   const { data: packetResponse, isLoading } = useQuery({
+@@ -112,17 +113,10 @@ export default function RouterPacketPage() {
+   // Routing rules are internal: only signed-in users see this page.
+   if (!isAuthenticated) {
+     return (
+-      <div className="min-h-screen bg-gradient-to-b from-background to-muted/30 flex items-center justify-center px-4">
+-        <Card className="max-w-md w-full text-center">
+-          <CardHeader>
+-            <CardTitle>Sign in to view the Router Packet</CardTitle>
+-            <CardDescription>Routing rules and model settings are available to signed-in users only.</CardDescription>
+-          </CardHeader>
+-          <CardContent>
+-            <Button onClick={() => navigateToLogin()}>Sign in</Button>
+-          </CardContent>
+-        </Card>
+-      </div>
++      <SignInRequired
++        title="Sign in to view the Router Packet"
++        description="Routing rules and model settings are available to signed-in users only."
++      />
+     );
+   }
+ 
+diff --git a/src/pages/Terms.jsx b/src/pages/Terms.jsx
+index 8d38ef8..5c61944 100644
+--- a/src/pages/Terms.jsx
++++ b/src/pages/Terms.jsx
+@@ -7,7 +7,7 @@ export default function Terms() {
+     <LegalPage
+       title="Terms and Conditions"
+       effectiveDate="November 4, 2026"
+-      intro={`These Terms and Conditions ("Terms") govern your use of the Deterministic Dashboard application (the "Service"), provided by Omega UI, LLC. By creating an account or using the Service, you agree to these Terms. If you do not agree, do not use the Service.`}
++      intro={`These Terms and Conditions ("Terms") govern your use of the AI Router application (the "Service"), provided by Omega UI, LLC. By creating an account or using the Service, you agree to these Terms. If you do not agree, do not use the Service.`}
+       contactEmail={CONTACT_EMAIL}
+       sections={[
+         {
+@@ -21,7 +21,7 @@ export default function Terms() {
+           id: 'the-service',
+           heading: 'The Service',
+           paragraphs: [
+-            'Deterministic Dashboard routes your prompts to AI models using the Universal Command Protocol (UCP) and deterministic, rules-based selection. The Service evaluates each prompt against configured routing rules to select the most appropriate model, tracks performance metrics such as latency and confidence, and logs your query history for your private review.',
++            'AI Router routes your prompts to AI models using the Universal Command Protocol (UCP) and deterministic, rules-based selection. The Service evaluates each prompt against configured routing rules to select the most appropriate model, tracks performance metrics such as latency and confidence, and logs your query history for your private review.',
+             'The Service includes a free tier with a daily query limit and a paid subscription (Omega Access) with higher limits and additional features as described below.',
+           ],
+         },
+diff --git a/src/pages/UcpApiDocs.jsx b/src/pages/UcpApiDocs.jsx
+index e31dab3..280dfd8 100644
+--- a/src/pages/UcpApiDocs.jsx
++++ b/src/pages/UcpApiDocs.jsx
+@@ -9,6 +9,8 @@ import { toast } from 'sonner';
+ import JsonViewer from '@/components/ucp/JsonViewer';
+ import UcpStatusBadge from '@/components/ucp/UcpStatusBadge';
+ import { UcpRouterService } from '@/components/ucp/UcpService';
++import SignInRequired from '@/components/SignInRequired';
++import { useAuth } from '@/lib/AuthContext';
+ 
+ function CodeBlock({ code, language = 'javascript' }) {
+   const [copied, setCopied] = useState(false);
+@@ -41,7 +43,7 @@ function CodeBlock({ code, language = 'javascript' }) {
+   );
+ }
+ 
+-export default function UcpApiDocs() {
++function ApiDocs() {
+   const { data: serviceInfo } = useQuery({
+     queryKey: ['ucpRouterInfo'],
+     queryFn: () => UcpRouterService.getInfo(),
+@@ -328,4 +330,13 @@ interface AskResponse {
+       </div>
+     </div>
+   );
+-}
+\ No newline at end of file
++}
++
++// The API reference describes how routing works inside, so visitors don't see it.
++export default function UcpApiDocs() {
++  const { isAuthenticated } = useAuth();
++  if (!isAuthenticated) {
++    return <SignInRequired title="Sign in to view the API docs" description="The API reference is available to signed-in users only." />;
++  }
++  return <ApiDocs />;
++}
+diff --git a/src/pages/WhitePaper.jsx b/src/pages/WhitePaper.jsx
+index ab3eea3..343e2d7 100644
+--- a/src/pages/WhitePaper.jsx
++++ b/src/pages/WhitePaper.jsx
+@@ -1,169 +1,59 @@
+ import React from 'react';
+ import ReactMarkdown from 'react-markdown';
+ 
+-const whitepaperContent = `# UCP AI Router — Technical White Paper
++const whitepaperContent = `# AI Router: White Paper
+ 
+-**Version:** 1.0
++**Version:** 1.1
+ **Prepared by:** Omega UI, LLC
+-**Product:** UCP AI Router — Universal Command Protocol routing platform
+ 
+ ---
+ 
+-## Executive Summary
++## Summary
+ 
+-UCP AI Router is an intelligent routing platform that orchestrates AI model queries with deterministic selection logic, data governance, and real-time performance monitoring. Rather than binding an application to a single large language model, UCP Router applies a transparent, rule-based policy — the **Universal Command Protocol (UCP)** packet — to route each prompt to the model best matched to its intent, length, and cost/quality profile.
+-
+-The platform targets developers and teams who need reliable, cost-aware access to AI without the vendor lock-in and unpredictable spend associated with routing every request through a single premium model. A freemium subscription model ("Omega Access") makes the core routing capability free to evaluate while reserving unlimited, high-throughput processing for paid subscribers.
++AI Router lets a person ask a question once and have it answered by the AI model that suits it. The choice is made by the **Universal Command Protocol (UCP)**, which applies clear, fixed rules instead of guesswork.
+ 
+ ---
+ 
+-## 1. Problem Statement
+-
+-Modern AI-powered applications face three recurring tensions:
+-
+-1. **Model sprawl.** A growing catalog of models spans a spectrum from lightweight, low-latency responders to deep-reasoning, high-quality engines. Picking one model for every request is either expensive (always-premium) or underwhelming (always-cheap).
++## The problem
+ 
+-2. **Unpredictable cost.** Billing is driven by token volume, so routing every prompt — including trivial ones — through a premium model inflates spend without proportionate quality gains.
++People and businesses who use AI run into three things again and again:
+ 
+-3. **Opaque routing.** Black-box "auto-routing" services select models in ways the operator cannot inspect or tune, making compliance, debugging, and cost attribution difficult.
+-
+-UCP AI Router addresses these by making the routing decision **explicit, inspectable, and editable** through the UCP packet.
++1. **Too many models.** Some are quick and light, others are slow and thorough. Most people don't know which one to pick.
++2. **Paying for more than a question needs.** Sending every small question to the most powerful model wastes time and money.
++3. **No clear reason for the choice.** Many services pick a model without showing how, so the result is hard to check.
+ 
+ ---
+ 
+-## 2. The Universal Command Protocol (UCP)
++## What AI Router does
+ 
+-UCP is a small, declarative protocol that describes a routing job: what inputs are accepted, what models are available, and the ordered rules that decide which model handles a given prompt. A UCP packet is a self-contained JSON document:
+-
+-\`\`\`json
+-{
+-  "ucp_version": "1.0",
+-  "command_type": "ai_router",
+-  "schema": {
+-    "inputs": ["prompt"],
+-    "outputs": ["final_answer", "chosen_model"]
+-  },
+-  "models": [
+-    { "id": "fast_model", "maxTokens": 512,  "costScore": 1, "qualityScore": 7 },
+-    { "id": "smart_model", "maxTokens": 4096, "costScore": 5, "qualityScore": 9 }
+-  ],
+-  "selection_policy": {
+-    "rules": [
+-      { "condition": { "prompt_length_lt": 100 }, "choose_model": "fast_model" },
+-      { "condition": { "prompt_length_gte": 100 }, "choose_model": "smart_model" }
+-    ],
+-    "fallback_model": "smart_model"
+-  }
+-}
+-\`\`\`
+-
+-Three properties make UCP effective:
+-
+-- **Deterministic.** Rules are evaluated in order; the first match wins, with a declared fallback. Routing is reproducible and explainable.
+-- **Composable.** Conditions support prompt-length thresholds and keyword matching, and the model list is pluggable so operators can add new models without changing routing code.
+-- **Auditable.** Every answered query stores the packet snapshot used, so the exact decision context is reconstructable from the query log.
++- **Reads the question once.** The request is understood one time, then acted on.
++- **Chooses by rule.** The same kind of question is handled the same way every time.
++- **Answers from one place.** One question box, whichever model gives the answer.
++- **Shows its work.** Each answer names the model type that gave it and how long it took.
+ 
+ ---
+ 
+-## 3. System Architecture
+-
+-UCP AI Router is a serverless, edge-deployed application with three layers.
+-
+-### 3.1 Routing Core (Backend Function)
+-
+-The \`ucpRouter\` backend function is the single source of truth for all actions:
++## Who it is for
+ 
+-- **\`getPacket\`** — returns the active router packet configuration.
+-- **\`updatePacket\`** — validates and persists an updated packet (admin only).
+-- **\`ask\`** — the primary action: applies selection policy, invokes the chosen model adapter, measures real response latency, and logs the result.
+-- **\`info\`** — service health and capability descriptor.
+-
+-The \`ask\` pipeline executes:
+-
+-1. **Identity & tier resolution.** Logged-in users are identified by their account; anonymous visitors are identified by a client-generated persistent session id (falling back to the request's IP address). Active subscribers ("Omega Access") are classified as \`pro\`; all others are \`free\`.
+-2. **Quota enforcement.** Free-tier queries are capped at a configurable daily limit (default 10). Counts are derived from the query log scoped to the caller's identity key; pro users bypass the limit.
+-3. **Model selection.** \`chooseModelForPrompt\` evaluates packet rules in order against prompt length and keywords, returning the fallback model if no rule matches.
+-4. **Model invocation.** The selected adapter calls the platform's LLM integration with a role-tuned system instruction:
+-   - **Fast model** — concise 1–3 sentence answer, no preamble.
+-   - **Smart model** — thorough, well-structured answer with context and a conclusion.
+-5. **Telemetry.** Real invocation latency is measured and the full response (answer, chosen model, confidence, latency, packet snapshot) is persisted to the \`QueryLog\` entity.
+-
+-### 3.2 Data Model
+-
+-Three entities underpin the platform:
+-
+-- **\`RouterPacket\`** — the active UCP configuration. Administrator-only access (create/read/update/delete) so routing policy cannot be tampered with by end users.
+-- **\`QueryLog\`** — per-query telemetry: prompt, answer, chosen model, confidence, latency, and an anonymous \`session_id\` key for free-tier quota attribution. Row-level security restricts users to their own logs; admins see all.
+-- **\`Subscription\`** — Omega Access purchase state (\`pending\` → \`active\` → \`canceled\`/\`ended\`), linked to the buyer's email and the checkout session.
+-
+-### 3.3 Presentation Layer
+-
+-A responsive React interface serves desktop browsers and an Android-optimized WebView with system dark-mode sync, safe-area padding, and a bottom tab bar. Key surfaces:
+-
+-- **Ask** — prompt entry with a live routing indicator, answer card with confidence and packet inspection, and an inline free-tier quota meter.
+-- **Monitoring** — model-usage distribution, latency statistics, and projected cost-savings dashboards fed by the query log.
+-- **Router Packet** — a visual editor for selection rules and model registry, plus a raw-JSON view.
+-- **Pricing** — the Omega Access plans and checkout entry point.
+-- **API Docs** — developer reference for invoking the router programmatically.
++- People who want a straight answer without learning about AI models.
++- Small businesses that want AI help without paying for the most expensive model every time.
++- Teams that need the same question handled the same way each time.
+ 
+ ---
+ 
+-## 4. Freemium Model — Omega Access
+-
+-UCP AI Router ships with a Pro-Utility freemium structure.
+-
+-- **Free tier.** Core routing, limited to a daily query budget (default 10). No account is required — a persistent client session id entitles anonymous visitors to the same daily allowance so the product can be evaluated without friction.
+-- **Omega Access (Pro).** Unlimited routing, including unlimited high-throughput processing. Available as monthly or annual plans through Base44 Payments (powered by Wix Payments).
+-
+-The free-tier daily counter resets at the start of the caller's local day and is enforced server-side from the query log, so the limit cannot be bypassed by clearing client state — the count is authoritative.
+-
+----
+-
+-## 5. Security & Governance
+-
+-- **Frame-embedding protection.** The application refuses to render inside an iframe, mitigating clickjacking and spoofed-page attacks.
+-- **Row-level security.** QueryLog, RouterPacket, and Subscription enforce isolation: users see only their own queries and subscriptions; only administrators manage routing packets and all-subscription records.
+-- **Origin validation.** Checkout callbacks are validated against a trusted origin allowlist (derived from the Host header when no allowlist is set) to prevent open redirects.
+-- **Service-role logging.** Anonymous (unauthenticated) requests perform query logging and quota reads through the service role, since anonymous callers cannot pass user-scoped row-level security.
+-- **No plaintext secrets in client code.** Payment API keys and webhook signing keys are stored as platform secrets and referenced by name only in backend functions.
+-
+----
+-
+-## 6. Performance Monitoring
+-
+-Every answered query contributes to the monitoring dataset. Aggregations delivered to operators include:
+-
+-- **Model utilization** — share of queries routed to each model, surfacing whether the fast/smart split matches expectations.
+-- **Latency statistics** — per-model response time, measured from the real LLM call rather than a synthetic delay.
+-- **Estimated cost savings** — the difference between always-premium routing and the packet's actual cost-aware selections, expressed as an efficiency index.
+-
+-These metrics let operators tune the packet — for example, widening the fast model's length threshold when utilization data shows short prompts dominate.
+-
+----
+-
+-## 7. Public API
+-
+-The router is callable as a backend function over the platform's function invocation interface. A minimal \`ask\` request:
+-
+-\`\`\`json
+-{
+-  "action": "ask",
+-  "prompt": "Summarize the CAP theorem.",
+-  "session_id": "<optional-anonymous-id>"
+-}
+-\`\`\`
++## Free use and accounts
+ 
+-A successful response returns the answer, chosen model, confidence, latency, and the packet snapshot used. On quota exhaustion the service responds with an identifiable error code (\`free_limit_reached\`) and a human-readable message, so client applications can branch directly to an upgrade flow.
++Anyone can ask 10 questions a day without an account. Signing in adds a private history of your questions and a view of how quickly they were answered.
+ 
+ ---
+ 
+-## 8. Conclusion
++## Privacy
+ 
+-UCP AI Router brings deterministic, inspectable routing to AI workloads. By externalizing the selection policy into an editable UCP packet, the platform turns model choice from a hidden, one-time decision into a tunable, auditable operational parameter — while a frictionless free tier and transparent monitoring lower the barrier to adoption. The result is a routing layer that is cheaper to run, easier to reason about, and straightforward to extend as new models enter the market.
++Your question history is visible to you when you sign in. Administrators can see records only as needed to run, secure and support the service. The Privacy Policy has the details.
+ 
+ ---
+ 
+-*© Omega UI, LLC. UCP and the Universal Command Protocol are product concepts of Omega UI, LLC. This document describes platform capabilities as of the stated version and is subject to change.*
++*© Omega UI, LLC. UCP and the Universal Command Protocol are product concepts of Omega UI, LLC.*
+ `;
+ 
+ const markdownComponents = {
