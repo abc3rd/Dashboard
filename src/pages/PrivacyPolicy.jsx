@@ -8,7 +8,7 @@ export default function PrivacyPolicy() {
     <LegalPage
       title="Privacy Policy"
       effectiveDate="November 4, 2026"
-      intro={`This Privacy Policy explains how Omega UI, LLC ("we", "us") collects, uses, and protects your information when you use the Deterministic Dashboard application (the "Service"). We are committed to transparency and to giving you control over your data.`}
+      intro={`This Privacy Policy explains how Omega UI, LLC ("we", "us") collects, uses, and protects your information when you use the AI Router application (the "Service"). We are committed to transparency and to giving you control over your data.`}
       contactEmail={CONTACT_EMAIL}
       sections={[
         {

@@ -1,0 +1,6 @@
+{
+  "rewrites": [
+    { "source": "/api/:path*", "destination": "https://ucp-ai-router-1c1f5ad0.base44.app/api/:path*" },
+    { "source": "/((?!api/|assets/|icons/|manifest\\.json|icon\\.svg).*)", "destination": "/index.html" }
+  ]
+}

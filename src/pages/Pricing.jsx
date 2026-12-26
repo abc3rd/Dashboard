@@ -99,6 +99,20 @@ export default function Pricing() {
 
   const remaining = Math.max(0, FREE_DAILY_LIMIT - todayCount);
 
+  // The Android app shows no plans, prices or purchase options at all.
+  if (androidTWA) {
+    return (
+      <div className="min-h-screen bg-gradient-to-b from-background to-muted/30 px-4 py-12">
+        <AndroidUpgradeNotice />
+        {isAuthenticated && (
+          <div className="max-w-xl mx-auto">
+            <DeleteAccountDialog />
+          </div>
+        )}
+      </div>
+    );
+  }
+
   return (
     <div className="min-h-screen bg-gradient-to-b from-background to-muted/30">
       <div className="max-w-5xl mx-auto px-4 py-12">
@@ -179,10 +193,7 @@ export default function Pricing() {
           </Card>
         </div>
 
-        {/* Purchase options — hidden inside the Android TWA (Play policy: no non-Play-Billing digital purchase in-app) */}
-        {androidTWA ? (
-          <AndroidUpgradeNotice />
-        ) : (
+        {/* Purchase options */}
         <div className="mb-6">
           <h2 className="text-center text-lg font-semibold text-foreground mb-1">
             Choose your Omega Access plan
@@ -237,7 +248,6 @@ export default function Pricing() {
             ))}
           </div>
         </div>
-        )}
 
         {/* Trust line */}
         <div className="flex items-center justify-center gap-2 text-sm text-muted-foreground">
