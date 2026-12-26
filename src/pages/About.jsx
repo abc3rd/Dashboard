@@ -16,8 +16,8 @@ export default function About() {
         </p>
         <p>
           The choice follows fixed rules, so the same question is handled the same way every time. That is the idea
-          behind the <strong className="text-foreground">Universal Command Protocol (UCP)</strong>, patent pending,
-          from Omega UI: interpret once, execute infinitely.
+          behind the <strong className="text-foreground">Universal Command Protocol (UCP)</strong> from Omega UI:
+          interpret once, execute infinitely.
         </p>
         <p>
           You can ask {FREE_DAILY_LIMIT} questions a day for free without an account. If you sign in, your questions
