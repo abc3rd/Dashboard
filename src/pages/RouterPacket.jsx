@@ -13,13 +13,14 @@ import UcpStatusBadge from '@/components/ucp/UcpStatusBadge';
 import RoutingBreakdown from '@/components/ucp/RoutingBreakdown';
 import DeleteAccountDialog from '@/components/ucp/DeleteAccountDialog';
 import { UcpRouterService, DEFAULT_ROUTER_PACKET } from '@/components/ucp/UcpService';
+import SignInRequired from '@/components/SignInRequired';
 import { useAuth } from '@/lib/AuthContext';
 
 export default function RouterPacketPage() {
   const [editedPacket, setEditedPacket] = useState(null);
   const [activeTab, setActiveTab] = useState('view');
   const queryClient = useQueryClient();
-  const { isAuthenticated, navigateToLogin } = useAuth();
+  const { isAuthenticated } = useAuth();
 
   // Fetch current packet from backend service
   const { data: packetResponse, isLoading } = useQuery({
@@ -112,17 +113,10 @@ export default function RouterPacketPage() {
   // Routing rules are internal: only signed-in users see this page.
   if (!isAuthenticated) {
     return (
-      <div className="min-h-screen bg-gradient-to-b from-background to-muted/30 flex items-center justify-center px-4">
-        <Card className="max-w-md w-full text-center">
-          <CardHeader>
-            <CardTitle>Sign in to view the Router Packet</CardTitle>
-            <CardDescription>Routing rules and model settings are available to signed-in users only.</CardDescription>
-          </CardHeader>
-          <CardContent>
-            <Button onClick={() => navigateToLogin()}>Sign in</Button>
-          </CardContent>
-        </Card>
-      </div>
+      <SignInRequired
+        title="Sign in to view the Router Packet"
+        description="Routing rules and model settings are available to signed-in users only."
+      />
     );
   }
 

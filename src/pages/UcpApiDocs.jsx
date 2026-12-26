@@ -9,6 +9,8 @@ import { toast } from 'sonner';
 import JsonViewer from '@/components/ucp/JsonViewer';
 import UcpStatusBadge from '@/components/ucp/UcpStatusBadge';
 import { UcpRouterService } from '@/components/ucp/UcpService';
+import SignInRequired from '@/components/SignInRequired';
+import { useAuth } from '@/lib/AuthContext';
 
 function CodeBlock({ code, language = 'javascript' }) {
   const [copied, setCopied] = useState(false);
@@ -41,7 +43,7 @@ function CodeBlock({ code, language = 'javascript' }) {
   );
 }
 
-export default function UcpApiDocs() {
+function ApiDocs() {
   const { data: serviceInfo } = useQuery({
     queryKey: ['ucpRouterInfo'],
     queryFn: () => UcpRouterService.getInfo(),
@@ -328,4 +330,13 @@ interface AskResponse {
       </div>
     </div>
   );
+}
+
+// The API reference describes how routing works inside, so visitors don't see it.
+export default function UcpApiDocs() {
+  const { isAuthenticated } = useAuth();
+  if (!isAuthenticated) {
+    return <SignInRequired title="Sign in to view the API docs" description="The API reference is available to signed-in users only." />;
+  }
+  return <ApiDocs />;
 }
