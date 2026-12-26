@@ -7,7 +7,7 @@ export default function Terms() {
     <LegalPage
       title="Terms and Conditions"
       effectiveDate="November 4, 2026"
-      intro={`These Terms and Conditions ("Terms") govern your use of the Deterministic Dashboard application (the "Service"), provided by Omega UI, LLC. By creating an account or using the Service, you agree to these Terms. If you do not agree, do not use the Service.`}
+      intro={`These Terms and Conditions ("Terms") govern your use of the AI Router application (the "Service"), provided by Omega UI, LLC. By creating an account or using the Service, you agree to these Terms. If you do not agree, do not use the Service.`}
       contactEmail={CONTACT_EMAIL}
       sections={[
         {
@@ -21,7 +21,7 @@ export default function Terms() {
           id: 'the-service',
           heading: 'The Service',
           paragraphs: [
-            'Deterministic Dashboard routes your prompts to AI models using the Universal Command Protocol (UCP) and deterministic, rules-based selection. The Service evaluates each prompt against configured routing rules to select the most appropriate model, tracks performance metrics such as latency and confidence, and logs your query history for your private review.',
+            'AI Router routes your prompts to AI models using the Universal Command Protocol (UCP) and deterministic, rules-based selection. The Service evaluates each prompt against configured routing rules to select the most appropriate model, tracks performance metrics such as latency and confidence, and logs your query history for your private review.',
             'The Service includes a free tier with a daily query limit and a paid subscription (Omega Access) with higher limits and additional features as described below.',
           ],
         },

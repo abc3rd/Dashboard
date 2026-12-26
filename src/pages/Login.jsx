@@ -16,7 +16,7 @@ export default function Login(){
   return <div className="min-h-screen bg-[#0A1F44] flex items-center justify-center px-4 py-10">
     <div className="w-full max-w-md rounded-2xl border border-white/10 bg-white/5 p-6 sm:p-8">
       <div className="h-1.5 w-16 rounded bg-fuchsia-500 mb-5" aria-hidden="true"></div>
-      <h1 className="text-2xl font-semibold text-white mb-2">Sign in to Deterministic Dashboard</h1>
+      <h1 className="text-2xl font-semibold text-white mb-2">Sign in to AI Router</h1>
       <p className="text-sm text-slate-300 mb-6">Email yourself a one-time sign-in link, or use your password.</p>
       {status==='sent'
         ?<div className="rounded-lg border border-emerald-400/30 bg-emerald-400/10 p-4 text-emerald-200 text-sm">

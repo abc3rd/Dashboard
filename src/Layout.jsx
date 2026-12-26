@@ -1,4 +1,5 @@
 import React, { useRef, useState, useEffect } from 'react';
+import { isAndroidTWA } from '@/lib/platform';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { createPageUrl } from './utils';
 import { Sparkles, Settings, MessageSquare, Book, Activity, ChevronLeft, Crown } from 'lucide-react';
@@ -95,7 +96,8 @@ export default function Layout({ children, currentPageName }) {
     { name: 'RouterPacket', icon: Settings, label: 'Packet', ariaLabel: 'Router packet settings' },
     { name: 'Pricing', icon: Crown, label: 'Pricing', ariaLabel: 'Pricing and plans' },
     { name: 'UcpApiDocs', icon: Book, label: 'Docs', ariaLabel: 'API documentation' }
-  ];
+  // Android (Google Play) build: no paid-plan pages or links.
+  ].filter((item) => !(item.name === 'Pricing' && isAndroidTWA()));
 
   return (
     <div className="min-h-screen bg-background">
@@ -113,7 +115,7 @@ export default function Layout({ children, currentPageName }) {
               <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-brand to-brand-dark flex items-center justify-center">
                 <Sparkles className="w-4 h-4 text-white" />
               </div>
-              <span className="font-semibold text-lg hidden sm:block">Deterministic Dashboard</span>
+              <span className="font-semibold text-lg hidden sm:block">AI Router</span>
             </Link>
 
             <div className="flex items-center gap-1">
@@ -152,7 +154,7 @@ export default function Layout({ children, currentPageName }) {
               <div className="w-7 h-7 rounded-lg bg-gradient-to-br from-brand to-brand-dark flex items-center justify-center">
                 <Sparkles className="w-3.5 h-3.5 text-white" />
               </div>
-              <span className="font-semibold text-sm text-foreground">Deterministic Dashboard</span>
+              <span className="font-semibold text-sm text-foreground">AI Router</span>
             </Link>
           ) : (
             <>
@@ -243,7 +245,7 @@ export default function Layout({ children, currentPageName }) {
             </button>
           </div>
           <div className="flex items-center justify-center gap-2 text-sm text-muted-foreground">
-            <span>Powered by Deterministic Dashboard — Omega UI, LLC</span>
+            <span>AI Router by Omega UI, LLC — <a href="https://omegaui.com" target="_blank" rel="noopener noreferrer" className="text-brand underline">omegaui.com</a></span>
           </div>
         </div>
       </footer>

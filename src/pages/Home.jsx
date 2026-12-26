@@ -16,6 +16,7 @@ import PullToRefresh from '@/components/ucp/PullToRefresh';
 import PageLoadingSpinner from '@/components/PageLoadingSpinner';
 import { UcpRouterService } from '@/components/ucp/UcpService';
 import { useSubscription, useDailyQueryCount, FREE_DAILY_LIMIT } from '@/hooks/useSubscription';
+import { isAndroidTWA } from '@/lib/platform';
 import { useSessionId } from '@/hooks/useSessionId';
 
 export default function Home() {
@@ -24,6 +25,8 @@ export default function Home() {
   const [optimisticQuery, setOptimisticQuery] = useState(null);
   const queryClient = useQueryClient();
   const { tier } = useSubscription();
+  // Android (Google Play) build: no paid-plan links.
+  const androidTWA = isAndroidTWA();
   const todayCount = useDailyQueryCount();
   const sessionId = useSessionId();
   const isPro = tier === 'pro';
@@ -70,8 +73,12 @@ export default function Home() {
             <Sparkles className="w-8 h-8 text-white" />
           </div>
           <h1 className="text-4xl font-bold text-foreground mb-3">
-            Deterministic Dashboard
+            AI Router
           </h1>
+          <p className="text-sm text-muted-foreground mb-3">
+            by Omega UI —{' '}
+            <a href="https://omegaui.com" target="_blank" rel="noopener noreferrer" className="text-brand underline">omegaui.com</a>
+          </p>
           <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
             Ask any question and watch the Universal Command Protocol (UCP) 
             route it to the optimal AI model using deterministic rules. 
@@ -91,12 +98,14 @@ export default function Home() {
                 Free tier • <span className="font-medium text-foreground">{remaining}</span>/{FREE_DAILY_LIMIT} queries left today
               </span>
             </div>
+            {!androidTWA && (
             <Link
               to="/Pricing"
               className="inline-flex items-center gap-1.5 text-sm font-medium text-brand hover:underline"
             >
               <Crown className="w-4 h-4" /> Upgrade
             </Link>
+            )}
           </div>
         )}
         {isPro && (
@@ -105,9 +114,11 @@ export default function Home() {
               <Crown className="w-4 h-4 text-brand" />
               <span className="font-medium text-brand">Omega Access — unlimited routing</span>
             </div>
+            {!androidTWA && (
             <Link to="/Pricing" className="text-sm text-brand/80 hover:underline">
               Manage
             </Link>
+            )}
           </div>
         )}
 
@@ -145,7 +156,7 @@ export default function Home() {
               <p className="text-red-700 mb-2">
                 {askMutation.error?.message || 'Unknown error'}
               </p>
-              {askMutation.error?.code === 'free_limit_reached' && (
+              {askMutation.error?.code === 'free_limit_reached' && !androidTWA && (
                 <Link
                   to="/Pricing"
                   className="inline-flex items-center gap-1.5 mt-2 px-4 py-2 rounded-lg bg-brand text-white text-sm font-medium hover:bg-brand-dark transition-colors"
