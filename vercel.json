@@ -1,8 +1,8 @@
 {
   "rewrites": [
     {
-      "source": "/api/:path*",
-      "destination": "https://ucp-ai-router-1c1f5ad0.base44.app/api/:path*"
+      "source": "/api/:path((?!mock).*)",
+      "destination": "/api/mock?path=:path"
     },
     {
       "source": "/((?!api/|assets/|icons/|manifest\\.json|icon\\.svg).*)",
