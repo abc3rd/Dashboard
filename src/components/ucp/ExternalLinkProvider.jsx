@@ -21,7 +21,7 @@ export function ExternalLinkProvider({ children }) {
     try {
       const url = getExternalDestination(value, purpose);
       if (purpose === 'checkout' && isAndroidTWA()) {
-        toast.error('External purchases are not available in this Android build.');
+        toast.error('Purchases are not available in this app.');
         return false;
       }
       openerRef.current = document.activeElement;

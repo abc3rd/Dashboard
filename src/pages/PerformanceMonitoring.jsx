@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { useQuery } from '@tanstack/react-query';
-import { db } from '@/api/sovereignClient';
+import { base44 } from '@/api/base44Client';
 import { 
   Activity, TrendingUp, DollarSign, AlertTriangle, 
   Clock, Zap, Brain, RefreshCw, Calendar,
@@ -14,6 +14,8 @@ import ResponsiveSelect from '@/components/ucp/ResponsiveSelect';
 import PullToRefresh from '@/components/ucp/PullToRefresh';
 import { isFallbackQuery, getFallbackModel } from '@/lib/fallbackDetection';
 import ModelUsageSummary from '@/components/ucp/ModelUsageSummary';
+import SignInRequired from '@/components/SignInRequired';
+import { useAuth } from '@/lib/AuthContext';
 import { cn } from '@/lib/utils';
 import { 
   LineChart, Line, AreaChart, Area, BarChart, Bar,
@@ -27,7 +29,7 @@ const MODEL_COSTS = {
   smart_model: 0.003
 };
 
-export default function PerformanceMonitoring() {
+function MonitoringDashboard() {
   const [timeRange, setTimeRange] = useState('24h');
   const [autoRefresh, setAutoRefresh] = useState(true);
   const [alerts, setAlerts] = useState([]);
@@ -35,7 +37,7 @@ export default function PerformanceMonitoring() {
   // Fetch all query logs
   const { data: queryLogs = [], isLoading, refetch } = useQuery({
     queryKey: ['performanceLogs', timeRange],
-    queryFn: () => db.entities.QueryLog.list('-created_date', 500),
+    queryFn: () => base44.entities.QueryLog.list('-created_date', 500),
     refetchInterval: autoRefresh ? 10000 : false,
   });
 
@@ -43,7 +45,7 @@ export default function PerformanceMonitoring() {
   // configured), fallback analysis is skipped rather than shown with no signal.
   const { data: routerPacket = null } = useQuery({
     queryKey: ['activeRouterPacket'],
-    queryFn: () => db.entities.RouterPacket.list('-created_date', 1).then((p) => p[0] || null),
+    queryFn: () => base44.entities.RouterPacket.list('-created_date', 1).then((p) => p[0] || null),
     refetchInterval: autoRefresh ? 30000 : false,
   });
 
@@ -540,7 +542,7 @@ export default function PerformanceMonitoring() {
               <Card className="border-0 shadow-lg">
                 <CardHeader>
                   <CardTitle>Cost Breakdown</CardTitle>
-                  <CardDescription>Detailed cost analysis</CardDescription>
+                  <CardDescription>Estimates based on sample prices, not a bill</CardDescription>
                 </CardHeader>
                 <CardContent className="space-y-4">
                   <div className="p-4 rounded-xl bg-muted border border-border">
@@ -552,7 +554,6 @@ export default function PerformanceMonitoring() {
                       <span className="text-sm text-muted-foreground">{metrics?.fastQueries || 0} queries</span>
                     </div>
                     <p className="text-xl font-bold text-foreground mt-2">${metrics?.fastCost?.toFixed(4) || '0.0000'}</p>
-                    <p className="text-xs text-muted-foreground">@ ${MODEL_COSTS.fast_model}/query</p>
                   </div>
 
                   <div className="p-4 rounded-xl bg-brand/5 dark:bg-brand/10 border border-brand/20 dark:border-brand/20">
@@ -564,7 +565,6 @@ export default function PerformanceMonitoring() {
                       <span className="text-sm text-brand/80 dark:text-brand/60">{metrics?.smartQueries || 0} queries</span>
                     </div>
                     <p className="text-xl font-bold text-brand mt-2">${metrics?.smartCost?.toFixed(4) || '0.0000'}</p>
-                    <p className="text-xs text-brand/80 dark:text-brand/60">@ ${MODEL_COSTS.smart_model}/query</p>
                   </div>
 
                   <div className="p-4 rounded-xl bg-gradient-to-br from-brand/15 to-brand/10 dark:from-brand/30 dark:to-brand/20 border border-brand/30 dark:border-brand/30">
@@ -611,4 +611,12 @@ export default function PerformanceMonitoring() {
       </PullToRefresh>
     </div>
   );
+}
+
+export default function PerformanceMonitoring() {
+  const { isAuthenticated } = useAuth();
+  if (!isAuthenticated) {
+    return <SignInRequired title="Sign in to see your monitoring" description="Your own questions, speeds and model use show here once you sign in." />;
+  }
+  return <MonitoringDashboard />;
 }
