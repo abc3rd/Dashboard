@@ -152,9 +152,9 @@ export default function Try() {
       });
       const data = await r.json().catch(() => ({}));
       if (r.ok && data.output) { answer = String(data.output).trim(); answeredBy = [data.provider, data.model].filter(Boolean).join(' '); }
-      else answerNotice = r.status === 503 ? t.notOn : t.failed;
+      else answerNotice = r.status === 503 ? 'notOn' : 'failed';
     } catch {
-      answerNotice = t.failed;
+      answerNotice = 'failed';
     }
     const receipt = buildTryReceipt({ counts: cleaned.counts, route: routed, answeredBy, tookMs: Date.now() - startedAt, sample });
     setResult({ receipt, kept: cleaned.markdown, ask, answer, answerNotice });
@@ -183,7 +183,7 @@ export default function Try() {
     <div className="mx-auto my-4 flex max-w-xl flex-col gap-5 rounded-2xl bg-slate-950 px-4 py-6 text-slate-100 shadow-lg">
       <div className="flex items-start justify-between gap-3">
         <h1 className="text-2xl font-bold">{t.title}</h1>
-        <button type="button" onClick={() => setLang(lang === 'en' ? 'es' : 'en')} className="rounded-full border border-slate-600 px-3 py-1 text-sm text-slate-200">
+        <button type="button" onClick={() => { setLang(lang === 'en' ? 'es' : 'en'); setCopied(false); setNotice(''); }} className="rounded-full border border-slate-600 px-3 py-1 text-sm text-slate-200">
           {lang === 'en' ? 'Español' : 'English'}
         </button>
       </div>
@@ -234,7 +234,7 @@ export default function Try() {
                 <p className="mt-1 whitespace-pre-wrap">{result.answer}</p>
               </div>
             )}
-            {result.answerNotice && <p className="mt-3 rounded-lg border border-amber-400/40 bg-amber-400/10 p-3 text-sm text-amber-100">{result.answerNotice}</p>}
+            {result.answerNotice && <p className="mt-3 rounded-lg border border-amber-400/40 bg-amber-400/10 p-3 text-sm text-amber-100">{t[result.answerNotice]}</p>}
           </section>
 
           <section className="rounded-xl border border-slate-700 p-4">
