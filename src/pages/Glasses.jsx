@@ -187,7 +187,7 @@ export default function Glasses() {
   const busy = phase === 'thinking';
 
   return (
-    <div className="mx-auto flex min-h-[80vh] max-w-md flex-col items-center gap-5 px-4 py-6 text-slate-100">
+    <div className="mx-auto my-4 flex min-h-[70vh] max-w-md flex-col items-center gap-5 rounded-2xl bg-slate-950 px-4 py-6 text-slate-100 shadow-lg">
       <div className="flex w-full items-center justify-between">
         <h1 className="text-xl font-semibold">{t.title}</h1>
         <div className="flex overflow-hidden rounded-full border border-slate-600 text-sm">
