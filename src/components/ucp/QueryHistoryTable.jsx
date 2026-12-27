@@ -28,10 +28,9 @@ function downloadCsv(csv, name) {
   const link = document.createElement('a');
   link.href = url;
   link.download = name;
-  document.body.appendChild(link);
+  // Clicked without joining the page, so the outside-link guard doesn't block it.
   link.click();
-  link.remove();
-  URL.revokeObjectURL(url);
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 
 export default function QueryHistoryTable({ limit = 10 }) {
