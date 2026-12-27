@@ -137,7 +137,7 @@ export default function PrivacyPolicy() {
           id: 'cookies-storage',
           heading: 'Cookies and Consent',
           paragraphs: [
-            'We use minimal local storage and authentication tokens to keep you signed in and operate the Service. Optional analytics storage stays off unless you accept it in Cookie Settings, at the bottom of every screen; your choice is reported through Google Consent Mode v2 and stored locally so the banner does not reappear. You can change your choice at any time using the "Cookie Settings" link in the footer. We do not use advertising cookies or track you across third-party sites.',
+            'We use minimal local storage and authentication tokens to keep you signed in and operate the Service. Optional analytics storage stays off unless you accept it in Cookie Settings, at the bottom of every screen; your choice is reported through Google Consent Mode v2 and stored on your device. You can change it there at any time. We do not use advertising cookies or track you across third-party sites.',
           ],
         },
         {
