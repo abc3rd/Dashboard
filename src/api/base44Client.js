@@ -6,6 +6,7 @@ const { appId, token, functionsVersion } = appParams;
 //Create a client with authentication required
 export const base44 = createClient({
   appId,
+  serverUrl: window.location.origin,
   token,
   functionsVersion,
   requiresAuth: false
