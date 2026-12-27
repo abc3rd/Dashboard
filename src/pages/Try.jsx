@@ -27,6 +27,9 @@ const TEXT = {
     fewer: 'fewer',
     counted: 'Counted with a standard tokenizer. Your AI may count a little differently.',
     estimated: 'Estimated (characters divided by four). The Strip service could not be reached.',
+    onDevice: 'Counted on this device as an estimate (characters divided by four).',
+    alreadyClean: 'This was already plain text, so there was nothing to strip. Stripping pays off on web pages: try the sample or paste a link.',
+    before: 'Before stripping',
     kept: 'What was kept',
     question: 'Question',
     route: 'Sent to',
@@ -68,6 +71,9 @@ const TEXT = {
     fewer: 'menos',
     counted: 'Contados con un tokenizador estándar. Tu IA puede contar un poco distinto.',
     estimated: 'Estimado (caracteres entre cuatro). No se pudo alcanzar el servicio de limpieza.',
+    onDevice: 'Contado en este dispositivo como estimado (caracteres entre cuatro).',
+    alreadyClean: 'Esto ya era texto simple, así que no había nada que limpiar. Limpiar rinde en páginas web: prueba la muestra o pega un enlace.',
+    before: 'Antes de limpiar',
     kept: 'Lo que se conservó',
     question: 'Pregunta',
     route: 'Enviado a',
@@ -133,13 +139,16 @@ export default function Try() {
   const run = async ({ url = '', raw = '', ask = '', sample = false }) => {
     const startedAt = Date.now();
     setNotice(''); setCopied(false); setResult(null); setBusy('strip');
+    const isPage = !!url || looksLikeMarkup(raw);
     let cleaned = null;
+    let source = 'service';
     if (url) cleaned = await stripWithService('/v1/clean-url', { url });
-    else if (looksLikeMarkup(raw)) cleaned = await stripWithService('/v1/clean-raw', sample ? { html: raw, url: SAMPLE_URL } : { html: raw });
+    else if (isPage) cleaned = await stripWithService('/v1/clean-raw', sample ? { html: raw, url: SAMPLE_URL } : { html: raw });
     if (!cleaned) {
       if (url) { setBusy(''); setNotice(t.badLink); return; }
       const local = stripPasted(raw);
       cleaned = { markdown: local, counts: countsFromText(raw, local) };
+      source = isPage ? 'fallback' : 'device';
     }
     const routed = chooseRoute(`${ask}\n${cleaned.markdown}`.trim());
     setBusy('ask');
@@ -157,7 +166,7 @@ export default function Try() {
       answerNotice = 'failed';
     }
     const receipt = buildTryReceipt({ counts: cleaned.counts, route: routed, answeredBy, tookMs: Date.now() - startedAt, sample });
-    setResult({ receipt, kept: cleaned.markdown, ask, answer, answerNotice });
+    setResult({ receipt, kept: cleaned.markdown, ask, answer, answerNotice, source });
     setBusy('');
   };
 
@@ -208,7 +217,7 @@ export default function Try() {
             <div className="grid grid-cols-2 gap-3 text-center">
               <div className="rounded-lg bg-slate-900 p-3">
                 <div className="text-2xl font-bold">{r.raw.toLocaleString()}</div>
-                <div className="text-xs text-slate-400">{t.tokens} · {t.raw}</div>
+                <div className="text-xs text-slate-400">{t.tokens} · {result.source === 'device' ? t.before : t.raw}</div>
               </div>
               <div className="rounded-lg bg-slate-900 p-3">
                 <div className="text-2xl font-bold text-emerald-300">{r.stripped.toLocaleString()}</div>
@@ -216,7 +225,8 @@ export default function Try() {
               </div>
             </div>
             <p className="mt-3 text-center text-3xl font-extrabold text-emerald-300">{r.fewerPct}% {t.fewer}</p>
-            <p className="mt-1 text-center text-xs text-slate-400">{r.basis === 'counted' ? t.counted : t.estimated}</p>
+            <p className="mt-1 text-center text-xs text-slate-400">{r.basis === 'counted' ? t.counted : result.source === 'device' ? t.onDevice : t.estimated}</p>
+            {result.source === 'device' && r.fewer === 0 && <p className="mt-2 rounded-lg bg-slate-900 p-3 text-sm text-slate-200">{t.alreadyClean}</p>}
             <details className="mt-3 text-sm">
               <summary className="cursor-pointer text-slate-300">{t.kept}</summary>
               <pre className="mt-2 max-h-56 overflow-auto whitespace-pre-wrap rounded-lg bg-slate-900 p-3 text-xs text-slate-200">{result.kept}</pre>
@@ -240,7 +250,7 @@ export default function Try() {
           <section className="rounded-xl border border-slate-700 p-4">
             <h2 className="mb-2 flex items-center gap-2 font-semibold text-fuchsia-300"><Receipt className="h-4 w-4" /> {t.stepReceipt}</h2>
             <dl className="grid grid-cols-[auto,1fr] gap-x-4 gap-y-1 text-sm">
-              <dt className="text-slate-400">{t.raw}</dt><dd className="text-right">{r.raw.toLocaleString()} {t.tokens}</dd>
+              <dt className="text-slate-400">{result.source === 'device' ? t.before : t.raw}</dt><dd className="text-right">{r.raw.toLocaleString()} {t.tokens}</dd>
               <dt className="text-slate-400">{t.stripped}</dt><dd className="text-right">{r.stripped.toLocaleString()} {t.tokens} ({r.fewerPct}% {t.fewer})</dd>
               {r.modeledSavedUsd != null && (<><dt className="text-slate-400">{t.modeled}</dt><dd className="text-right">{formatUsd(r.modeledRawUsd)} → {formatUsd(r.modeledStrippedUsd)}</dd></>)}
               <dt className="text-slate-400">{t.proven}</dt><dd className="text-right">$0</dd>
