@@ -7,6 +7,7 @@ import { Label } from '@/components/ui/label';
 import { Card, CardContent } from '@/components/ui/card';
 import { base44 } from '@/api/base44Client';
 import { useAuth } from '@/lib/AuthContext';
+import { forgetRecentAnswers } from '@/lib/recentAnswers';
 import { toast } from 'sonner';
 
 export default function DeleteAccountDialog() {
@@ -23,6 +24,7 @@ export default function DeleteAccountDialog() {
       if (!response.data?.success) {
         throw new Error(response.data?.error || 'Deletion failed');
       }
+      forgetRecentAnswers();
       toast.success(response.data.userDeleted
         ? 'Your account and questions are deleted.'
         : 'Your questions are deleted. Press Support to have the account itself removed.');

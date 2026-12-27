@@ -3,8 +3,13 @@ import ReactDOM from 'react-dom/client'
 import App from '@/App.jsx'
 import '@/index.css'
 import { reloadWhenVersionIsStale } from '@/lib/staleVersion'
+import { showOmegaBadge } from '@/lib/omegaBadge'
 
 reloadWhenVersionIsStale();
+showOmegaBadge();
+
+// The hosting page can still carry the app's old name in its title.
+document.title = 'AI Router by Omega UI';
 
 // Auto-sync dark mode with system preference
 function syncDarkMode() {

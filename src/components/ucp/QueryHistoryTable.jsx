@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { useQuery, useQueryClient } from '@tanstack/react-query';
+import { useQueryClient } from '@tanstack/react-query';
 import { base44 } from '@/api/base44Client';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -13,11 +13,8 @@ import { format } from 'date-fns';
 import { toast } from 'sonner';
 import { cn } from '@/lib/utils';
 import { answerStyleLabel } from '@/lib/answerStyle';
+import { useQueryHistory } from '@/hooks/useQueryHistory';
 import QueryHistoryCard from './QueryHistoryCard';
-
-// The list call is RLS-scoped, so only the current user's own questions load
-// (admins see everyone's).
-const FETCH_LIMIT = 200;
 
 const questions = (n) => `${n} ${n === 1 ? 'question' : 'questions'}`;
 
@@ -31,10 +28,9 @@ function downloadCsv(csv, name) {
   const link = document.createElement('a');
   link.href = url;
   link.download = name;
-  document.body.appendChild(link);
+  // Clicked without joining the page, so the outside-link guard doesn't block it.
   link.click();
-  link.remove();
-  URL.revokeObjectURL(url);
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 
 export default function QueryHistoryTable({ limit = 10 }) {
@@ -47,10 +43,7 @@ export default function QueryHistoryTable({ limit = 10 }) {
   const [activeTag, setActiveTag] = useState(null);
   const [showAll, setShowAll] = useState(false);
 
-  const { data: queries = [], isLoading, isError } = useQuery({
-    queryKey: ['recentQueries', newestFirst],
-    queryFn: () => base44.entities.QueryLog.list(newestFirst ? '-created_date' : 'created_date', FETCH_LIMIT),
-  });
+  const { data: queries = [], isLoading, isError } = useQueryHistory({ newestFirst });
 
   const allTags = useMemo(
     () => Array.from(new Set(queries.flatMap((q) => q.tags || []))).sort(),

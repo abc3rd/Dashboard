@@ -39,9 +39,9 @@ export default function CookieConsentBanner() {
       consent('update', Object.fromEntries(CATEGORIES.map((k) => [k, 'granted'])));
     } else if (saved === 'denied') {
       consent('update', ALL_DENIED);
-    } else {
-      setVisible(true);
     }
+    // With no choice saved, everything optional stays off and nobody is asked on
+    // the way to their first question. "Cookie Settings" in the footer opens this.
     const handler = () => {
       setVisible(true);
       window.scrollTo({ top: 0, behavior: 'smooth' });

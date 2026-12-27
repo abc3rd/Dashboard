@@ -21,6 +21,7 @@ export default function PrivacyPolicy() {
               'Query data: The prompts you submit, the AI responses returned, the type of answer given, and response timing. When you are signed in, this is linked to your account and, by default, visible only to you. When you are not signed in, it is stored with the network (IP) address you asked from. Administrators may access records as needed to operate, secure, and maintain the Service.',
               'Subscription and payment data: Your email, selected plan, and subscription status, plus identifiers returned by our payment provider (Base44 Payments, powered by Wix). We do not collect, store, or process full card numbers — these are handled directly by the payment provider.',
               'Network address: When you ask without signing in, we store the IP address you asked from with the question, so we can count the free questions for the day and prevent abuse. A randomly generated identifier is also stored on your device.',
+              'Answers kept on your device: When you ask without signing in, your last five questions and answers are also kept on your own device so you can read them again. Press Clear next to them to remove them from the device.',
               'Technical and usage data: Basic device and browser information, authentication tokens, service interaction logs, and limited analytics events (such as feature usage and conversion) used for security, reliability, abuse prevention, and product improvement.',
             ],
           ],
@@ -136,7 +137,7 @@ export default function PrivacyPolicy() {
           id: 'cookies-storage',
           heading: 'Cookies and Consent',
           paragraphs: [
-            'We use minimal local storage and authentication tokens to keep you signed in and operate the Service. A cookie consent banner lets you accept or decline optional analytics storage; your choice is reported through Google Consent Mode v2 and stored locally so the banner does not reappear. You can change your choice at any time using the "Cookie Settings" link in the footer. We do not use advertising cookies or track you across third-party sites.',
+            'We use minimal local storage and authentication tokens to keep you signed in and operate the Service. Optional analytics storage stays off unless you accept it in Cookie Settings, at the bottom of every screen; your choice is reported through Google Consent Mode v2 and stored on your device. You can change it there at any time. We do not use advertising cookies or track you across third-party sites.',
           ],
         },
         {
