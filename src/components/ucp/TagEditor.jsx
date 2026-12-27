@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useQueryClient } from '@tanstack/react-query';
-import { base44 } from '@/api/base44Client';
+import { db } from '@/api/sovereignClient';
 import { X, Plus, Loader2 } from 'lucide-react';
 import { toast } from 'sonner';
 
@@ -15,7 +15,7 @@ export default function TagEditor({ query }) {
   const commit = async (nextTags) => {
     setSaving(true);
     try {
-      await base44.entities.QueryLog.update(query.id, { tags: nextTags });
+      await db.entities.QueryLog.update(query.id, { tags: nextTags });
       queryClient.invalidateQueries({ queryKey: ['recentQueries'] });
       queryClient.invalidateQueries({ queryKey: ['performanceLogs'] });
     } catch (e) {

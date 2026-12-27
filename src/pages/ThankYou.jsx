@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { base44 } from '@/api/base44Client';
+import { db } from '@/api/sovereignClient';
 import { Card, CardContent } from '@/components/ui/card';
 import { Loader2, CheckCircle2, ShieldCheck, Crown } from 'lucide-react';
 import CheckoutComplianceNote from '@/components/ucp/CheckoutComplianceNote';
@@ -16,11 +16,11 @@ export default function ThankYou() {
       if (cancelled) return;
       attempts++;
       try {
-        const subs = await base44.entities.Subscription.list('-created_date', 5);
+        const subs = await db.entities.Subscription.list('-created_date', 5);
         const active = subs.find((s) => s.status === 'active');
         if (active) {
           setStatus('active');
-          base44.analytics.track({ eventName: 'omega_access_subscribed' });
+          db.analytics.track({ eventName: 'omega_access_subscribed' });
           return;
         }
       } catch (e) {
@@ -87,7 +87,7 @@ export default function ThankYou() {
 
             <div className="flex items-center justify-center gap-2 mt-6 text-xs text-muted-foreground">
               <ShieldCheck className="w-3.5 h-3.5 text-brand" />
-              <span>Secured by Base44 Payments</span>
+              <span>Secured by Omega Access checkout</span>
             </div>
           </CardContent>
         </Card>

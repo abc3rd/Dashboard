@@ -6,11 +6,9 @@ import ReactMarkdown from 'react-markdown';
 import ModelBadge from './ModelBadge';
 import ConfidenceMeter from './ConfidenceMeter';
 import JsonViewer from './JsonViewer';
-import { useAuth } from '@/lib/AuthContext';
 
 export default function AnswerCard({ result }) {
   const [showDetails, setShowDetails] = useState(false);
-  const { isAuthenticated } = useAuth();
 
   return (
     <Card className="border-0 shadow-lg bg-card/80 backdrop-blur-sm">
@@ -50,8 +48,7 @@ export default function AnswerCard({ result }) {
           <ConfidenceMeter value={result.confidence} />
         </div>
 
-        {/* Routing details are for signed-in users only, same as the Router Packet page */}
-        {isAuthenticated && (
+        {/* Show details toggle */}
         <div className="pt-2 border-t border-border">
           <Button
             variant="ghost"
@@ -74,7 +71,6 @@ export default function AnswerCard({ result }) {
             </div>
           )}
         </div>
-        )}
       </CardContent>
     </Card>
   );

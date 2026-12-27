@@ -1,6 +1,6 @@
 import React from 'react';
 import { useQuery } from '@tanstack/react-query';
-import { base44 } from '@/api/base44Client';
+import { db } from '@/api/sovereignClient';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { TrendingUp, Zap, Brain, Clock, DollarSign, Shield } from 'lucide-react';
 import { cn } from '@/lib/utils';
@@ -8,7 +8,7 @@ import { cn } from '@/lib/utils';
 export default function MetricsCard() {
   const { data: queries = [] } = useQuery({
     queryKey: ['allQueryLogs'],
-    queryFn: () => base44.entities.QueryLog.list('-created_date', 1000),
+    queryFn: () => db.entities.QueryLog.list('-created_date', 1000),
   });
 
   // Calculate metrics

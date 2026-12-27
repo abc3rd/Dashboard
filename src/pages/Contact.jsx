@@ -6,7 +6,6 @@ import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { Label } from '@/components/ui/label';
 import { toast } from 'sonner';
-import SupportButton from '@/components/SupportButton';
 import { useExternalLink } from '@/components/ucp/ExternalLinkProvider';
 
 const CONTACT_EMAIL = 'contact@omegaui.com';
@@ -47,10 +46,9 @@ export default function Contact() {
           </div>
           <h1 className="text-4xl font-bold text-foreground mb-4">Contact Us</h1>
           <p className="text-lg text-muted-foreground max-w-2xl">
-            Need help with AI Router or have a question about it? Open a support ticket, use the form below,
-            or email us directly.
+            Have questions about AI Router, the Universal Command Protocol, or interested in a partnership?
+            We'd love to hear from you. Reach out using the form below or email us directly.
           </p>
-          <SupportButton className="mt-4" />
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
@@ -71,7 +69,7 @@ export default function Contact() {
                       {CONTACT_EMAIL}
                     </a>
                     <p className="text-xs text-muted-foreground mt-1">
-                      For questions and support
+                      For general inquiries, support, and partnership opportunities
                     </p>
                   </div>
                 </div>

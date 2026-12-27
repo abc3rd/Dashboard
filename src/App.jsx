@@ -3,7 +3,7 @@ import { lazy, Suspense } from 'react';
 import { Toaster } from "@/components/ui/toaster"
 import { QueryClientProvider } from '@tanstack/react-query'
 import { queryClientInstance } from '@/lib/query-client'
-import VisualEditAgent from '@/lib/VisualEditAgent'
+import Login from './pages/Login';
 import NavigationTracker from '@/lib/NavigationTracker'
 import { pagesConfig } from './pages.config'
 import { BrowserRouter as Router, Route, Routes } from 'react-router-dom';
@@ -94,6 +94,7 @@ const AuthenticatedApp = () => {
       <Route path="/WhitePaper" element={
         <RoutedPage pageName="WhitePaper"><WhitePaper /></RoutedPage>
       } />
+      <Route path="/login" element={<Login />} />
       <Route path="*" element={<PageNotFound />} />
     </Routes>
   );
@@ -114,7 +115,6 @@ function App() {
         </Router>
         <Toaster />
         {/* Builder-only visual editing helper: no DOM observers or scroll listeners in production/TWA builds */}
-        {import.meta.env.DEV && <VisualEditAgent />}
       </QueryClientProvider>
     </AuthProvider>
   )

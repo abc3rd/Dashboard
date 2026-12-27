@@ -1,14 +1,13 @@
 import React from 'react';
 import { Zap, Brain, Target, Users, Building2 } from 'lucide-react';
 import { Card, CardContent } from '@/components/ui/card';
-import { FREE_DAILY_LIMIT } from '@/hooks/useSubscription';
 
 export default function About() {
   const features = [
-    { icon: Zap, title: 'Picks the model for you', desc: 'Each question goes to the AI model that suits it, so you just ask.' },
-    { icon: Brain, title: 'Quick or thorough', desc: 'A fast model for short questions and a smart one for bigger questions.' },
-    { icon: Target, title: 'Consistent', desc: 'Clear, fixed rules decide where a question goes, not guesswork.' },
-    { icon: Users, title: 'Your history stays yours', desc: 'Signed in, you can look back at the questions you asked and the answers you got.' }
+    { icon: Zap, title: 'Intelligent Routing', desc: 'Routes prompts to the optimal AI model based on configurable, deterministic selection rules.' },
+    { icon: Brain, title: 'Multi-Model Support', desc: 'Supports multiple AI models with distinct cost and quality profiles, choosing the right one per query.' },
+    { icon: Target, title: 'Cost Optimization', desc: 'Reduces API costs by using fast, economical models for simple queries and reserving premium models for complex ones.' },
+    { icon: Users, title: 'Built for Developers', desc: 'Designed for teams and businesses that need fine-grained control over AI model distribution.' }
   ];
 
   return (
@@ -22,26 +21,31 @@ export default function About() {
           <h1 className="text-4xl font-bold text-foreground mb-4">About AI Router</h1>
         </div>
 
-        {/* Main content */}
+        {/* Main content - 150+ words */}
         <div className="prose prose-lg max-w-none space-y-6 mb-10">
           <p className="text-lg text-muted-foreground leading-relaxed">
-            <strong className="text-foreground">AI Router</strong> is built by Omega UI, LLC. You ask a question in
-            plain words, and AI Router uses the <strong className="text-foreground">Universal Command Protocol (UCP)</strong> to
-            send it to the AI model that fits it best. A quick question gets a quick, short answer. A bigger question
-            gets a fuller one. You don't have to know which model to pick, and the same kind of question is always
-            handled the same way.
+            <strong className="text-foreground">AI Router</strong> is an AI routing platform built by
+            Omega UI, LLC. It uses the <strong className="text-foreground">Universal Command Protocol (UCP)</strong> to
+            intelligently route user prompts to the most suitable AI model based on configurable, deterministic
+            selection rules. Rather than relying on a single model for every query, AI Router evaluates prompt
+            characteristics—such as length, keywords, and complexity—to choose between fast, cost-efficient models
+            and higher-quality, more capable ones. This approach significantly reduces API costs while maintaining
+            response quality.
           </p>
 
           <p className="text-lg text-muted-foreground leading-relaxed">
-            You can ask {FREE_DAILY_LIMIT} questions a day for free without an account. If you
-            <strong className="text-foreground"> sign in</strong>, AI Router also keeps a history of your questions and
-            shows you how fast your answers came back and which model gave them.
+            The platform is designed for <strong className="text-foreground">developers, businesses, and organizations</strong> that
+            rely on AI-powered question answering and want fine-grained control over how their queries are distributed
+            across multiple models. Administrators can configure routing rules, set fallback models, and monitor
+            performance through a real-time dashboard that tracks query volume, latency, model utilization, and
+            projected cost savings. The UCP Router Packet is a portable, standardized configuration file that
+            defines all routing behavior—making it easy to version, share, and deploy across environments.
           </p>
 
           <p className="text-lg text-muted-foreground leading-relaxed">
-            AI Router is made and supported by{' '}
-            <a href="https://omegaui.com" className="font-semibold text-brand hover:underline">Omega UI, LLC</a>.
-            If something doesn't work, press the magenta Support button at the top of any screen.
+            AI Router is developed and maintained by <strong className="text-foreground">Omega UI, LLC</strong>.
+            The project aims to make AI model routing transparent, portable, and deterministic—interpreting each
+            prompt once and executing it infinitely across the optimal model.
           </p>
         </div>
 

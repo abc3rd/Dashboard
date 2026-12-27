@@ -17,9 +17,9 @@ export default function PrivacyPolicy() {
           paragraphs: [
             'We only collect the information needed to provide and secure the Service. We do not request or collect your precise location, contacts, photos, camera, microphone or audio recordings, health, or financial account credentials.',
             [
-              'Account information: Your email address and name, provided when you create an account through our authentication provider (Base44).',
+              'Account information: Your email address and name, provided when you create an account through our authentication provider (Supabase Auth on Omega UI infrastructure).',
               'Query data: The prompts you submit, the AI responses returned, the model selected, confidence scores, and response timing. This is linked to your account and, by default, visible only to you. Administrators may access records as needed to operate, secure, and maintain the Service.',
-              'Subscription and payment data: Your email, selected plan, and subscription status, plus identifiers returned by our payment provider (Base44 Payments, powered by Wix). We do not collect, store, or process full card numbers — these are handled directly by the payment provider.',
+              'Subscription and payment data: Your email, selected plan, and subscription status, plus identifiers returned by our payment provider (Omega Access checkout, powered by Wix). We do not collect, store, or process full card numbers — these are handled directly by the payment provider.',
               'Anonymous session identifier: A randomly generated identifier stored locally when you use the free tier without signing in. It is used only for rate limiting and is not linked to your account or identity.',
               'Technical and usage data: Basic device and browser information, authentication tokens, service interaction logs, and limited analytics events (such as feature usage and conversion) used for security, reliability, abuse prevention, and product improvement.',
             ],
@@ -75,8 +75,8 @@ export default function PrivacyPolicy() {
           paragraphs: [
             'We do not sell your personal information. We share data only with the processors that operate the Service:',
             [
-              'Base44: our application platform and hosting provider, which manages authentication, the database, and backend functions.',
-              'Base44 Payments (powered by Wix): our payment processor for subscriptions.',
+              'Supabase (authentication and database) and Vercel (hosting), operated on Omega UI infrastructure.',
+              'the Omega Access checkout: our payment processor for subscriptions.',
               'AI model providers: your prompts are sent to the selected model to generate responses. Outputs depend on each provider\u2019s terms.',
               'Service infrastructure providers that support hosting, analytics, and security.',
             ],

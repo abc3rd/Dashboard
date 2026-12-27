@@ -26,9 +26,9 @@ export default function PromptInput({ value, onChange, onSubmit, isLoading, plac
           onKeyDown={handleKeyDown}
           placeholder={placeholder || "Type your question here..."}
           className={cn(
-            "min-h-[96px] md:min-h-[140px] resize-none pr-4 text-base leading-relaxed",
+            "min-h-[140px] resize-none pr-4 text-base leading-relaxed",
             "border-slate-200 focus:border-slate-300 focus:ring-slate-200",
-            "placeholder:text-slate-500"
+            "placeholder:text-slate-400"
           )}
           disabled={isLoading}
         />
@@ -59,14 +59,20 @@ export default function PromptInput({ value, onChange, onSubmit, isLoading, plac
             )}>
               {charCount < threshold ? "Fast Model" : "Smart Model"}
             </span>
+            <span className={cn(
+              "text-sm",
+              charCount < threshold ? "text-amber-600" : "text-brand"
+            )}>
+              ({charCount} characters)
+            </span>
           </div>
           <p className={cn(
             "text-xs",
             charCount < threshold ? "text-amber-600" : "text-brand"
           )}>
-            {charCount < threshold
-              ? 'A quick, short answer'
-              : 'A fuller answer for a bigger question'
+            {charCount < threshold 
+              ? `Prompts under ${threshold} chars route to Fast Model`
+              : `Prompts ≥${threshold} chars route to Smart Model`
             }
           </p>
         </div>
@@ -75,7 +81,7 @@ export default function PromptInput({ value, onChange, onSubmit, isLoading, plac
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-1.5 text-xs text-slate-500">
           <Shield className="w-3 h-3 text-brand" />
-          <span>Routed by the Universal Command Protocol</span>
+          <span>Routing logic derived from UCP Packet</span>
         </div>
 
         <Button
@@ -97,8 +103,8 @@ export default function PromptInput({ value, onChange, onSubmit, isLoading, plac
         </Button>
       </div>
 
-      <p className="hidden md:block text-xs text-slate-500">
-        Press Ctrl+Enter (⌘+Enter on a Mac) to send
+      <p className="text-xs text-slate-400">
+        Press ⌘+Enter to submit
       </p>
     </div>
   );

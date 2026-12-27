@@ -1,20 +1,16 @@
 import React, { useRef, useState, useEffect } from 'react';
+import { isAndroidTWA } from '@/lib/platform';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { createPageUrl } from './utils';
-import { Sparkles, Settings, MessageSquare, Book, Activity, ChevronLeft, Crown, Info, LogIn } from 'lucide-react';
+import { Sparkles, Settings, MessageSquare, Book, Activity, ChevronLeft, Crown } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { Toaster } from '@/components/ui/sonner';
 import AboutUcpDrawer from '@/components/ucp/AboutUcpDrawer';
 import { openCookieSettings } from '@/components/CookieConsentBanner';
-import SupportButton from '@/components/SupportButton';
-import { useAuth } from '@/lib/AuthContext';
-import { isAndroidTWA } from '@/lib/platform';
 import { motion, AnimatePresence } from 'framer-motion';
 
 const PAGE_TITLES = {
   Home: 'Ask',
-  About: 'About',
-  Contact: 'Contact',
   PerformanceMonitoring: 'Monitoring',
   RouterPacket: 'Router Packet',
   UcpApiDocs: 'API Docs',
@@ -26,13 +22,11 @@ const PAGE_TITLES = {
 };
 
 // Root bottom-tab screens that show the brand logo instead of a back button.
-const ROOT_PAGES = ['Home', 'PerformanceMonitoring', 'RouterPacket', 'Pricing', 'UcpApiDocs', 'About'];
+const ROOT_PAGES = ['Home', 'PerformanceMonitoring', 'RouterPacket', 'Pricing', 'UcpApiDocs'];
 
 export default function Layout({ children, currentPageName }) {
   const location = useLocation();
   const navigate = useNavigate();
-  const { isAuthenticated, navigateToLogin } = useAuth();
-  const [androidApp] = useState(() => isAndroidTWA());
   const [direction, setDirection] = useState(1);
   // Every bottom tab keeps its own navigation stack, so switching tabs restores
   // where the user left off while transitions can still tell forward from backward.
@@ -96,16 +90,14 @@ export default function Layout({ children, currentPageName }) {
     setDirection(from !== -1 && to < from ? -1 : 1);
     if (target !== current) navigate(target);
   };
-  // Visitors only see tabs they can use; account tabs appear after sign-in.
-  // The Android app never shows plans or prices.
   const navItems = [
-    { name: 'Home', icon: MessageSquare, label: 'Ask', ariaLabel: 'Ask a question', show: true },
-    { name: 'PerformanceMonitoring', icon: Activity, label: 'Monitoring', ariaLabel: 'Monitoring dashboard', show: isAuthenticated },
-    { name: 'RouterPacket', icon: Settings, label: 'Packet', ariaLabel: 'Router packet settings', show: isAuthenticated },
-    { name: 'Pricing', icon: Crown, label: 'Pricing', ariaLabel: 'Pricing and plans', show: !androidApp },
-    { name: 'UcpApiDocs', icon: Book, label: 'Docs', ariaLabel: 'API documentation', show: isAuthenticated },
-    { name: 'About', icon: Info, label: 'About', ariaLabel: 'About AI Router', show: !isAuthenticated }
-  ].filter((item) => item.show);
+    { name: 'Home', icon: MessageSquare, label: 'Ask', ariaLabel: 'Ask a question' },
+    { name: 'PerformanceMonitoring', icon: Activity, label: 'Monitoring', ariaLabel: 'Monitoring dashboard' },
+    { name: 'RouterPacket', icon: Settings, label: 'Packet', ariaLabel: 'Router packet settings' },
+    { name: 'Pricing', icon: Crown, label: 'Pricing', ariaLabel: 'Pricing and plans' },
+    { name: 'UcpApiDocs', icon: Book, label: 'Docs', ariaLabel: 'API documentation' }
+  // Android (Google Play) build: no paid-plan pages or links.
+  ].filter((item) => !(item.name === 'Pricing' && isAndroidTWA()));
 
   return (
     <div className="min-h-screen bg-background">
@@ -123,11 +115,8 @@ export default function Layout({ children, currentPageName }) {
               <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-brand to-brand-dark flex items-center justify-center">
                 <Sparkles className="w-4 h-4 text-white" />
               </div>
-              <span className="font-semibold text-lg">AI Router</span>
+              <span className="font-semibold text-lg hidden sm:block">AI Router</span>
             </Link>
-            <a href="https://omegaui.com" className="mr-auto ml-2 text-sm text-muted-foreground hover:text-brand transition-colors">
-              by Omega UI
-            </a>
 
             <div className="flex items-center gap-1">
               {navItems.map((item) => (
@@ -149,16 +138,6 @@ export default function Layout({ children, currentPageName }) {
               <div className="hidden md:block ml-2">
                 <AboutUcpDrawer />
               </div>
-              {!isAuthenticated && (
-                <button
-                  onClick={navigateToLogin}
-                  className="flex items-center gap-2 px-3 py-2 rounded-lg text-sm font-medium min-h-[44px] text-muted-foreground hover:text-foreground hover:bg-muted transition-all"
-                >
-                  <LogIn className="w-4 h-4" />
-                  Sign in
-                </button>
-              )}
-              <SupportButton className="ml-2" />
             </div>
           </div>
         </div>
@@ -171,17 +150,12 @@ export default function Layout({ children, currentPageName }) {
       >
         <div className="flex items-center h-12 px-4 gap-3">
           {ROOT_PAGES.includes(currentPageName) ? (
-            <>
-              <Link to={createPageUrl('Home')} className="flex items-center gap-2 min-h-[44px]">
-                <div className="w-7 h-7 rounded-lg bg-gradient-to-br from-brand to-brand-dark flex items-center justify-center">
-                  <Sparkles className="w-3.5 h-3.5 text-white" />
-                </div>
-                <span className="font-semibold text-sm text-foreground">AI Router</span>
-              </Link>
-              <a href="https://omegaui.com" className="-ml-1 inline-flex items-center min-h-[44px] text-xs text-muted-foreground">
-                by Omega UI
-              </a>
-            </>
+            <Link to={createPageUrl('Home')} className="flex items-center gap-2">
+              <div className="w-7 h-7 rounded-lg bg-gradient-to-br from-brand to-brand-dark flex items-center justify-center">
+                <Sparkles className="w-3.5 h-3.5 text-white" />
+              </div>
+              <span className="font-semibold text-sm text-foreground">AI Router</span>
+            </Link>
           ) : (
             <>
               <button
@@ -196,17 +170,6 @@ export default function Layout({ children, currentPageName }) {
               </span>
             </>
           )}
-          <div className="ml-auto flex items-center gap-1">
-            {!isAuthenticated && (
-              <button
-                onClick={navigateToLogin}
-                className="px-2 min-h-[44px] text-xs font-medium text-brand"
-              >
-                Sign in
-              </button>
-            )}
-            <SupportButton compact />
-          </div>
         </div>
       </header>
 
@@ -256,7 +219,7 @@ export default function Layout({ children, currentPageName }) {
       {/* Bottom padding clears the fixed mobile tab bar (56px) plus the device safe area */}
       <footer className="py-8 mt-12 border-t border-border bg-background pb-[calc(4rem_+_env(safe-area-inset-bottom))] md:pb-8">
         <div className="max-w-5xl mx-auto px-4 text-center space-y-4">
-          <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-sm">
+          <div className="flex items-center justify-center gap-4 text-sm">
             <Link to={createPageUrl('About')} className="text-muted-foreground hover:text-brand transition-colors">
               About
             </Link>
@@ -282,11 +245,7 @@ export default function Layout({ children, currentPageName }) {
             </button>
           </div>
           <div className="flex items-center justify-center gap-2 text-sm text-muted-foreground">
-            <span>
-              AI Router by{' '}
-              <a href="https://omegaui.com" className="text-brand hover:underline">Omega UI, LLC</a>
-              {' '}• omegaui.com
-            </span>
+            <span>AI Router by Omega UI, LLC — <a href="https://omegaui.com" target="_blank" rel="noopener noreferrer" className="text-brand underline">omegaui.com</a></span>
           </div>
         </div>
       </footer>

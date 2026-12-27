@@ -29,7 +29,7 @@ export default function Terms() {
           id: 'accounts',
           heading: 'Account Registration',
           paragraphs: [
-            'You create an account through our authentication provider (Base44). You agree to:',
+            'You create an account through our authentication provider (Supabase Auth on Omega UI infrastructure). You agree to:',
             [
               'Provide accurate, current information.',
               'Keep your credentials and account secure and confidential.',
@@ -54,12 +54,12 @@ export default function Terms() {
           id: 'billing',
           heading: 'Subscription Plans and Billing',
           paragraphs: [
-            'Omega Access is a recurring subscription billed through Base44 Payments (powered by Wix). By subscribing, you agree that:',
+            'Omega Access is a recurring subscription billed through the Omega Access checkout. By subscribing, you agree that:',
             [
               'Your subscription automatically renews at the then-current price until you cancel.',
               'You can cancel at any time; cancellation stops future renewals but does not refund the current period.',
               'Taxes, where applicable, are added to your charges.',
-              'Refund eligibility is described in the Refund Policy below. Contact Omega UI, LLC customer support to request a refund or dispute a charge; approved refunds are processed through Base44 Payments.',
+              'Refund eligibility is described in the Refund Policy below. Contact Omega UI, LLC customer support to request a refund or dispute a charge; approved refunds are processed through Omega Access checkout.',
               'We may change pricing with reasonable advance notice; existing subscriptions are unaffected until renewal.',
             ],
           ],
