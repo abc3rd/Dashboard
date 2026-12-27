@@ -21,7 +21,7 @@ export default function Terms() {
           id: 'the-service',
           heading: 'The Service',
           paragraphs: [
-            'AI Router routes your prompts to AI models using the Universal Command Protocol (UCP) and deterministic, rules-based selection. The Service evaluates each prompt against configured routing rules to select the most appropriate model, records how long each answer took, and keeps your question history for you when you are signed in.',
+            'AI Router routes your prompts to AI models using the Universal Command Protocol (UCP) and deterministic, rules-based selection. The Service evaluates each prompt against configured routing rules to select the most appropriate model, tracks performance metrics such as latency and confidence, and logs your query history for your private review.',
             'The Service includes a free tier with a daily query limit and a paid subscription (Omega Access) with higher limits and additional features as described below.',
           ],
         },
@@ -29,7 +29,7 @@ export default function Terms() {
           id: 'accounts',
           heading: 'Account Registration',
           paragraphs: [
-            'You create an account through our authentication provider (Base44). You agree to:',
+            'You create an account through our authentication provider (Supabase Auth on Omega UI infrastructure). You agree to:',
             [
               'Provide accurate, current information.',
               'Keep your credentials and account secure and confidential.',
@@ -42,7 +42,7 @@ export default function Terms() {
           id: 'usage-limits',
           heading: 'Free Tier and Usage Limits',
           paragraphs: [
-            'The free tier allows a limited number of queries per day at no cost. Daily limits are measured per account (or per IP address when you are not signed in) and reset once a day at midnight UTC.',
+            'The free tier allows a limited number of queries per day at no cost. Daily limits are measured per account (or per anonymous session identifier when you are not signed in) and reset on a rolling basis.',
             [
               'When you reach the free-tier limit, you must wait for the limit to reset or subscribe to Omega Access for unlimited routing.',
               'We may adjust free-tier limits, available models, and features at any time. Routing rules and model availability are set by administrators and may change without notice.',
@@ -54,12 +54,12 @@ export default function Terms() {
           id: 'billing',
           heading: 'Subscription Plans and Billing',
           paragraphs: [
-            'Omega Access is a recurring subscription billed through Base44 Payments (powered by Wix). By subscribing, you agree that:',
+            'Omega Access is a recurring subscription billed through the Omega Access checkout. By subscribing, you agree that:',
             [
               'Your subscription automatically renews at the then-current price until you cancel.',
               'You can cancel at any time; cancellation stops future renewals but does not refund the current period.',
               'Taxes, where applicable, are added to your charges.',
-              'Refund eligibility is described in the Refund Policy below. Contact Omega UI, LLC customer support to request a refund or dispute a charge; approved refunds are processed through Base44 Payments.',
+              'Refund eligibility is described in the Refund Policy below. Contact Omega UI, LLC customer support to request a refund or dispute a charge; approved refunds are processed through Omega Access checkout.',
               'We may change pricing with reasonable advance notice; existing subscriptions are unaffected until renewal.',
             ],
           ],

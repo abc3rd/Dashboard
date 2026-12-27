@@ -5,9 +5,8 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Card, CardContent } from '@/components/ui/card';
-import { base44 } from '@/api/base44Client';
+import { db } from '@/api/sovereignClient';
 import { useAuth } from '@/lib/AuthContext';
-import { forgetRecentAnswers } from '@/lib/recentAnswers';
 import { toast } from 'sonner';
 
 export default function DeleteAccountDialog() {
@@ -20,14 +19,11 @@ export default function DeleteAccountDialog() {
     if (confirmText !== 'DELETE') return;
     setIsDeleting(true);
     try {
-      const response = await base44.functions.invoke('deleteAccount', {});
+      const response = await db.functions.invoke('deleteAccount', {});
       if (!response.data?.success) {
         throw new Error(response.data?.error || 'Deletion failed');
       }
-      forgetRecentAnswers();
-      toast.success(response.data.userDeleted
-        ? 'Your account and questions are deleted.'
-        : 'Your questions are deleted. Press Support to have the account itself removed.');
+      toast.success('Account deletion completed. You will be logged out.');
       setTimeout(() => {
         logout(true);
       }, 1500);
@@ -54,9 +50,9 @@ export default function DeleteAccountDialog() {
               <AlertTriangle className="w-5 h-5 text-destructive" />
             </div>
             <div className="flex-1">
-              <h3 className="font-semibold text-foreground mb-1">Delete your account</h3>
+              <h3 className="font-semibold text-foreground mb-1">Danger Zone</h3>
               <p className="text-sm text-muted-foreground mb-3">
-                This deletes your account and every question you saved. It can't be undone.
+                Permanently delete your account and all associated query data. This action cannot be undone.
               </p>
               <Button
                 variant="destructive"
@@ -79,7 +75,7 @@ export default function DeleteAccountDialog() {
               Delete Account
             </DialogTitle>
             <DialogDescription>
-              This will permanently delete your account and all your saved questions.
+              This will permanently delete your account and all your query logs. This action is irreversible.
               Type <strong className="text-foreground">DELETE</strong> to confirm.
             </DialogDescription>
           </DialogHeader>
