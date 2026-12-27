@@ -1,9 +1,10 @@
 import { useState } from 'react';
 import { ChevronDown, ChevronUp } from 'lucide-react';
-import ReactMarkdown from 'react-markdown';
 import { format } from 'date-fns';
 import { Checkbox } from '@/components/ui/checkbox';
+import AnswerText from './AnswerText';
 import ModelBadge from './ModelBadge';
+import ShareAnswer from './ShareAnswer';
 import TagEditor from './TagEditor';
 
 // One saved question. Tapping it shows the answer and its tags.
@@ -19,6 +20,7 @@ export default function QueryHistoryCard({ query, selected, onToggleSelect }) {
           <Checkbox
             checked={selected}
             onCheckedChange={() => onToggleSelect(query.id)}
+            className="exclude-min-tap h-5 w-5"
             aria-label={`Select the question from ${askedAt}`}
           />
         </label>
@@ -42,9 +44,10 @@ export default function QueryHistoryCard({ query, selected, onToggleSelect }) {
 
       {expanded && (
         <div className="px-4 pb-4 space-y-4">
-          <div className="prose prose-sm dark:prose-invert max-w-none break-words rounded-lg bg-muted/50 p-3">
-            <ReactMarkdown>{query.answer || ''}</ReactMarkdown>
+          <div className="rounded-lg bg-muted/50 p-3 text-sm">
+            <AnswerText>{query.answer}</AnswerText>
           </div>
+          <ShareAnswer question={query.prompt} answer={query.answer} />
           <ModelBadge modelId={query.chosen_model} size="small" />
           <TagEditor query={query} />
         </div>

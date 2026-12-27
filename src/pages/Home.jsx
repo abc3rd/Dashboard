@@ -11,6 +11,7 @@ import PullToRefresh from '@/components/ucp/PullToRefresh';
 import PageLoadingSpinner from '@/components/PageLoadingSpinner';
 import { UcpRouterService } from '@/components/ucp/UcpService';
 import { useSubscription, useDailyQueryCount, freeLimitResetTime, FREE_DAILY_LIMIT } from '@/hooks/useSubscription';
+import { useQueryHistory } from '@/hooks/useQueryHistory';
 import { useSessionId } from '@/hooks/useSessionId';
 import { useAuth } from '@/lib/AuthContext';
 import { isAndroidTWA } from '@/lib/platform';
@@ -49,6 +50,9 @@ export default function Home() {
   // An answer that was already open when the page loads doesn't need scrolling to.
   const firstShown = useRef(kept.result);
   const isPro = tier === 'pro';
+  // Someone with saved questions doesn't need examples above them.
+  const { data: history, isLoading: loadingHistory } = useQueryHistory({ enabled: isAuthenticated });
+  const isNew = !loadingHistory && !history?.length;
   const remaining = Math.max(0, FREE_DAILY_LIMIT - todayCount);
 
   // Fetch the answer card ahead of time, so an answer never waits on it.
@@ -187,7 +191,7 @@ export default function Home() {
               }}
             />
           ) : (
-            <ExampleQuestions onPick={ask} />
+            isNew && <ExampleQuestions onPick={ask} />
           )
         )}
 

@@ -5,9 +5,9 @@ import { Button } from '@/components/ui/button';
 
 const canShare = typeof navigator !== 'undefined' && typeof navigator.share === 'function';
 
-export default function ShareAnswer({ result }) {
+export default function ShareAnswer({ question, answer }) {
   const [copied, setCopied] = useState(false);
-  const text = `${result.prompt}\n\n${result.final_answer}`;
+  const text = `${question}\n\n${answer}`;
 
   const copy = async () => {
     try {
