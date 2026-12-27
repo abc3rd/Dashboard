@@ -1,13 +1,12 @@
 import { LogOut } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
-import DeleteAccountDialog from '@/components/ucp/DeleteAccountDialog';
 import { useAuth } from '@/lib/AuthContext';
 
 export default function AccountCard() {
   const { user, logout } = useAuth();
   return (
-    <section aria-label="Your account" className="mt-10">
+    <section aria-label="Your account" className="mb-8">
       <Card>
         <CardContent className="p-5 flex flex-wrap items-center justify-between gap-3">
           <div className="min-w-0">
@@ -19,7 +18,6 @@ export default function AccountCard() {
           </Button>
         </CardContent>
       </Card>
-      <DeleteAccountDialog />
     </section>
   );
 }

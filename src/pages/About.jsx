@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import AccountCard from '@/components/AccountCard';
+import DeleteAccountDialog from '@/components/ucp/DeleteAccountDialog';
 import { useAuth } from '@/lib/AuthContext';
 import { FREE_DAILY_LIMIT } from '@/hooks/useSubscription';
 
@@ -8,6 +9,7 @@ export default function About() {
 
   return (
     <div className="max-w-2xl mx-auto px-4 py-6 md:py-12">
+      {isAuthenticated && <AccountCard />}
       <h1 className="text-2xl md:text-4xl font-bold text-foreground mb-4">About AI Router</h1>
       <div className="space-y-4 text-base text-muted-foreground leading-relaxed">
         <p>
@@ -38,7 +40,7 @@ export default function About() {
       >
         Ask a question
       </Link>
-      {isAuthenticated && <AccountCard />}
+      {isAuthenticated && <DeleteAccountDialog />}
     </div>
   );
 }
