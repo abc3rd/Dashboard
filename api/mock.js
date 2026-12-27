@@ -17,6 +17,7 @@ export default function handler(req, res) {
   const path = String(req.query.path || '');
   const token = (req.headers.authorization || '').replace('Bearer ', '');
   const user = token.startsWith('test') ? { id: 'u1', email: 'test.person@example.com', full_name: 'Test Person', role: token === 'test-admin' ? 'admin' : 'user' } : null;
+  if (path !== 'debug') (store.seen ??= []).push([req.method, path, token.slice(0, 12), Object.keys(req.headers).filter((h) => /auth|app/i.test(h))]);
   const body = typeof req.body === 'string' ? JSON.parse(req.body || '{}') : req.body || {};
   const send = (code, data) => res.status(code).json(data);
 
@@ -57,6 +58,6 @@ export default function handler(req, res) {
     store.logs = [];
     return send(200, { success: true, userDeleted: true });
   }
-  if (path === 'debug') return send(200, store.last || {});
+  if (path === 'debug') return send(200, { last: store.last, seen: (store.seen || []).slice(-25) });
   return send(200, {});
 }
