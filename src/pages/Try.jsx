@@ -153,7 +153,14 @@ export default function Try() {
     const routed = chooseRoute(`${ask}\n${cleaned.markdown}`.trim());
     setBusy('ask');
     let answer = ''; let answeredBy = ''; let answerNotice = '';
+    // Ask first whether answers are switched on, so nothing is sent when they are not.
+    let answersOn = true;
     try {
+      const s = await fetch('/api/invoke-llm');
+      if (s.ok) answersOn = (await s.json()).configured !== false;
+    } catch { /* status unknown: try the question anyway */ }
+    if (!answersOn) answerNotice = 'notOn';
+    else try {
       const r = await fetch('/api/invoke-llm', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
