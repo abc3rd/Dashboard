@@ -3,6 +3,9 @@ import { Send, Loader2 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Textarea } from '@/components/ui/textarea';
 
+// Same cut-off the router uses to choose a quick or a full answer.
+const FULL_ANSWER_LENGTH = 100;
+
 const PromptInput = forwardRef(function PromptInput({ value, onChange, onSubmit, isLoading }, ref) {
   const canSend = value.trim() !== '' && !isLoading;
 
@@ -46,7 +49,11 @@ const PromptInput = forwardRef(function PromptInput({ value, onChange, onSubmit,
         )}
       </Button>
       <p className="text-xs text-muted-foreground text-center">
-        Short questions get a quick answer. Add more detail to get a fuller one.
+        {value.trim() === ''
+          ? 'Short questions get a quick answer. Add more detail to get a fuller one.'
+          : value.trim().length < FULL_ANSWER_LENGTH
+            ? "You'll get a quick, short answer. Add more detail for a fuller one."
+            : "You'll get a fuller answer."}
       </p>
     </form>
   );
