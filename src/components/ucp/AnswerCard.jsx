@@ -1,6 +1,7 @@
 import { Card, CardContent } from '@/components/ui/card';
 import ReactMarkdown from 'react-markdown';
 import ModelBadge from './ModelBadge';
+import ShareAnswer from './ShareAnswer';
 import { secondsLabel } from '@/lib/answerStyle';
 
 const MARKDOWN = {
@@ -26,6 +27,7 @@ export default function AnswerCard({ result }) {
           <ModelBadge modelId={result.chosen_model} size="small" />
           <span>{secondsLabel(result.latency_ms)}</span>
         </div>
+        <ShareAnswer result={result} />
         <p className="text-xs text-muted-foreground">AI can be wrong. Check anything important.</p>
       </CardContent>
     </Card>

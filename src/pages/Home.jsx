@@ -6,6 +6,7 @@ import { Card, CardContent } from '@/components/ui/card';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import PromptInput from '@/components/ucp/PromptInput';
 import ExampleQuestions from '@/components/ucp/ExampleQuestions';
+import RecentAnswers from '@/components/ucp/RecentAnswers';
 import PullToRefresh from '@/components/ucp/PullToRefresh';
 import PageLoadingSpinner from '@/components/PageLoadingSpinner';
 import { UcpRouterService } from '@/components/ucp/UcpService';
@@ -13,6 +14,7 @@ import { useSubscription, useDailyQueryCount, freeLimitResetTime, FREE_DAILY_LIM
 import { useSessionId } from '@/hooks/useSessionId';
 import { useAuth } from '@/lib/AuthContext';
 import { isAndroidTWA } from '@/lib/platform';
+import { forgetRecentAnswers, readRecentAnswers, rememberAnswer } from '@/lib/recentAnswers';
 
 // The answer card carries the markdown renderer and the history belongs to an
 // account, so neither is part of a visitor's first load.
@@ -35,6 +37,7 @@ function friendlyError(error) {
 export default function Home() {
   const [prompt, setPromptState] = useState(kept.prompt);
   const [result, setResultState] = useState(kept.result);
+  const [recent, setRecent] = useState(readRecentAnswers);
   const queryClient = useQueryClient();
   const { tier } = useSubscription();
   const todayCount = useDailyQueryCount();
@@ -43,6 +46,8 @@ export default function Home() {
   const [androidApp] = useState(() => isAndroidTWA());
   const inputRef = useRef(null);
   const answerRef = useRef(null);
+  // An answer that was already open when the page loads doesn't need scrolling to.
+  const firstShown = useRef(kept.result);
   const isPro = tier === 'pro';
   const remaining = Math.max(0, FREE_DAILY_LIMIT - todayCount);
 
@@ -74,6 +79,8 @@ export default function Home() {
     onSuccess: (data) => {
       setResult(data);
       setPrompt('');
+      // An account keeps its own history, so only a visitor's answers stay here.
+      if (!isAuthenticated) setRecent(rememberAnswer(data));
       queryClient.invalidateQueries({ queryKey: ['recentQueries'] });
       queryClient.invalidateQueries({ queryKey: ['performanceLogs'] });
       queryClient.invalidateQueries({ queryKey: ['dailyQueryCount'] });
@@ -93,12 +100,16 @@ export default function Home() {
   useEffect(() => {
     if (isPending || isError) answerRef.current?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
   }, [isPending, isError]);
-  const answered = askMutation.isSuccess && result !== null;
+  const shown = isPending ? null : result;
   useEffect(() => {
-    if (answered) answerRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-  }, [answered]);
+    if (shown && shown !== firstShown.current) {
+      answerRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+    firstShown.current = null;
+  }, [shown]);
 
   const askAnother = () => {
+    setResult(null);
     window.scrollTo({ top: 0, behavior: 'smooth' });
     inputRef.current?.focus({ preventScroll: true });
   };
@@ -155,14 +166,30 @@ export default function Home() {
                   <button onClick={navigateToLogin} className="py-3 font-medium text-brand hover:underline">
                     Sign in
                   </button>{' '}
-                  and your next answers are saved, so you can find them again.
+                  and your next answers are saved to your account, so you can open them on any device.
                 </p>
               )}
             </div>
           )}
         </div>
 
-        {!result && !isPending && <ExampleQuestions onPick={ask} />}
+        {!result && !isPending && (
+          recent.length > 0 ? (
+            <RecentAnswers
+              answers={recent}
+              onOpen={(answer) => {
+                askMutation.reset();
+                setResult(answer);
+              }}
+              onClear={() => {
+                forgetRecentAnswers();
+                setRecent([]);
+              }}
+            />
+          ) : (
+            <ExampleQuestions onPick={ask} />
+          )
+        )}
 
         <p className="mt-6 text-center text-sm text-muted-foreground">
           {isPro
