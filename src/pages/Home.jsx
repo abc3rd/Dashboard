@@ -18,10 +18,12 @@ import { UcpRouterService } from '@/components/ucp/UcpService';
 import { useSubscription, useDailyQueryCount, FREE_DAILY_LIMIT } from '@/hooks/useSubscription';
 import { isAndroidTWA } from '@/lib/platform';
 import { useSessionId } from '@/hooks/useSessionId';
+import { stripForRoute } from '@/lib/stripReceipt';
 
 export default function Home() {
   const [prompt, setPrompt] = useState('');
   const [result, setResult] = useState(null);
+  const [receipt, setReceipt] = useState(null);
   const [optimisticQuery, setOptimisticQuery] = useState(null);
   const queryClient = useQueryClient();
   const { tier } = useSubscription();
@@ -59,8 +61,10 @@ export default function Home() {
     if (prompt.trim()) {
       // Warm the answer card chunk while the model is still working.
       loadAnswerCard();
-      setOptimisticQuery({ id: 'optimistic', prompt, created_date: new Date().toISOString() });
-      askMutation.mutate(prompt);
+      const stripped = stripForRoute(prompt);
+      setReceipt(stripped.receipt);
+      setOptimisticQuery({ id: 'optimistic', prompt: stripped.clean, created_date: new Date().toISOString() });
+      askMutation.mutate(stripped.clean);
     }
   };
 
@@ -152,6 +156,11 @@ export default function Home() {
           </CardContent>
         </Card>
 
+        {receipt && (
+          <p className="text-sm text-muted-foreground mb-4" aria-live="polite">
+            Receipt (estimated): {receipt.incoming} incoming · {receipt.sent} sent · {receipt.saved} saved ({receipt.percent}%). Dollars modeled, proven $0.
+          </p>
+        )}
         {/* Result */}
         {result && (
           <div className="mb-8 animate-in fade-in slide-in-from-bottom-4 duration-500">
