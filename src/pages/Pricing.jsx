@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { db } from '@/api/sovereignClient';
+import { base44 } from '@/api/base44Client';
 import { useSubscription, useDailyQueryCount, FREE_DAILY_LIMIT } from '@/hooks/useSubscription';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -32,18 +32,15 @@ const PRO_PLANS = [
 ];
 
 const FREE_FEATURES = [
-  'Deterministic UCP routing for every query',
-  'Fast & Smart model selection',
-  `Up to ${FREE_DAILY_LIMIT} queries per day`,
-  'Full query history & performance monitoring',
+  `${FREE_DAILY_LIMIT} questions a day`,
+  'Quick answers and full answers',
+  'Your questions and answers saved when you sign in',
 ];
 
 const PRO_FEATURES = [
-  'Unlimited queries — no daily cap',
-  'No throughput throttling on routing',
-  'Unlimited query history with tagging & CSV export',
-  'Full performance monitoring & fallback analysis',
-  'Cancel anytime — keep all your data',
+  'No daily limit on questions',
+  'Everything in the free plan',
+  'Cancel anytime and keep your saved questions',
 ];
 
 export default function Pricing() {
@@ -70,7 +67,7 @@ export default function Pricing() {
     }
     setLoadingPlan(planId);
     try {
-      const res = await db.functions.invoke('create-checkout', { plan: planId });
+      const res = await base44.functions.invoke('create-checkout', { plan: planId });
       const data = res.data || res;
       if (data.error) {
         if (requiresSignIn(data.error)) {
@@ -99,6 +96,20 @@ export default function Pricing() {
 
   const remaining = Math.max(0, FREE_DAILY_LIMIT - todayCount);
 
+  // The Android app shows no plans, prices or purchase options at all.
+  if (androidTWA) {
+    return (
+      <div className="min-h-screen bg-gradient-to-b from-background to-muted/30 px-4 py-12">
+        <AndroidUpgradeNotice />
+        {isAuthenticated && (
+          <div className="max-w-xl mx-auto">
+            <DeleteAccountDialog />
+          </div>
+        )}
+      </div>
+    );
+  }
+
   return (
     <div className="min-h-screen bg-gradient-to-b from-background to-muted/30">
       <div className="max-w-5xl mx-auto px-4 py-12">
@@ -111,8 +122,7 @@ export default function Pricing() {
             Omega Access
           </h1>
           <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-            Start free with the Sovereign tier. Upgrade to Omega Access for
-            unlimited queries and professional control.
+            Free gives you {FREE_DAILY_LIMIT} questions a day. Omega Access takes the daily limit off.
           </p>
           <div className="mt-4 flex items-center justify-center gap-2 text-sm">
             {isPro ? (
@@ -121,7 +131,7 @@ export default function Pricing() {
               </span>
             ) : (
               <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-muted text-muted-foreground">
-                <Sparkles className="w-4 h-4" /> Sovereign (Free) • {remaining}/{FREE_DAILY_LIMIT} queries left today
+                <Sparkles className="w-4 h-4" /> Free • {isAuthenticated ? `${remaining} of ${FREE_DAILY_LIMIT} questions left today` : `${FREE_DAILY_LIMIT} questions a day, no sign-in needed`}
               </span>
             )}
           </div>
@@ -133,9 +143,9 @@ export default function Pricing() {
             <CardHeader>
               <div className="flex items-center gap-2 mb-1">
                 <Shield className="w-5 h-5 text-brand" />
-                <CardTitle className="text-xl">Sovereign</CardTitle>
+                <CardTitle className="text-xl">Free</CardTitle>
               </div>
-              <CardDescription>The free, trust-first base tier.</CardDescription>
+              <CardDescription>For everyday questions.</CardDescription>
               <div className="mt-3">
                 <span className="text-3xl font-bold text-foreground">$0</span>
                 <span className="text-muted-foreground ml-1">forever</span>
@@ -166,7 +176,7 @@ export default function Pricing() {
                   PRO
                 </span>
               </div>
-              <CardDescription>For power users, devs & social media managers.</CardDescription>
+              <CardDescription>For people who ask a lot.</CardDescription>
               <ul className="space-y-2.5 mt-3">
                 {PRO_FEATURES.map((f) => (
                   <li key={f} className="flex items-start gap-2 text-sm text-foreground">
@@ -179,18 +189,15 @@ export default function Pricing() {
           </Card>
         </div>
 
-        {/* Purchase options — hidden inside the Android TWA (Play policy: no non-Play-Billing digital purchase in-app) */}
-        {androidTWA ? (
-          <AndroidUpgradeNotice />
-        ) : (
+        {/* Purchase options */}
         <div className="mb-6">
           <h2 className="text-center text-lg font-semibold text-foreground mb-1">
             Choose your Omega Access plan
           </h2>
           <p className="text-center text-sm text-muted-foreground mb-6">
-            Cancel anytime. Secure checkout via Omega Access checkout.
+            Cancel anytime. Secure checkout via Base44 Payments.
           </p>
-          <div className="grid md:grid-cols-3 gap-4">
+          <div className="grid md:grid-cols-2 gap-4">
             {PRO_PLANS.map((p) => (
               <Card
                 key={p.id}
@@ -228,7 +235,7 @@ export default function Pricing() {
                     ) : isPro ? (
                       'Active'
                     ) : (
-                      `Upgrade — ${p.label}`
+                      `Choose ${p.label}`
                     )}
                   </Button>
                   <CheckoutComplianceNote plan={p.id} />
@@ -237,7 +244,6 @@ export default function Pricing() {
             ))}
           </div>
         </div>
-        )}
 
         {/* Trust line */}
         <div className="flex items-center justify-center gap-2 text-sm text-muted-foreground">
