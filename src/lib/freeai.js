@@ -8,6 +8,17 @@
 
 let enginePromise = null;
 
+// Hard cap: a typed question must answer or fail honestly, never hang.
+// WebLLM first use downloads hundreds of MB; if it cannot finish inside
+// the cap we return null and the caller shows the receipt + notice.
+const FREE_BUDGET_MS = 20000;
+function withTimeout(promise, ms) {
+  return Promise.race([
+    promise,
+    new Promise((resolve) => setTimeout(() => resolve(null), ms)),
+  ]);
+}
+
 async function chromeBuiltIn(prompt) {
   const LM = (typeof window !== 'undefined' && (window.LanguageModel || window.ai?.languageModel)) || null;
   if (!LM) return null;
@@ -49,5 +60,10 @@ async function webLlm(prompt, onProgress) {
 }
 
 export async function askFreeOnDevice(prompt, onProgress) {
-  return (await chromeBuiltIn(prompt)) || (await webLlm(prompt, onProgress));
+  const started = Date.now();
+  const chrome = await withTimeout(chromeBuiltIn(prompt), 8000);
+  if (chrome) return chrome;
+  const left = FREE_BUDGET_MS - (Date.now() - started);
+  if (left <= 1000) return null;
+  return withTimeout(webLlm(prompt, onProgress), left);
 }

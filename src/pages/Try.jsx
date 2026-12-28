@@ -38,7 +38,7 @@ const TEXT = {
     smart: 'Smart model',
     routeWhy: (n, limit) => `The stripped text is ${n.toLocaleString()} characters. Under ${limit} goes to the fast model, anything longer to the smart model.`,
     answer: 'Answer',
-    notOn: 'No answer service is switched on and this browser has no free on-device AI, so no answer came back. The strip, the route and the receipt above are real.',
+    notOn: 'No answer came back within the time limit: no answer service is switched on and free on-device AI could not answer in time on this browser. The strip, the route and the receipt above are real.',
     failed: 'No answer came back. Check your connection and try again.',
     modeled: 'Modeled cost',
     modeledNote: (rate, label, asOf) => `Modeled at $${rate} per million input tokens${label ? ` (${label}` : ''}${asOf ? `, rate as of ${asOf})` : label ? ')' : ''}. This is arithmetic, not a bill.`,
@@ -82,7 +82,7 @@ const TEXT = {
     smart: 'Modelo experto',
     routeWhy: (n, limit) => `El texto limpio tiene ${n.toLocaleString()} caracteres. Menos de ${limit} va al modelo rápido; lo demás, al modelo experto.`,
     answer: 'Respuesta',
-    notOn: 'No hay servicio de respuestas encendido y este navegador no tiene IA gratis en el dispositivo, así que no llegó respuesta. La limpieza, la ruta y el recibo de arriba son reales.',
+    notOn: 'No llegó respuesta dentro del límite de tiempo: no hay servicio de respuestas encendido y la IA gratis en el dispositivo no pudo responder a tiempo en este navegador. La limpieza, la ruta y el recibo de arriba son reales.',
     failed: 'No llegó respuesta. Revisa tu conexión e inténtalo otra vez.',
     modeled: 'Costo modelado',
     modeledNote: (rate, label, asOf) => `Modelado a $${rate} por millón de tokens de entrada${label ? ` (${label}` : ''}${asOf ? `, tarifa al ${asOf})` : label ? ')' : ''}. Es aritmética, no una factura.`,
@@ -104,7 +104,7 @@ const TEXT = {
 
 async function stripWithService(path, body) {
   const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), 20000);
+  const timer = setTimeout(() => controller.abort(), 8000);
   try {
     const r = await fetch(`${STRIP_API}${path}`, {
       method: 'POST',
@@ -157,7 +157,7 @@ export default function Try() {
     // Ask first whether answers are switched on, so nothing is sent when they are not.
     let answersOn = true;
     try {
-      const s = await fetch('/api/invoke-llm');
+      const s = await fetch('/api/invoke-llm', { signal: AbortSignal.timeout(5000) });
       if (s.ok) answersOn = (await s.json()).configured !== false;
     } catch { /* status unknown: try the question anyway */ }
     if (!answersOn) {
@@ -171,6 +171,7 @@ export default function Try() {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ prompt: buildPrompt({ question: ask, material: cleaned.markdown, lang }) }),
+        signal: AbortSignal.timeout(10000),
       });
       const data = await r.json().catch(() => ({}));
       if (r.ok && data.output) { answer = String(data.output).trim(); answeredBy = [data.provider, data.model].filter(Boolean).join(' '); }
