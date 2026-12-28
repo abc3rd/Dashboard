@@ -34,7 +34,7 @@ const TEXT = {
     noVoice: 'This browser cannot listen. Type your question below.',
     noHear: 'I did not catch that. Tap and try again.',
     micBlocked: 'The microphone is blocked. Allow it for this page, or type your question.',
-    notOn: 'No answer service is switched on, and this browser has no free on-device AI. Your question was stripped and routed, but no answer came back.',
+    notOn: 'No answer came back within the time limit. No answer service is switched on and free on-device AI could not answer in time on this browser. Your question was stripped and routed; receipt below.',
     failed: 'No answer came back. Check your connection and try again.',
     past: 'Earlier receipts on this phone',
     clear: 'Clear',
@@ -65,7 +65,7 @@ const TEXT = {
     noVoice: 'Este navegador no puede escuchar. Escribe tu pregunta abajo.',
     noHear: 'No te escuché. Toca e inténtalo otra vez.',
     micBlocked: 'El micrófono está bloqueado. Permítelo para esta página o escribe tu pregunta.',
-    notOn: 'No hay servicio de respuestas encendido y este navegador no tiene IA gratis en el dispositivo. Tu pregunta se limpió y se enrutó, pero no llegó respuesta.',
+    notOn: 'No llegó respuesta dentro del límite de tiempo. No hay servicio de respuestas encendido y la IA gratis en el dispositivo no pudo responder a tiempo en este navegador. Tu pregunta se limpió y se enrutó; recibo abajo.',
     failed: 'No llegó respuesta. Revisa tu conexión e inténtalo otra vez.',
     past: 'Recibos anteriores en este teléfono',
     clear: 'Borrar',
@@ -126,6 +126,7 @@ export default function Glasses() {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ prompt: buildPrompt({ question: stripped.question, material: stripped.material, lang }) }),
+        signal: AbortSignal.timeout(10000),
       });
       const data = await r.json().catch(() => ({}));
       if (r.ok && data.output) { out = String(data.output).trim(); model = data.model || ''; provider = data.provider || ''; }
