@@ -5,6 +5,7 @@ import { stripPasted, looksLikeMarkup } from '@/lib/glasses/strip';
 import { chooseRoute, buildPrompt } from '@/lib/glasses/route';
 import { STRIP_API, countsFromStripApi, countsFromText, buildTryReceipt, formatUsd, receiptText } from '@/lib/tryit/receipt';
 import { SAMPLE_HTML, SAMPLE_URL, SAMPLE_QUESTION } from '@/lib/tryit/sample';
+import { askFreeOnDevice } from '@/lib/freeai';
 
 // First-open flow: one tap strips a sample page, routes the question and shows
 // a receipt that can be shared. Then the same thing with the visitor's own
@@ -37,7 +38,7 @@ const TEXT = {
     smart: 'Smart model',
     routeWhy: (n, limit) => `The stripped text is ${n.toLocaleString()} characters. Under ${limit} goes to the fast model, anything longer to the smart model.`,
     answer: 'Answer',
-    notOn: 'The answer service is not switched on yet, so no answer came back. The strip, the route and the receipt above are real.',
+    notOn: 'No answer service is switched on and this browser has no free on-device AI, so no answer came back. The strip, the route and the receipt above are real.',
     failed: 'No answer came back. Check your connection and try again.',
     modeled: 'Modeled cost',
     modeledNote: (rate, label, asOf) => `Modeled at $${rate} per million input tokens${label ? ` (${label}` : ''}${asOf ? `, rate as of ${asOf})` : label ? ')' : ''}. This is arithmetic, not a bill.`,
@@ -81,7 +82,7 @@ const TEXT = {
     smart: 'Modelo experto',
     routeWhy: (n, limit) => `El texto limpio tiene ${n.toLocaleString()} caracteres. Menos de ${limit} va al modelo rápido; lo demás, al modelo experto.`,
     answer: 'Respuesta',
-    notOn: 'El servicio de respuestas todavía no está encendido, así que no llegó respuesta. La limpieza, la ruta y el recibo de arriba son reales.',
+    notOn: 'No hay servicio de respuestas encendido y este navegador no tiene IA gratis en el dispositivo, así que no llegó respuesta. La limpieza, la ruta y el recibo de arriba son reales.',
     failed: 'No llegó respuesta. Revisa tu conexión e inténtalo otra vez.',
     modeled: 'Costo modelado',
     modeledNote: (rate, label, asOf) => `Modelado a $${rate} por millón de tokens de entrada${label ? ` (${label}` : ''}${asOf ? `, tarifa al ${asOf})` : label ? ')' : ''}. Es aritmética, no una factura.`,
@@ -159,7 +160,12 @@ export default function Try() {
       const s = await fetch('/api/invoke-llm');
       if (s.ok) answersOn = (await s.json()).configured !== false;
     } catch { /* status unknown: try the question anyway */ }
-    if (!answersOn) answerNotice = 'notOn';
+    if (!answersOn) {
+      // No server key: free on-device AI, nothing leaves the device.
+      const free = await askFreeOnDevice(buildPrompt({ question: ask, material: cleaned.markdown, lang }));
+      if (free) { answer = free.output; answeredBy = `${free.provider} ${free.model}`; }
+      else answerNotice = 'notOn';
+    }
     else try {
       const r = await fetch('/api/invoke-llm', {
         method: 'POST',
