@@ -126,6 +126,18 @@ export default function Home() {
           </div>
         )}
 
+        {/* First visit: one tap shows strip, route and receipt on a sample page */}
+        <Link
+          to="/Try"
+          className="mb-6 flex items-center justify-between gap-3 rounded-2xl border border-fuchsia-300 bg-fuchsia-50 px-5 py-4 text-fuchsia-900 hover:bg-fuchsia-100"
+        >
+          <span>
+            <span className="block font-semibold">New here? Try it in 30 seconds</span>
+            <span className="block text-sm">One tap: strip a sample page, route it, get a receipt you can share.</span>
+          </span>
+          <span aria-hidden="true" className="text-2xl">→</span>
+        </Link>
+
         {/* Main Input Card */}
         <Card className="border-0 shadow-xl bg-card/80 backdrop-blur-sm mb-8">
           <CardHeader className="pb-4">
