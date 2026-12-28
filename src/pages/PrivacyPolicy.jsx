@@ -22,7 +22,7 @@ export default function PrivacyPolicy() {
               'Subscription and payment data: Your email, selected plan, and subscription status, plus identifiers returned by our payment provider (Base44 Payments, powered by Wix). We do not collect, store, or process full card numbers — these are handled directly by the payment provider.',
               'Network address: When you ask without signing in, we store the IP address you asked from with the question, so we can count the free questions for the day and prevent abuse. A randomly generated identifier is also stored on your device.',
               'Answers kept on your device: When you ask without signing in, your last five questions and answers are also kept on your own device so you can read them again. Press Clear next to them to remove them from the device.',
-              'Technical and usage data: Basic device and browser information, authentication tokens, service interaction logs, and limited analytics events (such as feature usage and conversion) used for security, reliability, abuse prevention, and product improvement.',
+              'Technical and usage data: Basic device and browser information, authentication tokens, service interaction logs, the country your connection comes from, and limited analytics events (such as feature usage and conversion) used for security, reliability, abuse prevention, and product improvement.',
             ],
           ],
         },
@@ -38,7 +38,7 @@ export default function PrivacyPolicy() {
               'Monitor performance, detect and prevent abuse, and secure the Service.',
               'Improve quality, fix issues, and develop new features.',
               'Communicate with you about your account, security, and required legal disclosures.',
-              'Collect limited analytics events to understand feature usage and measure conversions, subject to your cookie consent choice.',
+              'Collect limited analytics events to understand feature usage and measure conversions.',
               'Comply with legal obligations.',
             ],
           ],
@@ -137,7 +137,7 @@ export default function PrivacyPolicy() {
           id: 'cookies-storage',
           heading: 'Cookies and Consent',
           paragraphs: [
-            'We use minimal local storage and authentication tokens to keep you signed in and operate the Service. Optional analytics storage stays off unless you accept it in Cookie Settings, at the bottom of every screen; your choice is reported through Google Consent Mode v2 and stored on your device. You can change it there at any time. We do not use advertising cookies or track you across third-party sites.',
+            'We use minimal local storage and authentication tokens to keep you signed in and operate the Service. Our app host, Base44, always counts visits, pages opened, device type, and country. Optional Google Analytics storage stays off unless you accept it in Cookie Settings, at the bottom of every screen; your choice is reported through Google Consent Mode v2 and stored on your device. You can change it there at any time. We do not use advertising cookies or track you across third-party sites.',
           ],
         },
         {
