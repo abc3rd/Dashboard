@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Mic, Square, Volume2, Keyboard, Receipt } from 'lucide-react';
 import { strip } from '@/lib/glasses/strip';
 import { chooseRoute, buildPrompt, buildReceipt } from '@/lib/glasses/route';
+import { askFreeOnDevice } from '@/lib/freeai';
 
 // Phase 1, phone only: talk, the words are stripped, the stripped text is
 // routed, the answer is spoken, and a receipt shows what happened.
@@ -33,7 +34,7 @@ const TEXT = {
     noVoice: 'This browser cannot listen. Type your question below.',
     noHear: 'I did not catch that. Tap and try again.',
     micBlocked: 'The microphone is blocked. Allow it for this page, or type your question.',
-    notOn: 'The answer service is not switched on yet. Your question was stripped and routed, but no answer came back.',
+    notOn: 'No answer service is switched on, and this browser has no free on-device AI. Your question was stripped and routed, but no answer came back.',
     failed: 'No answer came back. Check your connection and try again.',
     past: 'Earlier receipts on this phone',
     clear: 'Clear',
@@ -64,7 +65,7 @@ const TEXT = {
     noVoice: 'Este navegador no puede escuchar. Escribe tu pregunta abajo.',
     noHear: 'No te escuché. Toca e inténtalo otra vez.',
     micBlocked: 'El micrófono está bloqueado. Permítelo para esta página o escribe tu pregunta.',
-    notOn: 'El servicio de respuestas todavía no está encendido. Tu pregunta se limpió y se enrutó, pero no llegó respuesta.',
+    notOn: 'No hay servicio de respuestas encendido y este navegador no tiene IA gratis en el dispositivo. Tu pregunta se limpió y se enrutó, pero no llegó respuesta.',
     failed: 'No llegó respuesta. Revisa tu conexión e inténtalo otra vez.',
     past: 'Recibos anteriores en este teléfono',
     clear: 'Borrar',
@@ -128,7 +129,13 @@ export default function Glasses() {
       });
       const data = await r.json().catch(() => ({}));
       if (r.ok && data.output) { out = String(data.output).trim(); model = data.model || ''; provider = data.provider || ''; }
-      else error = r.status === 503 ? t.notOn : t.failed;
+      else if (r.status === 503) {
+        // No server key: free on-device AI, nothing leaves the phone.
+        const free = await askFreeOnDevice(buildPrompt({ question: stripped.question, material: stripped.material, lang }));
+        if (free) { out = free.output; model = free.model; provider = free.provider; }
+        else error = t.notOn;
+      }
+      else error = t.failed;
     } catch {
       error = t.failed;
     }
