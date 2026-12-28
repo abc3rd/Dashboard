@@ -17,11 +17,12 @@ export default function PrivacyPolicy() {
           paragraphs: [
             'We only collect the information needed to provide and secure the Service. We do not request or collect your precise location, contacts, photos, camera, microphone or audio recordings, health, or financial account credentials.',
             [
-              'Account information: Your email address and name, provided when you create an account through our authentication provider (Supabase Auth on Omega UI infrastructure).',
-              'Query data: The prompts you submit, the AI responses returned, the model selected, confidence scores, and response timing. This is linked to your account and, by default, visible only to you. Administrators may access records as needed to operate, secure, and maintain the Service.',
-              'Subscription and payment data: Your email, selected plan, and subscription status, plus identifiers returned by our payment provider (Omega Access checkout, powered by Wix). We do not collect, store, or process full card numbers — these are handled directly by the payment provider.',
-              'Anonymous session identifier: A randomly generated identifier stored locally when you use the free tier without signing in. It is used only for rate limiting and is not linked to your account or identity.',
-              'Technical and usage data: Basic device and browser information, authentication tokens, service interaction logs, and limited analytics events (such as feature usage and conversion) used for security, reliability, abuse prevention, and product improvement.',
+              'Account information: Your email address and name, provided when you create an account through our authentication provider (Base44).',
+              'Query data: The prompts you submit, the AI responses returned, the type of answer given, and response timing. When you are signed in, this is linked to your account and, by default, visible only to you. When you are not signed in, it is stored with the network (IP) address you asked from. Administrators may access records as needed to operate, secure, and maintain the Service.',
+              'Subscription and payment data: Your email, selected plan, and subscription status, plus identifiers returned by our payment provider (Base44 Payments, powered by Wix). We do not collect, store, or process full card numbers — these are handled directly by the payment provider.',
+              'Network address: When you ask without signing in, we store the IP address you asked from with the question, so we can count the free questions for the day and prevent abuse. A randomly generated identifier is also stored on your device.',
+              'Answers kept on your device: When you ask without signing in, your last five questions and answers are also kept on your own device so you can read them again. Press Clear next to them to remove them from the device.',
+              'Technical and usage data: Basic device and browser information, authentication tokens, service interaction logs, the country your connection comes from, and limited analytics events (such as feature usage and conversion) used for security, reliability, abuse prevention, and product improvement.',
             ],
           ],
         },
@@ -37,7 +38,7 @@ export default function PrivacyPolicy() {
               'Monitor performance, detect and prevent abuse, and secure the Service.',
               'Improve quality, fix issues, and develop new features.',
               'Communicate with you about your account, security, and required legal disclosures.',
-              'Collect limited analytics events to understand feature usage and measure conversions, subject to your cookie consent choice.',
+              'Collect limited analytics events to understand feature usage and measure conversions.',
               'Comply with legal obligations.',
             ],
           ],
@@ -53,7 +54,7 @@ export default function PrivacyPolicy() {
               'Router packets: Router configuration and packet data are restricted to administrators only.',
               'Administrators: Administrators can access all records as needed to operate, secure, and maintain the Service. They cannot see your password or payment card details, which are handled exclusively by our authentication and payment providers.',
             ],
-            'Free-tier users who submit queries without signing in are identified only by an anonymous session identifier for rate limiting. This identifier is not linked to any account or personal data.',
+            'If you ask without signing in, your questions are stored with your IP address and not with an account. Only administrators can see them.',
           ],
         },
         {
@@ -75,8 +76,8 @@ export default function PrivacyPolicy() {
           paragraphs: [
             'We do not sell your personal information. We share data only with the processors that operate the Service:',
             [
-              'Supabase (authentication and database) and Vercel (hosting), operated on Omega UI infrastructure.',
-              'the Omega Access checkout: our payment processor for subscriptions.',
+              'Base44: our application platform and hosting provider, which manages authentication, the database, and backend functions.',
+              'Base44 Payments (powered by Wix): our payment processor for subscriptions.',
               'AI model providers: your prompts are sent to the selected model to generate responses. Outputs depend on each provider\u2019s terms.',
               'Service infrastructure providers that support hosting, analytics, and security.',
             ],
@@ -92,7 +93,7 @@ export default function PrivacyPolicy() {
               'Query logs are retained while your account is active and are removed when you delete your account.',
               'Subscription records are kept while your subscription is active and for the period required for accounting and legal compliance.',
               'You can delete your account and associated query data at any time using the Delete Account option in the app. Deleting your account permanently removes your query logs and personal data from our systems.',
-              'Anonymous session identifiers used for free-tier rate limiting are kept only for the period needed to enforce rate limits and are then discarded.',
+              'Questions asked without signing in, and the IP address stored with them, are kept until we delete them. Contact us if you want yours removed.',
             ],
           ],
         },
@@ -136,7 +137,7 @@ export default function PrivacyPolicy() {
           id: 'cookies-storage',
           heading: 'Cookies and Consent',
           paragraphs: [
-            'We use minimal local storage and authentication tokens to keep you signed in and operate the Service. A cookie consent banner lets you accept or decline optional analytics storage; your choice is reported through Google Consent Mode v2 and stored locally so the banner does not reappear. You can change your choice at any time using the "Cookie Settings" link in the footer. We do not use advertising cookies or track you across third-party sites.',
+            'We use minimal local storage and authentication tokens to keep you signed in and operate the Service. Our app host, Base44, always counts visits, pages opened, device type, and country. Optional Google Analytics storage stays off unless you accept it in Cookie Settings, at the bottom of every screen; your choice is reported through Google Consent Mode v2 and stored on your device. You can change it there at any time. We do not use advertising cookies or track you across third-party sites.',
           ],
         },
         {

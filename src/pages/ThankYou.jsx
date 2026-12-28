@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { db } from '@/api/sovereignClient';
+import { base44 } from '@/api/base44Client';
 import { Card, CardContent } from '@/components/ui/card';
 import { Loader2, CheckCircle2, ShieldCheck, Crown } from 'lucide-react';
 import CheckoutComplianceNote from '@/components/ucp/CheckoutComplianceNote';
@@ -16,11 +16,11 @@ export default function ThankYou() {
       if (cancelled) return;
       attempts++;
       try {
-        const subs = await db.entities.Subscription.list('-created_date', 5);
+        const subs = await base44.entities.Subscription.list('-created_date', 5);
         const active = subs.find((s) => s.status === 'active');
         if (active) {
           setStatus('active');
-          db.analytics.track({ eventName: 'omega_access_subscribed' });
+          base44.analytics.track({ eventName: 'omega_access_subscribed' });
           return;
         }
       } catch (e) {
@@ -53,14 +53,14 @@ export default function ThankYou() {
                   Omega Access is active!
                 </h1>
                 <p className="text-muted-foreground mb-6">
-                  Your subscription was confirmed. You now have unlimited routing
-                  and full access to premium models.
+                  Your subscription was confirmed. You can now ask
+                  as many questions as you like.
                 </p>
                 <Link
                   to="/"
                   className="inline-flex items-center justify-center px-5 py-2.5 rounded-lg bg-brand text-white font-medium hover:bg-brand-dark transition-colors"
                 >
-                  Start routing →
+                  Ask a question
                 </Link>
               </>
             ) : (
@@ -87,7 +87,7 @@ export default function ThankYou() {
 
             <div className="flex items-center justify-center gap-2 mt-6 text-xs text-muted-foreground">
               <ShieldCheck className="w-3.5 h-3.5 text-brand" />
-              <span>Secured by Omega Access checkout</span>
+              <span>Secured by Base44 Payments</span>
             </div>
           </CardContent>
         </Card>

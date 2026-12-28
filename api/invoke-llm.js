@@ -3,11 +3,6 @@
 // ANTHROPIC_API_KEY. Never commit keys. Optional model overrides:
 // GEMINI_MODEL, ANTHROPIC_MODEL.
 export default async function handler(req, res) {
-  // GET answers one thing only: is an answer service switched on? No key, no model call.
-  if (req.method === 'GET') {
-    const provider = (process.env.GEMINI_API_KEY || process.env.GOOGLE_API_KEY) ? 'gemini' : process.env.ANTHROPIC_API_KEY ? 'anthropic' : null;
-    return res.status(200).json({ configured: !!provider, provider });
-  }
   if (req.method !== 'POST') return res.status(405).json({ error: 'POST only' });
   const { prompt, response_json_schema } = req.body || {};
   if (!prompt || typeof prompt !== 'string') return res.status(400).json({ error: 'prompt required' });
