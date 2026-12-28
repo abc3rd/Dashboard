@@ -2,6 +2,11 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
+    <script>/* Omega internal-traffic exclusion (like demo): ?internal=1 marks this browser internal (Brad/builders) and suppresses GA; ?internal=0 clears. Tap once per domain/device/browser. */
+(function(){try{var p=new URLSearchParams(location.search);if(p.get('internal')==='1'){localStorage.setItem('omega_internal','1');document.cookie='omega_internal=1;path=/;max-age=31536000;SameSite=Lax';}if(p.get('internal')==='0'){localStorage.removeItem('omega_internal');document.cookie='omega_internal=;path=/;max-age=0;SameSite=Lax';}window.__omegaInternal=localStorage.getItem('omega_internal')==='1'||/(^|; )omega_internal=1/.test(document.cookie);}catch(e){window.__omegaInternal=false;}if(window.__omegaInternal){window['ga-disable-G-17CN4FQZ9M']=true;}})();
+</script>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-17CN4FQZ9M"></script>
+    <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-17CN4FQZ9M');</script>
     <meta name="referrer" content="no-referrer" />
     <link rel="icon" type="image/svg+xml" href="/icon.svg" />
     <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
