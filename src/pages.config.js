@@ -12,6 +12,8 @@ export const PAGES = {
     "UcpApiDocs": lazy(() => import('./pages/UcpApiDocs')),
     "About": lazy(() => import('./pages/About')),
     "Contact": lazy(() => import('./pages/Contact')),
+    "Glasses": lazy(() => import('./pages/Glasses')),
+    "Try": lazy(() => import('./pages/Try')),
 }
 
 export const pagesConfig = {

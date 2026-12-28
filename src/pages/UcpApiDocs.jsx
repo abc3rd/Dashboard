@@ -9,7 +9,6 @@ import { toast } from 'sonner';
 import JsonViewer from '@/components/ucp/JsonViewer';
 import UcpStatusBadge from '@/components/ucp/UcpStatusBadge';
 import { UcpRouterService } from '@/components/ucp/UcpService';
-import AdminOnly from '@/components/AdminOnly';
 
 function CodeBlock({ code, language = 'javascript' }) {
   const [copied, setCopied] = useState(false);
@@ -42,7 +41,7 @@ function CodeBlock({ code, language = 'javascript' }) {
   );
 }
 
-function ApiDocs() {
+export default function UcpApiDocs() {
   const { data: serviceInfo } = useQuery({
     queryKey: ['ucpRouterInfo'],
     queryFn: () => UcpRouterService.getInfo(),
@@ -137,10 +136,10 @@ await UcpRouterService.updateRouterPacket(newPacket);
 // Get service info
 const info = await UcpRouterService.getInfo();`;
 
-  const backendUsageCode = `import { base44 } from '@/api/base44Client';
+  const backendUsageCode = `import { db } from '@/api/sovereignClient';
 
 // Call the UCP Router from any backend function
-const response = await base44.functions.invoke('ucpRouter', {
+const response = await db.functions.invoke('ucpRouter', {
   action: 'ask',
   prompt: 'Your question here'
 });
@@ -329,8 +328,4 @@ interface AskResponse {
       </div>
     </div>
   );
-}
-
-export default function UcpApiDocs() {
-  return <AdminOnly><ApiDocs /></AdminOnly>;
 }

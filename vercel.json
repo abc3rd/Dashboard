@@ -46,13 +46,12 @@
       "destination": "/privacy.html"
     },
     {
-      "source": "/((?!api/|\\.well-known/|manifest\\.webmanifest|manifest\\.json|privacy\\.html|icons/|favicon\\.ico|favicon\\.svg|icon\\.svg).*)",
+      "source": "/delete-account",
+      "destination": "/delete-account.html"
+    },
+    {
+      "source": "/((?!api/|\\.well-known/|manifest\\.webmanifest|manifest\\.json|privacy\\.html|delete-account\\.html|icons/|favicon\\.ico|favicon\\.svg|icon\\.svg).*)",
       "destination": "/index.html"
     }
-  ],
-  "git": {
-    "deploymentEnabled": {
-      "main": false
-    }
-  }
+  ]
 }

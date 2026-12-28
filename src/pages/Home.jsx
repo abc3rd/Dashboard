@@ -1,78 +1,44 @@
-import { useEffect, useRef, useState, lazy, Suspense } from 'react';
+import React, { useState, lazy, Suspense } from 'react';
 import { Link } from 'react-router-dom';
-import { Crown, Loader2 } from 'lucide-react';
-import { Button } from '@/components/ui/button';
-import { Card, CardContent } from '@/components/ui/card';
-import { useMutation, useQueryClient } from '@tanstack/react-query';
+import { db } from '@/api/sovereignClient';
+import { Sparkles, Crown } from 'lucide-react';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import PromptInput from '@/components/ucp/PromptInput';
-import ExampleQuestions from '@/components/ucp/ExampleQuestions';
-import RecentAnswers from '@/components/ucp/RecentAnswers';
+// The answer card carries the markdown renderer, which isn't needed until an
+// answer exists — splitting it keeps it out of the first load.
+const loadAnswerCard = () => import('@/components/ucp/AnswerCard');
+const AnswerCard = lazy(loadAnswerCard);
+import UcpStatusBadge from '@/components/ucp/UcpStatusBadge';
+import MetricsCard from '@/components/ucp/MetricsCard';
+import QueryHistoryTable from '@/components/ucp/QueryHistoryTable';
 import PullToRefresh from '@/components/ucp/PullToRefresh';
 import PageLoadingSpinner from '@/components/PageLoadingSpinner';
 import { UcpRouterService } from '@/components/ucp/UcpService';
-import { useSubscription, useDailyQueryCount, freeLimitResetTime, FREE_DAILY_LIMIT } from '@/hooks/useSubscription';
-import { useQueryHistory } from '@/hooks/useQueryHistory';
-import { useSessionId } from '@/hooks/useSessionId';
-import { useAuth } from '@/lib/AuthContext';
+import { useSubscription, useDailyQueryCount, FREE_DAILY_LIMIT } from '@/hooks/useSubscription';
 import { isAndroidTWA } from '@/lib/platform';
-import { forgetRecentAnswers, readRecentAnswers, rememberAnswer } from '@/lib/recentAnswers';
-
-// The answer card carries the markdown renderer and the history belongs to an
-// account, so neither is part of a visitor's first load.
-const loadAnswerCard = () => import('@/components/ucp/AnswerCard');
-const AnswerCard = lazy(loadAnswerCard);
-const QueryHistoryTable = lazy(() => import('@/components/ucp/QueryHistoryTable'));
-
-// Kept outside the component so a question and its answer are still there when
-// someone opens another tab of the app and comes back.
-const kept = { prompt: '', result: null };
-
-// Shown instead of raw server text, so people never see an internal error.
-function friendlyError(error) {
-  if (error?.code === 'free_limit_reached') {
-    return `You've used today's ${FREE_DAILY_LIMIT} free questions. You can ask more after ${freeLimitResetTime()}.`;
-  }
-  return "That question didn't go through. Check your connection, then press Ask again.";
-}
+import { useSessionId } from '@/hooks/useSessionId';
+import { stripForRoute } from '@/lib/stripReceipt';
 
 export default function Home() {
-  const [prompt, setPromptState] = useState(kept.prompt);
-  const [result, setResultState] = useState(kept.result);
-  const [recent, setRecent] = useState(readRecentAnswers);
+  const [prompt, setPrompt] = useState('');
+  const [result, setResult] = useState(null);
+  const [receipt, setReceipt] = useState(null);
+  const [optimisticQuery, setOptimisticQuery] = useState(null);
   const queryClient = useQueryClient();
   const { tier } = useSubscription();
+  // Android (Google Play) build: no paid-plan links.
+  const androidTWA = isAndroidTWA();
   const todayCount = useDailyQueryCount();
   const sessionId = useSessionId();
-  const { isAuthenticated, navigateToLogin } = useAuth();
-  const [androidApp] = useState(() => isAndroidTWA());
-  const inputRef = useRef(null);
-  const answerRef = useRef(null);
-  // An answer that was already open when the page loads doesn't need scrolling to.
-  const firstShown = useRef(kept.result);
   const isPro = tier === 'pro';
-  // Someone with saved questions doesn't need examples above them.
-  const { data: history, isLoading: loadingHistory } = useQueryHistory({ enabled: isAuthenticated });
-  const isNew = !loadingHistory && !history?.length;
   const remaining = Math.max(0, FREE_DAILY_LIMIT - todayCount);
 
-  // Fetch the answer card ahead of time, so an answer never waits on it.
-  useEffect(() => {
-    loadAnswerCard().catch(() => {});
-  }, []);
-
-  const setPrompt = (value) => {
-    kept.prompt = value;
-    setPromptState(value);
-  };
-  const setResult = (value) => {
-    kept.result = value;
-    setResultState(value);
-  };
-
+  // Ask mutation - uses backend service
   const askMutation = useMutation({
-    mutationFn: async (question) => {
+    mutationFn: async (promptText) => {
       // UcpRouterService.ask normalizes backend errors (message + code) on failure.
-      const response = await UcpRouterService.ask(question, sessionId);
+      const response = await UcpRouterService.ask(promptText, sessionId);
       if (!response.success) {
         const err = new Error(response.message || response.error || 'Failed to get response');
         err.code = response.error;
@@ -83,135 +49,160 @@ export default function Home() {
     onSuccess: (data) => {
       setResult(data);
       setPrompt('');
-      // An account keeps its own history, so only a visitor's answers stay here.
-      if (!isAuthenticated) setRecent(rememberAnswer(data));
       queryClient.invalidateQueries({ queryKey: ['recentQueries'] });
-      queryClient.invalidateQueries({ queryKey: ['performanceLogs'] });
-      queryClient.invalidateQueries({ queryKey: ['dailyQueryCount'] });
+      queryClient.invalidateQueries({ queryKey: ['allQueryLogs'] });
     },
+    onSettled: () => {
+      setOptimisticQuery(null);
+    }
   });
 
-  const ask = (text) => {
-    const question = text.trim();
-    if (!question || askMutation.isPending) return;
-    setPrompt(text);
-    setResult(null);
-    askMutation.mutate(question);
-  };
-
-  // Bring the waiting line, then the answer or the error, into view on a phone.
-  const { isPending, isError } = askMutation;
-  useEffect(() => {
-    if (isPending || isError) answerRef.current?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-  }, [isPending, isError]);
-  const shown = isPending ? null : result;
-  useEffect(() => {
-    if (shown && shown !== firstShown.current) {
-      answerRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  const handleSubmit = () => {
+    if (prompt.trim()) {
+      // Warm the answer card chunk while the model is still working.
+      loadAnswerCard();
+      const stripped = stripForRoute(prompt);
+      setReceipt(stripped.receipt);
+      setOptimisticQuery({ id: 'optimistic', prompt: stripped.clean, created_date: new Date().toISOString() });
+      askMutation.mutate(stripped.clean);
     }
-    firstShown.current = null;
-  }, [shown]);
-
-  const askAnother = () => {
-    setResult(null);
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-    inputRef.current?.focus({ preventScroll: true });
   };
 
   return (
-    <div className="bg-gradient-to-b from-background to-muted/30">
-      <div className="max-w-2xl mx-auto px-4 py-6 md:py-12">
-        <h1 className="text-2xl md:text-4xl font-bold text-foreground mb-4 md:mb-6 md:text-center">
-          What do you want to know?
-        </h1>
-
-        <PromptInput
-          ref={inputRef}
-          value={prompt}
-          onChange={setPrompt}
-          onSubmit={() => ask(prompt)}
-          isLoading={isPending}
-        />
-
-        <div ref={answerRef} aria-live="polite" className="scroll-mt-20">
-          {isPending && (
-            <p className="flex items-center justify-center gap-2 py-8 text-sm text-muted-foreground">
-              <Loader2 className="w-4 h-4 animate-spin text-brand" aria-hidden="true" />
-              Working on your answer. This takes a few seconds.
-            </p>
-          )}
-
-          {isError && (
-            <Card className="mt-5 border-red-200 bg-red-50">
-              <CardContent className="p-4">
-                <p className="text-red-800">{friendlyError(askMutation.error)}</p>
-                {askMutation.error?.code === 'free_limit_reached' && !androidApp && (
-                  <Link
-                    to="/Pricing"
-                    className="inline-flex items-center gap-1.5 mt-3 px-4 min-h-[44px] rounded-lg bg-brand text-white text-sm font-medium hover:bg-brand-dark transition-colors"
-                  >
-                    <Crown className="w-4 h-4" /> See Omega Access
-                  </Link>
-                )}
-              </CardContent>
-            </Card>
-          )}
-
-          {result && !isPending && (
-            <div className="mt-6 space-y-3">
-              <Suspense fallback={<PageLoadingSpinner />}>
-                <AnswerCard result={result} />
-              </Suspense>
-              <Button variant="outline" onClick={askAnother} className="w-full min-h-[48px]">
-                Ask another question
-              </Button>
-              {!isAuthenticated && (
-                <p className="text-center text-sm text-muted-foreground">
-                  <button onClick={navigateToLogin} className="py-3 font-medium text-brand hover:underline">
-                    Sign in
-                  </button>{' '}
-                  and your next answers are saved to your account, so you can open them on any device.
-                </p>
-              )}
-            </div>
-          )}
+    <div className="min-h-screen bg-gradient-to-b from-background to-muted/30">
+      <div className="max-w-5xl mx-auto px-4 py-12">
+        {/* Header */}
+        <div className="text-center mb-12">
+          <div className="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-gradient-to-br from-brand to-brand-dark mb-6">
+            <Sparkles className="w-8 h-8 text-white" />
+          </div>
+          <h1 className="text-4xl font-bold text-foreground mb-3">
+            AI Router
+          </h1>
+          <p className="text-sm text-muted-foreground mb-3">
+            by Omega UI —{' '}
+            <a href="https://omegaui.com" target="_blank" rel="noopener noreferrer" className="text-brand underline">omegaui.com</a>
+          </p>
+          <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
+            Ask any question and watch the Universal Command Protocol (UCP) 
+            route it to the optimal AI model using deterministic rules. 
+            <span className="font-medium text-foreground"> Interpret once. Execute infinitely.</span>
+          </p>
+          <div className="mt-4 flex items-center justify-center gap-3">
+            <UcpStatusBadge showDetails />
+          </div>
         </div>
 
-        {!result && !isPending && (
-          recent.length > 0 ? (
-            <RecentAnswers
-              answers={recent}
-              onOpen={(answer) => {
-                askMutation.reset();
-                setResult(answer);
-              }}
-              onClear={() => {
-                forgetRecentAnswers();
-                setRecent([]);
-              }}
-            />
-          ) : (
-            isNew && <ExampleQuestions onPick={ask} />
-          )
-        )}
-
-        <p className="mt-6 text-center text-sm text-muted-foreground">
-          {isPro
-            ? 'Omega Access: no daily limit.'
-            : isAuthenticated
-              ? `${remaining} of ${FREE_DAILY_LIMIT} free questions left today.`
-              : `Free: ${FREE_DAILY_LIMIT} questions a day, no sign-in needed.`}
-        </p>
-
-        {isAuthenticated && (
-          <div className="mt-8">
-            <PullToRefresh onRefresh={() => queryClient.invalidateQueries({ queryKey: ['recentQueries'] })}>
-              <Suspense fallback={<PageLoadingSpinner />}>
-                <QueryHistoryTable limit={10} />
-              </Suspense>
-            </PullToRefresh>
+        {/* Freemium quota indicator */}
+        {!isPro && (
+          <div className="flex items-center justify-between gap-3 mb-4 px-4 py-2.5 rounded-xl bg-muted/60 border border-border">
+            <div className="flex items-center gap-2 text-sm">
+              <Sparkles className="w-4 h-4 text-brand" />
+              <span className="text-muted-foreground">
+                Free tier • <span className="font-medium text-foreground">{remaining}</span>/{FREE_DAILY_LIMIT} queries left today
+              </span>
+            </div>
+            {!androidTWA && (
+            <Link
+              to="/Pricing"
+              className="inline-flex items-center gap-1.5 text-sm font-medium text-brand hover:underline"
+            >
+              <Crown className="w-4 h-4" /> Upgrade
+            </Link>
+            )}
           </div>
         )}
+        {isPro && (
+          <div className="flex items-center justify-between gap-3 mb-4 px-4 py-2.5 rounded-xl bg-brand/10 border border-brand/30">
+            <div className="flex items-center gap-2 text-sm">
+              <Crown className="w-4 h-4 text-brand" />
+              <span className="font-medium text-brand">Omega Access — unlimited routing</span>
+            </div>
+            {!androidTWA && (
+            <Link to="/Pricing" className="text-sm text-brand/80 hover:underline">
+              Manage
+            </Link>
+            )}
+          </div>
+        )}
+
+        {/* First visit: one tap shows strip, route and receipt on a sample page */}
+        <Link
+          to="/Try"
+          className="mb-6 flex items-center justify-between gap-3 rounded-2xl border border-fuchsia-300 bg-fuchsia-50 px-5 py-4 text-fuchsia-900 hover:bg-fuchsia-100"
+        >
+          <span>
+            <span className="block font-semibold">New here? Try it in 30 seconds</span>
+            <span className="block text-sm">One tap: strip a sample page, route it, get a receipt you can share.</span>
+          </span>
+          <span aria-hidden="true" className="text-2xl">→</span>
+        </Link>
+
+        {/* Main Input Card */}
+        <Card className="border-0 shadow-xl bg-card/80 backdrop-blur-sm mb-8">
+          <CardHeader className="pb-4">
+            <CardTitle className="text-lg font-semibold text-card-foreground">
+              Ask a Question
+            </CardTitle>
+          </CardHeader>
+          <CardContent>
+            <PromptInput
+              value={prompt}
+              onChange={setPrompt}
+              onSubmit={handleSubmit}
+              isLoading={askMutation.isPending}
+              placeholder="What would you like to know? Try a short question for the fast model, or a longer one for the smart model..."
+            />
+          </CardContent>
+        </Card>
+
+        {receipt && (
+          <p className="text-sm text-muted-foreground mb-4" aria-live="polite">
+            Receipt (estimated): {receipt.incoming} incoming · {receipt.sent} sent · {receipt.saved} saved ({receipt.percent}%). Dollars modeled, proven $0.
+          </p>
+        )}
+        {/* Result */}
+        {result && (
+          <div className="mb-8 animate-in fade-in slide-in-from-bottom-4 duration-500">
+            <Suspense fallback={<PageLoadingSpinner />}>
+              <AnswerCard result={result} />
+            </Suspense>
+          </div>
+        )}
+
+        {/* Error display */}
+        {askMutation.isError && (
+          <Card className="border-red-200 bg-red-50 mb-8">
+            <CardContent className="p-4">
+              <p className="text-red-700 mb-2">
+                {askMutation.error?.message || 'Unknown error'}
+              </p>
+              {askMutation.error?.code === 'free_limit_reached' && !androidTWA && (
+                <Link
+                  to="/Pricing"
+                  className="inline-flex items-center gap-1.5 mt-2 px-4 py-2 rounded-lg bg-brand text-white text-sm font-medium hover:bg-brand-dark transition-colors"
+                >
+                  <Crown className="w-4 h-4" /> Upgrade to Omega Access
+                </Link>
+              )}
+            </CardContent>
+          </Card>
+        )}
+
+        {/* Metrics + History with Pull-to-Refresh */}
+        <PullToRefresh
+          onRefresh={async () => {
+            await queryClient.invalidateQueries({ queryKey: ['allQueryLogs'] });
+            await queryClient.invalidateQueries({ queryKey: ['recentQueries'] });
+          }}
+        >
+          <div className="mb-8">
+            <MetricsCard />
+          </div>
+
+          {/* Query History Table */}
+          <QueryHistoryTable limit={10} optimisticQuery={optimisticQuery} />
+        </PullToRefresh>
       </div>
     </div>
   );

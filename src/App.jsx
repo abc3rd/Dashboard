@@ -3,7 +3,7 @@ import { lazy, Suspense } from 'react';
 import { Toaster } from "@/components/ui/toaster"
 import { QueryClientProvider } from '@tanstack/react-query'
 import { queryClientInstance } from '@/lib/query-client'
-import VisualEditAgent from '@/lib/VisualEditAgent'
+import Login from './pages/Login';
 import NavigationTracker from '@/lib/NavigationTracker'
 import { pagesConfig } from './pages.config'
 import { BrowserRouter as Router, Route, Routes } from 'react-router-dom';
@@ -12,9 +12,7 @@ import { AuthProvider, useAuth } from '@/lib/AuthContext';
 import UserNotRegisteredError from '@/components/UserNotRegisteredError';
 import PageLoadingSpinner from '@/components/PageLoadingSpinner';
 import { ExternalLinkProvider } from '@/components/ucp/ExternalLinkProvider';
-import ErrorBoundary from '@/components/ErrorBoundary';
 import CookieConsentBanner from '@/components/CookieConsentBanner';
-import { appParams } from '@/lib/app-params';
 
 // Route-level code splitting — these pages load their own chunk on first visit.
 const Pricing = lazy(() => import('./pages/Pricing'));
@@ -42,9 +40,8 @@ const RoutedPage = ({ pageName, children }) => (
 const AuthenticatedApp = () => {
   const { isLoadingAuth, isLoadingPublicSettings, authError, isAuthenticated, navigateToLogin } = useAuth();
 
-  // Only someone who signed in before waits for the check. A visitor sees the
-  // question box right away.
-  if (appParams.token && (isLoadingPublicSettings || isLoadingAuth)) {
+  // Show loading spinner while checking app public settings or auth
+  if (isLoadingPublicSettings || isLoadingAuth) {
     return (
       <div className="fixed inset-0 flex items-center justify-center">
         <div className="w-8 h-8 border-4 border-slate-200 border-t-slate-800 rounded-full animate-spin"></div>
@@ -97,6 +94,7 @@ const AuthenticatedApp = () => {
       <Route path="/WhitePaper" element={
         <RoutedPage pageName="WhitePaper"><WhitePaper /></RoutedPage>
       } />
+      <Route path="/login" element={<Login />} />
       <Route path="*" element={<PageNotFound />} />
     </Routes>
   );
@@ -111,15 +109,12 @@ function App() {
         <Router>
           <ExternalLinkProvider>
             <NavigationTracker />
-            <ErrorBoundary>
-              <CookieConsentBanner />
-              <AuthenticatedApp />
-            </ErrorBoundary>
+            <CookieConsentBanner />
+            <AuthenticatedApp />
           </ExternalLinkProvider>
         </Router>
         <Toaster />
         {/* Builder-only visual editing helper: no DOM observers or scroll listeners in production/TWA builds */}
-        {import.meta.env.DEV && <VisualEditAgent />}
       </QueryClientProvider>
     </AuthProvider>
   )

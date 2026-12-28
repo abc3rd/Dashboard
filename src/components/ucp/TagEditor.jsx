@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useQueryClient } from '@tanstack/react-query';
-import { base44 } from '@/api/base44Client';
+import { db } from '@/api/sovereignClient';
 import { X, Plus, Loader2 } from 'lucide-react';
 import { toast } from 'sonner';
 
@@ -15,7 +15,7 @@ export default function TagEditor({ query }) {
   const commit = async (nextTags) => {
     setSaving(true);
     try {
-      await base44.entities.QueryLog.update(query.id, { tags: nextTags });
+      await db.entities.QueryLog.update(query.id, { tags: nextTags });
       queryClient.invalidateQueries({ queryKey: ['recentQueries'] });
       queryClient.invalidateQueries({ queryKey: ['performanceLogs'] });
     } catch (e) {
@@ -52,7 +52,7 @@ export default function TagEditor({ query }) {
               onClick={() => removeTag(t)}
               disabled={saving}
               aria-label={`Remove tag ${t}`}
-              className="exclude-min-tap hover:bg-brand/20 rounded-full p-0.5 min-h-[22px] min-w-[22px] flex items-center justify-center"
+              className="hover:bg-brand/20 rounded-full p-0.5 min-h-[22px] min-w-[22px] flex items-center justify-center"
             >
               <X className="w-3 h-3" />
             </button>
@@ -68,7 +68,7 @@ export default function TagEditor({ query }) {
           value={input}
           onChange={(e) => setInput(e.target.value)}
           onKeyDown={(e) => { if (e.key === 'Enter') { e.preventDefault(); addTag(); } }}
-          placeholder="Add a tag, like dinner or work"
+          placeholder="Add a tag (e.g. vocab, command)"
           disabled={saving}
           className="flex-1 min-h-[40px] rounded-md border border-input bg-background px-3 py-1.5 text-sm outline-none focus:ring-1 focus:ring-ring"
         />
