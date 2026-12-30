@@ -53,8 +53,7 @@ export default function ThankYou() {
                   Omega Access is active!
                 </h1>
                 <p className="text-muted-foreground mb-6">
-                  Your subscription was confirmed. You now have unlimited routing
-                  and full access to premium models.
+                  Your subscription was confirmed. You now have unlimited questions.
                 </p>
                 <Link
                   to="/"

@@ -39,7 +39,7 @@ const PLANS: Record<string, PlanDef> = {
     subscription: {
       subscriptionSettings: { frequency: "MONTH" },
       title: "Omega Access Monthly",
-      description: "Unlimited AI routing, premium models, batch & custom presets — billed monthly",
+      description: "Unlimited questions in AI Router — billed monthly",
     },
   },
   annual: {
