@@ -57,7 +57,7 @@ export default function PromptInput({ value, onChange, onSubmit, isLoading, plac
               "font-semibold",
               charCount < threshold ? "text-amber-700" : "text-brand"
             )}>
-              {charCount < threshold ? "Fast Model" : "Smart Model"}
+              {charCount < threshold ? "Quick answer" : "Full answer"}
             </span>
             <span className={cn(
               "text-sm",
@@ -71,8 +71,8 @@ export default function PromptInput({ value, onChange, onSubmit, isLoading, plac
             charCount < threshold ? "text-amber-600" : "text-brand"
           )}>
             {charCount < threshold 
-              ? `Prompts under ${threshold} chars route to Fast Model`
-              : `Prompts ≥${threshold} chars route to Smart Model`
+              ? `Prompts under ${threshold} chars get a quick answer`
+              : `Prompts ≥${threshold} chars get a full answer`
             }
           </p>
         </div>

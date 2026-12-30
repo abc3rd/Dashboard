@@ -45,14 +45,14 @@ export default function MetricsCard() {
       color: 'text-card-foreground'
     },
     {
-      label: 'Fast Model Usage',
+      label: 'Quick Answers',
       value: `${fastPercent}%`,
       subValue: `${fastCount} queries`,
       icon: Zap,
       color: 'text-amber-600'
     },
     {
-      label: 'Smart Model Usage',
+      label: 'Full Answers',
       value: `${smartPercent}%`,
       subValue: `${smartCount} queries`,
       icon: Brain,
@@ -114,7 +114,7 @@ export default function MetricsCard() {
                 Estimated Compute Savings: {savingsPercent}%
               </h4>
               <p className="text-sm text-emerald-700 dark:text-emerald-300">
-                vs always using the Smart Model (via UCP deterministic routing)
+                vs always giving a full answer (via UCP deterministic routing)
               </p>
               <p className="text-xs text-emerald-600 dark:text-emerald-400 mt-2 italic">
                 These savings represent the core value of UCP's interpret-once, execute-many design.

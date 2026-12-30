@@ -85,7 +85,7 @@ export default function Home() {
           </p>
           <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
             Ask any question and watch the Universal Command Protocol (UCP) 
-            route it to the optimal AI model using deterministic rules. 
+            decide, by one fixed rule, whether it gets a quick or a full answer from one AI service. 
             <span className="font-medium text-foreground"> Interpret once. Execute infinitely.</span>
           </p>
           <div className="mt-4 flex items-center justify-center gap-3">
