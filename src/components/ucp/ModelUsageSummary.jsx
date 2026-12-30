@@ -10,8 +10,8 @@ import {
 // are already RLS-scoped to the current user (admins see all), so the chart
 // respects per-user data boundaries — no shared/team-wide view is ever shown.
 const MODEL_META = {
-  fast_model: { label: 'Fast Model', color: '#c3c3c3', Icon: Zap },
-  smart_model: { label: 'Smart Model', color: '#31509c', Icon: Brain },
+  fast_model: { label: 'Quick answer', color: '#c3c3c3', Icon: Zap },
+  smart_model: { label: 'Full answer', color: '#31509c', Icon: Brain },
 };
 const FALLBACK_COLOR = '#7c8db5';
 

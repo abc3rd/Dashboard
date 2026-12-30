@@ -161,8 +161,8 @@ export default function PerformanceMonitoring() {
       fallbackModel,
       fallbackQueries,
       modelDistribution: [
-        { name: 'Fast Model', value: fastQueries, color: '#c3c3c3' },
-        { name: 'Smart Model', value: smartQueries, color: '#31509c' }
+        { name: 'Quick answer', value: fastQueries, color: '#c3c3c3' },
+        { name: 'Full answer', value: smartQueries, color: '#31509c' }
       ]
     };
   }, [queryLogs, timeRange, routerPacket]);
@@ -468,7 +468,7 @@ export default function PerformanceMonitoring() {
                         stroke="#c3c3c3" 
                         strokeWidth={2}
                         dot={false}
-                        name="Fast Model"
+                        name="Quick answer"
                       />
                       <Line 
                         type="monotone" 
@@ -476,7 +476,7 @@ export default function PerformanceMonitoring() {
                         stroke="#31509c" 
                         strokeWidth={2}
                         dot={false}
-                        name="Smart Model"
+                        name="Full answer"
                       />
                     </LineChart>
                   </ResponsiveContainer>
@@ -486,7 +486,7 @@ export default function PerformanceMonitoring() {
                   <div className="p-4 rounded-xl bg-muted border border-border">
                     <div className="flex items-center gap-2 mb-2">
                       <Zap className="w-4 h-4 text-muted-foreground" />
-                      <span className="font-medium text-card-foreground">Fast Model</span>
+                      <span className="font-medium text-card-foreground">Quick answer</span>
                     </div>
                     <p className="text-2xl font-bold text-foreground">{metrics?.avgFastLatency || 0}ms</p>
                     <p className="text-xs text-muted-foreground">Average latency</p>
@@ -494,7 +494,7 @@ export default function PerformanceMonitoring() {
                   <div className="p-4 rounded-xl bg-brand/5 dark:bg-brand/10 border border-brand/20 dark:border-brand/20">
                     <div className="flex items-center gap-2 mb-2">
                       <Brain className="w-4 h-4 text-brand" />
-                      <span className="font-medium text-brand">Smart Model</span>
+                      <span className="font-medium text-brand">Full answer</span>
                     </div>
                     <p className="text-2xl font-bold text-brand">{metrics?.avgSmartLatency || 0}ms</p>
                     <p className="text-xs text-brand/80 dark:text-brand/60">Average latency</p>
@@ -547,7 +547,7 @@ export default function PerformanceMonitoring() {
                     <div className="flex items-center justify-between">
                       <div className="flex items-center gap-2">
                         <Zap className="w-4 h-4 text-muted-foreground" />
-                        <span className="font-medium text-card-foreground">Fast Model</span>
+                        <span className="font-medium text-card-foreground">Quick answer</span>
                       </div>
                       <span className="text-sm text-muted-foreground">{metrics?.fastQueries || 0} queries</span>
                     </div>
@@ -559,7 +559,7 @@ export default function PerformanceMonitoring() {
                     <div className="flex items-center justify-between">
                       <div className="flex items-center gap-2">
                         <Brain className="w-4 h-4 text-brand" />
-                        <span className="font-medium text-brand">Smart Model</span>
+                        <span className="font-medium text-brand">Full answer</span>
                       </div>
                       <span className="text-sm text-brand/80 dark:text-brand/60">{metrics?.smartQueries || 0} queries</span>
                     </div>
@@ -573,7 +573,7 @@ export default function PerformanceMonitoring() {
                       <CheckCircle className="w-5 h-5 text-brand" />
                     </div>
                     <p className="text-2xl font-bold text-brand mt-2">${metrics?.savings?.toFixed(4) || '0.0000'}</p>
-                    <p className="text-xs text-brand/80 dark:text-brand/60">vs. using Smart Model for all queries</p>
+                    <p className="text-xs text-brand/80 dark:text-brand/60">vs. giving a full answer to every question</p>
                   </div>
                 </CardContent>
               </Card>
@@ -598,8 +598,8 @@ export default function PerformanceMonitoring() {
                         contentStyle={{ backgroundColor: '#fff', border: '1px solid #e2e8f0', borderRadius: '8px' }}
                       />
                       <Legend />
-                      <Bar dataKey="fastQueries" fill="#c3c3c3" name="Fast Model" stackId="a" />
-                      <Bar dataKey="smartQueries" fill="#31509c" name="Smart Model" stackId="a" />
+                      <Bar dataKey="fastQueries" fill="#c3c3c3" name="Quick answer" stackId="a" />
+                      <Bar dataKey="smartQueries" fill="#31509c" name="Full answer" stackId="a" />
                     </BarChart>
                   </ResponsiveContainer>
                 </div>

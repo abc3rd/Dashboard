@@ -32,7 +32,7 @@ export default function ModelBadge({ modelId, size = 'default' }) {
       ) : (
         <Brain className={cn(iconSizes[size], 'text-brand')} />
       )}
-      <span>{isFast ? 'Fast Model' : 'Smart Model'}</span>
+      <span>{isFast ? 'Quick answer' : 'Full answer'}</span>
     </div>
   );
 }
