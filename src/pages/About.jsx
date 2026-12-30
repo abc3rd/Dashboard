@@ -4,10 +4,10 @@ import { Card, CardContent } from '@/components/ui/card';
 
 export default function About() {
   const features = [
-    { icon: Zap, title: 'Intelligent Routing', desc: 'Routes prompts to the optimal AI model based on configurable, deterministic selection rules.' },
-    { icon: Brain, title: 'Multi-Model Support', desc: 'Supports multiple AI models with distinct cost and quality profiles, choosing the right one per query.' },
-    { icon: Target, title: 'Cost Optimization', desc: 'Reduces API costs by using fast, economical models for simple queries and reserving premium models for complex ones.' },
-    { icon: Users, title: 'Built for Developers', desc: 'Designed for teams and businesses that need fine-grained control over AI model distribution.' }
+    { icon: Zap, title: 'Fixed answer rules', desc: 'A simple, written rule decides how each question is answered, so the same kind of question is always handled the same way.' },
+    { icon: Brain, title: 'Quick or full answers', desc: 'One AI service answers every question: short questions get a quick answer, longer ones get a fuller answer.' },
+    { icon: Target, title: 'Short when it can be', desc: 'Short questions get short answers, which keeps answers fast and easy to read.' },
+    { icon: Users, title: 'For everyday questions', desc: 'Ask in plain words. Nothing to set up and no model to choose.' }
   ];
 
   return (
@@ -26,26 +26,21 @@ export default function About() {
           <p className="text-lg text-muted-foreground leading-relaxed">
             <strong className="text-foreground">AI Router</strong> is an AI routing platform built by
             Omega UI, LLC. It uses the <strong className="text-foreground">Universal Command Protocol (UCP)</strong> to
-            intelligently route user prompts to the most suitable AI model based on configurable, deterministic
-            selection rules. Rather than relying on a single model for every query, AI Router evaluates prompt
-            characteristics—such as length, keywords, and complexity—to choose between fast, cost-efficient models
-            and higher-quality, more capable ones. This approach significantly reduces API costs while maintaining
-            response quality.
+            decide how each question is answered. One AI service answers every question; the rule looks at how
+            long the question is. Questions under 100 characters get a quick, short answer, and longer questions get
+            a fuller answer with more detail.
           </p>
 
           <p className="text-lg text-muted-foreground leading-relaxed">
             The platform is designed for <strong className="text-foreground">developers, businesses, and organizations</strong> that
-            rely on AI-powered question answering and want fine-grained control over how their queries are distributed
-            across multiple models. Administrators can configure routing rules, set fallback models, and monitor
-            performance through a real-time dashboard that tracks query volume, latency, model utilization, and
-            projected cost savings. The UCP Router Packet is a portable, standardized configuration file that
+            rely on AI-powered question answering and want to see how each question was handled. Signed-in users can
+            look back at their questions, answer type and response time. The UCP Router Packet is a portable, standardized configuration file that
             defines all routing behavior—making it easy to version, share, and deploy across environments.
           </p>
 
           <p className="text-lg text-muted-foreground leading-relaxed">
             AI Router is developed and maintained by <strong className="text-foreground">Omega UI, LLC</strong>.
-            The project aims to make AI model routing transparent, portable, and deterministic—interpreting each
-            prompt once and executing it infinitely across the optimal model.
+            The project aims to make the way each question is handled transparent, portable, and predictable.
           </p>
         </div>
 
