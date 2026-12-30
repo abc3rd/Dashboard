@@ -93,11 +93,14 @@ const auth={
   async logout(redirectUrl){ await supabase.auth.signOut(); if(redirectUrl)window.location.href=redirectUrl; },
   redirectToLogin(){ if(!window.location.pathname.startsWith('/login'))window.location.href='/login'; },
 };
-async function invokeLLM(prompt){ const r=await fetch('/api/invoke-llm',{method:'POST',
-    headers:{'Content-Type':'application/json'},body:JSON.stringify({prompt})});
+// Calls this app's own server as the signed-in person, or as a visitor.
+export async function serverHeaders(){ const {data}=await supabase.auth.getSession(); const token=data?.session?.access_token;
+  return {'Content-Type':'application/json',...(token?{Authorization:`Bearer ${token}`}:{})}; }
+async function askServer(path,body){ const r=await fetch(path,{method:'POST',headers:await serverHeaders(),body:JSON.stringify(body)});
   const data=await r.json().catch(()=>({}));
-  if(!r.ok)throw new Error(data.error||'AI service unavailable. Add GEMINI_API_KEY to the Vercel project and redeploy.');
-  return data.output; }
+  if(!r.ok){ const e=new Error(data.message||data.error||'The service is unavailable. Please try again.'); e.status=r.status; e.data=data; throw e; }
+  return data; }
+async function invokeLLM(prompt,extra){ return (await askServer('/api/invoke-llm',{prompt,...extra})).output; }
 
 const DEFAULT_PACKET={ucp_version:'1.0',command_type:'ai_router',
   schema:{inputs:['prompt'],outputs:['final_answer','chosen_model']},
@@ -129,16 +132,15 @@ const functions={ async invoke(name,args={}){
       const instruction=model==='fast_model'
         ?'Answer concisely in 1 to 3 sentences, no preamble.\n\nQuestion: '+prompt
         :'Provide a thorough, well-structured answer with reasoning and a concise conclusion.\n\nQuestion: '+prompt;
-      const answer=await invokeLLM(instruction); const latency=Date.now()-t0;
+      const answer=await invokeLLM(instruction,{question:prompt,chosen_model:model}); const latency=Date.now()-t0;
       const confidence=model==='fast_model'?0.75:0.9;
-      try{ await entities.QueryLog.create({prompt,answer,chosen_model:model,confidence,
-        latency_ms:latency,session_id:args.session_id||'',tags:[]}); }catch{}
+      // The server has already counted and saved this question.
       return {data:{success:true,prompt,final_answer:answer,chosen_model:model,confidence,
         latency_ms:latency,ucp_version:'1.0',command_type:'qa',
         outputs:{answer,confidence},meta:{model_id:model,latency_ms:latency}}}; }
     throw new Error(`Unknown ucpRouter action: ${action}`); }
   if(name==='create-checkout')throw new Error('Checkout has not been migrated yet: payments run in phase two on a sovereign service. Nothing was charged.');
-  if(name==='deleteAccount')throw new Error('Account deletion runs in phase two on a sovereign service. Contact support to delete your account.');
+  if(name==='deleteAccount')return {data:await askServer('/api/delete-account',{})};
   throw new Error(`Function "${name}" has not been migrated yet: it runs in phase two on a sovereign service.`);
 }};
 

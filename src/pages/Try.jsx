@@ -6,6 +6,7 @@ import { chooseRoute, buildPrompt } from '@/lib/glasses/route';
 import { STRIP_API, countsFromStripApi, countsFromText, buildTryReceipt, formatUsd, receiptText } from '@/lib/tryit/receipt';
 import { SAMPLE_HTML, SAMPLE_URL, SAMPLE_QUESTION } from '@/lib/tryit/sample';
 import { askFreeOnDevice } from '@/lib/freeai';
+import { serverHeaders } from '@/api/sovereignClient';
 
 // First-open flow: one tap strips a sample page, routes the question and shows
 // a receipt that can be shared. Then the same thing with the visitor's own
@@ -39,6 +40,7 @@ const TEXT = {
     routeWhy: (n, limit) => `The stripped text is ${n.toLocaleString()} characters. Under ${limit} goes to the fast model, anything longer to the smart model.`,
     answer: 'Answer',
     notOn: 'No answer came back within the time limit: no answer service is switched on and free on-device AI could not answer in time on this browser. The strip, the route and the receipt above are real.',
+    limit: "Today's free questions are used up. They start again tomorrow.",
     failed: 'No answer came back. Check your connection and try again.',
     modeled: 'Modeled cost',
     modeledNote: (rate, label, asOf) => `Modeled at $${rate} per million input tokens${label ? ` (${label}` : ''}${asOf ? `, rate as of ${asOf})` : label ? ')' : ''}. This is arithmetic, not a bill.`,
@@ -83,6 +85,7 @@ const TEXT = {
     routeWhy: (n, limit) => `El texto limpio tiene ${n.toLocaleString()} caracteres. Menos de ${limit} va al modelo rápido; lo demás, al modelo experto.`,
     answer: 'Respuesta',
     notOn: 'No llegó respuesta dentro del límite de tiempo: no hay servicio de respuestas encendido y la IA gratis en el dispositivo no pudo responder a tiempo en este navegador. La limpieza, la ruta y el recibo de arriba son reales.',
+    limit: 'Ya se usaron las preguntas gratis de hoy. Vuelven mañana.',
     failed: 'No llegó respuesta. Revisa tu conexión e inténtalo otra vez.',
     modeled: 'Costo modelado',
     modeledNote: (rate, label, asOf) => `Modelado a $${rate} por millón de tokens de entrada${label ? ` (${label}` : ''}${asOf ? `, tarifa al ${asOf})` : label ? ')' : ''}. Es aritmética, no una factura.`,
@@ -169,13 +172,13 @@ export default function Try() {
     else try {
       const r = await fetch('/api/invoke-llm', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: await serverHeaders(),
         body: JSON.stringify({ prompt: buildPrompt({ question: ask, material: cleaned.markdown, lang }) }),
         signal: AbortSignal.timeout(10000),
       });
       const data = await r.json().catch(() => ({}));
       if (r.ok && data.output) { answer = String(data.output).trim(); answeredBy = [data.provider, data.model].filter(Boolean).join(' '); }
-      else answerNotice = r.status === 503 ? 'notOn' : 'failed';
+      else answerNotice = r.status === 503 ? 'notOn' : [402, 429].includes(r.status) ? 'limit' : 'failed';
     } catch {
       answerNotice = 'failed';
     }
