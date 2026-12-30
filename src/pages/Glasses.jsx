@@ -3,6 +3,7 @@ import { Mic, Square, Volume2, Keyboard, Receipt } from 'lucide-react';
 import { strip } from '@/lib/glasses/strip';
 import { chooseRoute, buildPrompt, buildReceipt } from '@/lib/glasses/route';
 import { askFreeOnDevice } from '@/lib/freeai';
+import { serverHeaders } from '@/api/sovereignClient';
 
 // Phase 1, phone only: talk, the words are stripped, the stripped text is
 // routed, the answer is spoken, and a receipt shows what happened.
@@ -35,6 +36,7 @@ const TEXT = {
     noHear: 'I did not catch that. Tap and try again.',
     micBlocked: 'The microphone is blocked. Allow it for this page, or type your question.',
     notOn: 'No answer came back within the time limit. No answer service is switched on and free on-device AI could not answer in time on this browser. Your question was stripped and routed; receipt below.',
+    limit: "Today's free questions are used up. They start again tomorrow.",
     failed: 'No answer came back. Check your connection and try again.',
     past: 'Earlier receipts on this phone',
     clear: 'Clear',
@@ -66,6 +68,7 @@ const TEXT = {
     noHear: 'No te escuché. Toca e inténtalo otra vez.',
     micBlocked: 'El micrófono está bloqueado. Permítelo para esta página o escribe tu pregunta.',
     notOn: 'No llegó respuesta dentro del límite de tiempo. No hay servicio de respuestas encendido y la IA gratis en el dispositivo no pudo responder a tiempo en este navegador. Tu pregunta se limpió y se enrutó; recibo abajo.',
+    limit: 'Ya se usaron las preguntas gratis de hoy. Vuelven mañana.',
     failed: 'No llegó respuesta. Revisa tu conexión e inténtalo otra vez.',
     past: 'Recibos anteriores en este teléfono',
     clear: 'Borrar',
@@ -124,7 +127,7 @@ export default function Glasses() {
     try {
       const r = await fetch('/api/invoke-llm', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: await serverHeaders(),
         body: JSON.stringify({ prompt: buildPrompt({ question: stripped.question, material: stripped.material, lang }) }),
         signal: AbortSignal.timeout(10000),
       });
@@ -136,7 +139,7 @@ export default function Glasses() {
         if (free) { out = free.output; model = free.model; provider = free.provider; }
         else error = t.notOn;
       }
-      else error = t.failed;
+      else error = [402, 429].includes(r.status) ? t.limit : t.failed;
     } catch {
       error = t.failed;
     }

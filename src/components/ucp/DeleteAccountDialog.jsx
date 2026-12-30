@@ -23,10 +23,10 @@ export default function DeleteAccountDialog() {
       if (!response.data?.success) {
         throw new Error(response.data?.error || 'Deletion failed');
       }
-      toast.success('Account deletion completed. You will be logged out.');
+      toast.success(response.data.message);
       setTimeout(() => {
         logout(true);
-      }, 1500);
+      }, 4000);
     } catch (error) {
       toast.error(`Deletion failed: ${error?.message || 'Unknown error'}`);
       setIsDeleting(false);
